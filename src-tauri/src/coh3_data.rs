@@ -63,6 +63,9 @@ pub struct Coh3DataState {
     download_locks: Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
     /// `{tag}/{file}` which returned 404 in this session.
     missing: Mutex<HashSet<String>>,
+    /// Tags whose startup prefetch finished - their cached files were verified. A tag can't
+    /// complete before that, not even from a read.
+    verified: Mutex<HashSet<String>>,
     /// Tags which were completed (marker written, old tags removed, event sent) in this session.
     completed: Mutex<HashSet<String>>,
 }
@@ -73,6 +76,7 @@ impl Default for Coh3DataState {
             tag: watch::channel(DataTagStatus::Pending).0,
             download_locks: Mutex::new(HashMap::new()),
             missing: Mutex::new(HashSet::new()),
+            verified: Mutex::new(HashSet::new()),
             completed: Mutex::new(HashSet::new()),
         }
     }
@@ -371,6 +375,22 @@ async fn prefetch<R: Runtime>(handle: AppHandle<R>, tag: String) {
         }
     }
 
+    let state = handle.state::<Coh3DataState>();
+    lock(&state.verified).insert(tag.clone());
+
+    // Some file failed (eg. offline) - rather serve the whole previous complete tag than fail
+    // the requests for the missing files. The new tag is tried again on the next start.
+    if !are_all_files_known(&state, &root, &tag) && !is_tag_complete(&root, &tag) {
+        if let Some(fallback) = newest_cached_tag(&root) {
+            warn!(
+                "coh3-data {} is incomplete, falling back to the cached {}",
+                tag, fallback
+            );
+            state.tag.send_replace(DataTagStatus::Ready(fallback));
+            return;
+        }
+    }
+
     // When some file failed, a later read may download it and complete the tag instead.
     complete_tag_if_done(&handle, &root, &tag);
 }
@@ -387,7 +407,10 @@ pub(crate) fn are_all_files_known(state: &Coh3DataState, root: &Path, tag: &str)
 /// the offline fallback until then) and emits [`COH3_DATA_READY_EVENT`]. Runs once per tag.
 fn complete_tag_if_done<R: Runtime>(handle: &AppHandle<R>, root: &Path, tag: &str) {
     let state = handle.state::<Coh3DataState>();
-    if lock(&state.completed).contains(tag) || !are_all_files_known(&state, root, tag) {
+    if !lock(&state.verified).contains(tag)
+        || lock(&state.completed).contains(tag)
+        || !are_all_files_known(&state, root, tag)
+    {
         return;
     }
     // The prefetch and a read may race here - only the first one to insert completes the tag
@@ -396,7 +419,10 @@ fn complete_tag_if_done<R: Runtime>(handle: &AppHandle<R>, root: &Path, tag: &st
     }
 
     if let Err(e) = mark_tag_complete(root, tag) {
+        // Without the marker the tag isn't an offline fallback - keep the old tags, retry later
         warn!("Failed to mark coh3-data {} as complete: {}", tag, e);
+        lock(&state.completed).remove(tag);
+        return;
     }
     remove_other_tags(root, tag);
     info!("coh3-data {} is cached", tag);
