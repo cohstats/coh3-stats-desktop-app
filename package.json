@@ -22,6 +22,7 @@
     "prepare": "husky",
     "test:e2e": "wdio run wdio.conf.cjs",
     "test:e2e:obs": "yarn wdio run wdio.conf.cjs --spec test/specs/obs-overlay.e2e.js",
+    "test:e2e:coh3-data": "yarn wdio run wdio.conf.cjs --spec test/specs/coh3-data.e2e.js",
     "test:be": "cd src-tauri && cargo test --package coh3-stats-desktop-app --lib",
     "reinstall": "rm -rf node_modules && rm -fr dist && rm -fr src-tauri/target && rm -f src-tauri/Cargo.lock && yarn install && cd src-tauri && cargo update",
     "tauri:windows:build": "tauri-windows-bundle build"
