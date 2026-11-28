@@ -466,12 +466,22 @@ class SettingsPage extends BasePage {
     return (await flag.isExisting()) ? await flag.getAttribute("src") : null;
   }
 
+  /**
+   * Open the language dropdown
+   * Other dropdowns on the page (eg. map view) keep their hidden options in the DOM,
+   * so the language list is the listbox that has the "English" option.
+   * @returns {Promise<WebdriverIO.Element>} The language listbox
+   */
   async openLanguageDropdown() {
     const select = await this.getLanguageSelect();
     await select.waitForExist({ timeout: 10000 });
     await select.scrollIntoView();
     await select.click();
-    await $('[role="option"]').waitForDisplayed({ timeout: 5000 });
+    const listbox = await $(
+      '//*[@role="listbox"][.//*[@role="option" and normalize-space()="English"]]',
+    );
+    await listbox.waitForDisplayed({ timeout: 5000 });
+    return listbox;
   }
 
   /**
@@ -479,9 +489,9 @@ class SettingsPage extends BasePage {
    * @returns {Promise<string[]>}
    */
   async getLanguageOptionLabels() {
-    await this.openLanguageDropdown();
+    const listbox = await this.openLanguageDropdown();
     const labels = [];
-    for (const option of await $$('[role="option"]')) {
+    for (const option of await listbox.$$('[role="option"]')) {
       labels.push((await option.getText()).trim());
     }
     await browser.keys("Escape");
@@ -493,8 +503,8 @@ class SettingsPage extends BasePage {
    * @param {string} label - Language label as shown in the dropdown
    */
   async selectLanguage(label) {
-    await this.openLanguageDropdown();
-    const option = await $(`//*[@role="option" and normalize-space()="${label}"]`);
+    const listbox = await this.openLanguageDropdown();
+    const option = await listbox.$(`.//*[@role="option" and normalize-space()="${label}"]`);
     await option.waitForDisplayed({ timeout: 5000 });
     await option.click();
     await browser.waitUntil(async () => (await this.getSelectedLanguageLabel()) === label, {
