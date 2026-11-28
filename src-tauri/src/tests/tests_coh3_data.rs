@@ -176,6 +176,72 @@ fn test_verified_cache_hit_without_network() {
     fs::remove_dir_all(&dir).unwrap();
 }
 
+/// A corrupted cache file which can't be deleted must fail the verification and block the
+/// completion of its tag - otherwise the old tags (the offline fallback) would be removed.
+#[test]
+fn test_undeletable_corrupted_file_blocks_completion() {
+    let dir = temp_dir("undeletable");
+    let state = Coh3DataState::default();
+    let client = http_client().unwrap();
+    let tag = "v0.0.0-test";
+    for file in all_files() {
+        write_atomic(
+            &cache_file_path(&dir, tag, &file),
+            &compress(b"{}").unwrap(),
+        )
+        .unwrap();
+    }
+    let corrupted = cache_file_path(&dir, tag, "mp-maps.json");
+    fs::write(&corrupted, b"corrupted").unwrap();
+
+    // Windows: an open handle without FILE_SHARE_DELETE blocks the delete (reads still work).
+    // Unix: a file can't be deleted from a read-only folder.
+    #[cfg(windows)]
+    let lock_guard = {
+        use std::os::windows::fs::OpenOptionsExt;
+        const FILE_SHARE_READ: u32 = 0x1;
+        fs::OpenOptions::new()
+            .read(true)
+            .share_mode(FILE_SHARE_READ)
+            .open(&corrupted)
+            .unwrap()
+    };
+    #[cfg(not(windows))]
+    let set_folder_readonly = |readonly: bool| {
+        use std::os::unix::fs::PermissionsExt;
+        let folder = corrupted.parent().unwrap();
+        let mode = if readonly { 0o555 } else { 0o755 };
+        fs::set_permissions(folder, fs::Permissions::from_mode(mode)).unwrap();
+    };
+    #[cfg(not(windows))]
+    set_folder_readonly(true);
+
+    let result = tauri::async_runtime::block_on(ensure_cached(
+        &state,
+        &client,
+        &dir,
+        tag,
+        "mp-maps.json",
+        true,
+    ));
+
+    #[cfg(windows)]
+    drop(lock_guard);
+    #[cfg(not(windows))]
+    set_folder_readonly(false);
+
+    let error = result.unwrap_err();
+    assert!(
+        error.contains("Failed to delete corrupted cache"),
+        "{}",
+        error
+    );
+    assert!(corrupted.is_file());
+    assert!(!are_all_files_known(&state, &dir, tag));
+
+    fs::remove_dir_all(&dir).unwrap();
+}
+
 /// Hits data.coh3stats.com - run with `cargo test coh3_data -- --ignored`
 #[test]
 #[ignore]

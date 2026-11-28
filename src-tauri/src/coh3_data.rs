@@ -63,6 +63,9 @@ pub struct Coh3DataState {
     download_locks: Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
     /// `{tag}/{file}` which returned 404 in this session.
     missing: Mutex<HashSet<String>>,
+    /// `{tag}/{file}` which failed the verification and couldn't be deleted. They block the
+    /// completion of their tag for the rest of the session.
+    broken: Mutex<HashSet<String>>,
     /// Tags whose startup prefetch finished - their cached files were verified. A tag can't
     /// complete before that, not even from a read.
     verified: Mutex<HashSet<String>>,
@@ -76,6 +79,7 @@ impl Default for Coh3DataState {
             tag: watch::channel(DataTagStatus::Pending).0,
             download_locks: Mutex::new(HashMap::new()),
             missing: Mutex::new(HashSet::new()),
+            broken: Mutex::new(HashSet::new()),
             verified: Mutex::new(HashSet::new()),
             completed: Mutex::new(HashSet::new()),
         }
@@ -300,7 +304,10 @@ pub(crate) async fn ensure_cached(
             .unwrap_or(false);
         if !valid {
             warn!("Corrupted coh3-data cache {}, downloading it again", key);
-            let _ = fs::remove_file(&path);
+            if let Err(e) = fs::remove_file(&path) {
+                lock(&state.broken).insert(key.clone());
+                return Err(format!("Failed to delete corrupted cache {}: {}", key, e));
+            }
         }
     }
 
@@ -398,8 +405,13 @@ async fn prefetch<R: Runtime>(handle: AppHandle<R>, tag: String) {
 /// Whether every file of the tag is cached or known to be missing (404).
 pub(crate) fn are_all_files_known(state: &Coh3DataState, root: &Path, tag: &str) -> bool {
     let missing = lock(&state.missing);
+    let broken = lock(&state.broken);
     all_files().iter().all(|file| {
-        cache_file_path(root, tag, file).is_file() || missing.contains(&format!("{}/{}", tag, file))
+        let key = format!("{}/{}", tag, file);
+        if broken.contains(&key) {
+            return false;
+        }
+        cache_file_path(root, tag, file).is_file() || missing.contains(&key)
     })
 }
 
