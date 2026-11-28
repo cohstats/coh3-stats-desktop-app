@@ -4,8 +4,9 @@
 //!
 //! The data tag of the latest patch comes from the map stats API (`latestPatchDataTag`, see
 //! `map_stats.rs`). A file of a given data tag never changes, so once a file is on disk it is
-//! never downloaded again. When a new data tag shows up, its files are downloaded and the
-//! folders of the older tags are deleted.
+//! never downloaded again. When a new data tag shows up, its files are downloaded; once all
+//! of them are cached, the tag is marked complete (`.complete`) and the folders of the older
+//! tags are deleted. Only complete tags are used as the offline fallback.
 //!
 //! The files are stored gzip compressed (`<app cache dir>/coh3-data/{dataTag}/{file}.gz`) -
 //! the locstring files shrink from ~4MB to under 1MB.
@@ -33,6 +34,10 @@ const REQUEST_TIMEOUT_SECS: u64 = 120;
 /// may take up to 60 seconds.
 const WAIT_FOR_TAG_SECS: u64 = 90;
 
+/// Empty file written into a data tag folder once all its files are cached. Only complete
+/// tags are used as the offline fallback.
+pub const COMPLETE_MARKER: &str = ".complete";
+
 /// Event emitted when all the files of the current data tag are cached.
 pub const COH3_DATA_READY_EVENT: &str = "coh3-data-ready";
 
@@ -58,6 +63,8 @@ pub struct Coh3DataState {
     download_locks: Mutex<HashMap<String, Arc<tokio::sync::Mutex<()>>>>,
     /// `{tag}/{file}` which returned 404 in this session.
     missing: Mutex<HashSet<String>>,
+    /// Tags which were completed (marker written, old tags removed, event sent) in this session.
+    completed: Mutex<HashSet<String>>,
 }
 
 impl Default for Coh3DataState {
@@ -66,6 +73,7 @@ impl Default for Coh3DataState {
             tag: watch::channel(DataTagStatus::Pending).0,
             download_locks: Mutex::new(HashMap::new()),
             missing: Mutex::new(HashSet::new()),
+            completed: Mutex::new(HashSet::new()),
         }
     }
 }
@@ -158,7 +166,25 @@ pub fn write_atomic(path: &Path, data: &[u8]) -> std::io::Result<()> {
     })
 }
 
-/// The most recently modified data tag folder in the cache - used when we are offline.
+/// Whether the cached file can be decompressed and is valid JSON.
+pub fn is_valid_cache_file(path: &Path) -> bool {
+    fs::read(path)
+        .and_then(|data| decompress_to_string(&data))
+        .is_ok_and(|json| serde_json::from_str::<serde::de::IgnoredAny>(&json).is_ok())
+}
+
+pub fn is_tag_complete(root: &Path, tag: &str) -> bool {
+    root.join(tag).join(COMPLETE_MARKER).is_file()
+}
+
+pub fn mark_tag_complete(root: &Path, tag: &str) -> std::io::Result<()> {
+    let dir = root.join(tag);
+    fs::create_dir_all(&dir)?;
+    fs::write(dir.join(COMPLETE_MARKER), b"")
+}
+
+/// The most recently modified complete data tag folder in the cache - used when we are offline.
+/// A tag whose download didn't finish is skipped, the previous complete one is used instead.
 pub fn newest_cached_tag(root: &Path) -> Option<String> {
     fs::read_dir(root)
         .ok()?
@@ -166,7 +192,7 @@ pub fn newest_cached_tag(root: &Path) -> Option<String> {
         .filter(|entry| entry.path().is_dir())
         .filter_map(|entry| {
             let name = entry.file_name().to_str()?.to_string();
-            if !is_valid_data_tag(&name) {
+            if !is_valid_data_tag(&name) || !is_tag_complete(root, &name) {
                 return None;
             }
             let modified = entry.metadata().ok()?.modified().ok()?;
@@ -238,27 +264,48 @@ pub(crate) async fn download(
     Ok(Some(bytes.to_vec()))
 }
 
+fn file_lock(state: &Coh3DataState, key: &str) -> Arc<tokio::sync::Mutex<()>> {
+    lock(&state.download_locks)
+        .entry(key.to_string())
+        .or_default()
+        .clone()
+}
+
 /// Makes sure the file is in the disk cache, downloading it when needed.
 /// Returns the path of the cached file, or `None` when the data tag doesn't have the file.
+///
+/// With `verify`, a cached file is decompressed and parsed first, and downloaded again when it
+/// is corrupted. Reads skip that - they decompress the file anyway and handle corruption.
 pub(crate) async fn ensure_cached(
     state: &Coh3DataState,
     client: &reqwest::Client,
     root: &Path,
     tag: &str,
     file: &str,
+    verify: bool,
 ) -> Result<Option<PathBuf>, String> {
     let path = cache_file_path(root, tag, file);
     let key = format!("{}/{}", tag, file);
+
+    if verify && path.is_file() {
+        let file_lock = file_lock(state, &key);
+        let _guard = file_lock.lock().await;
+        let check_path = path.clone();
+        let valid = tauri::async_runtime::spawn_blocking(move || is_valid_cache_file(&check_path))
+            .await
+            .unwrap_or(false);
+        if !valid {
+            warn!("Corrupted coh3-data cache {}, downloading it again", key);
+            let _ = fs::remove_file(&path);
+        }
+    }
 
     let is_known = || path.is_file() || lock(&state.missing).contains(&key);
     if is_known() {
         return Ok(path.is_file().then_some(path));
     }
 
-    let file_lock = lock(&state.download_locks)
-        .entry(key.clone())
-        .or_default()
-        .clone();
+    let file_lock = file_lock(state, &key);
     let _guard = file_lock.lock().await;
 
     // Someone else may have downloaded it while we were waiting for the lock
@@ -304,38 +351,56 @@ async fn prefetch<R: Runtime>(handle: AppHandle<R>, tag: String) {
                 (handle.clone(), client.clone(), root.clone(), tag.clone());
             tauri::async_runtime::spawn(async move {
                 let state = handle.state::<Coh3DataState>();
-                let result = ensure_cached(&state, &client, &root, &tag, &file).await;
+                let result = ensure_cached(&state, &client, &root, &tag, &file, true).await;
                 (file, result)
             })
         })
         .collect();
 
-    let mut failed = false;
     for task in tasks {
         match task.await {
             Ok((_, Ok(_))) => {}
             Ok((file, Err(e))) => {
-                failed = true;
                 error!("Failed to cache coh3-data {}/{}: {}", tag, file, e);
                 sentry::capture_message(
                     &format!("coh3-data download error {}/{}: {}", tag, file, e),
                     sentry::Level::Warning,
                 );
             }
-            Err(e) => {
-                failed = true;
-                error!("coh3-data prefetch task failed: {}", e);
-            }
+            Err(e) => error!("coh3-data prefetch task failed: {}", e),
         }
     }
 
-    // Only drop the old data once the new one is complete - it's the offline fallback.
-    if failed {
+    // When some file failed, a later read may download it and complete the tag instead.
+    complete_tag_if_done(&handle, &root, &tag);
+}
+
+/// Whether every file of the tag is cached or known to be missing (404).
+pub(crate) fn are_all_files_known(state: &Coh3DataState, root: &Path, tag: &str) -> bool {
+    let missing = lock(&state.missing);
+    all_files().iter().all(|file| {
+        cache_file_path(root, tag, file).is_file() || missing.contains(&format!("{}/{}", tag, file))
+    })
+}
+
+/// Once every file of the tag is known: marks the tag complete, removes the older tags (they are
+/// the offline fallback until then) and emits [`COH3_DATA_READY_EVENT`]. Runs once per tag.
+fn complete_tag_if_done<R: Runtime>(handle: &AppHandle<R>, root: &Path, tag: &str) {
+    let state = handle.state::<Coh3DataState>();
+    if lock(&state.completed).contains(tag) || !are_all_files_known(&state, root, tag) {
         return;
     }
-    remove_other_tags(&root, &tag);
+    // The prefetch and a read may race here - only the first one to insert completes the tag
+    if !lock(&state.completed).insert(tag.to_string()) {
+        return;
+    }
+
+    if let Err(e) = mark_tag_complete(root, tag) {
+        warn!("Failed to mark coh3-data {} as complete: {}", tag, e);
+    }
+    remove_other_tags(root, tag);
     info!("coh3-data {} is cached", tag);
-    if let Err(e) = handle.emit(COH3_DATA_READY_EVENT, &tag) {
+    if let Err(e) = handle.emit(COH3_DATA_READY_EVENT, tag) {
         warn!("Failed to emit {}: {}", COH3_DATA_READY_EVENT, e);
     }
 }
@@ -406,7 +471,10 @@ async fn read_file<R: Runtime>(handle: &AppHandle<R>, file: &str) -> Result<Resp
     let root = cache_root(handle)?;
     let client = http_client()?;
 
-    let Some(path) = ensure_cached(&state, &client, &root, &tag, file).await? else {
+    let cached = ensure_cached(&state, &client, &root, &tag, file, false).await?;
+    // This read may have downloaded the last file the prefetch failed on
+    complete_tag_if_done(handle, &root, &tag);
+    let Some(path) = cached else {
         return Ok(Response::new("null".to_string()));
     };
 

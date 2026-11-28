@@ -92,11 +92,18 @@ fn test_newest_tag_and_cleanup() {
     assert_eq!(newest_cached_tag(&dir), None);
 
     fs::create_dir_all(dir.join("v3.0.2-1")).unwrap();
+    mark_tag_complete(&dir, "v3.0.2-1").unwrap();
     std::thread::sleep(std::time::Duration::from_millis(50));
     fs::create_dir_all(dir.join("v3.0.3-1")).unwrap();
     fs::create_dir_all(dir.join(".hidden")).unwrap();
     fs::write(dir.join("v9.9.9-9"), b"a file, not a tag folder").unwrap();
 
+    // v3.0.3-1 is newer but its download didn't finish - the complete v3.0.2-1 wins
+    assert!(!is_tag_complete(&dir, "v3.0.3-1"));
+    assert_eq!(newest_cached_tag(&dir).as_deref(), Some("v3.0.2-1"));
+
+    std::thread::sleep(std::time::Duration::from_millis(50));
+    mark_tag_complete(&dir, "v3.0.3-1").unwrap();
     assert_eq!(newest_cached_tag(&dir).as_deref(), Some("v3.0.3-1"));
 
     remove_other_tags(&dir, "v3.0.3-1");
@@ -105,6 +112,66 @@ fn test_newest_tag_and_cleanup() {
     // Things which don't look like our tag folders are left alone
     assert!(dir.join(".hidden").is_dir());
     assert!(dir.join("v9.9.9-9").is_file());
+
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn test_are_all_files_known() {
+    let dir = temp_dir("known");
+    let state = Coh3DataState::default();
+    let tag = "v3.0.3-2";
+    assert!(!are_all_files_known(&state, &dir, tag));
+
+    for file in all_files() {
+        write_atomic(&cache_file_path(&dir, tag, &file), b"x").unwrap();
+    }
+    assert!(are_all_files_known(&state, &dir, tag));
+
+    fs::remove_file(cache_file_path(&dir, tag, "mp-maps.json")).unwrap();
+    assert!(!are_all_files_known(&state, &dir, tag));
+
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn test_is_valid_cache_file() {
+    let dir = temp_dir("valid");
+    let path = dir.join("file.json.gz");
+    assert!(!is_valid_cache_file(&path)); // doesn't exist
+
+    fs::write(&path, compress(br#"{"a": 1}"#).unwrap()).unwrap();
+    assert!(is_valid_cache_file(&path));
+
+    fs::write(&path, compress(b"{not json").unwrap()).unwrap();
+    assert!(!is_valid_cache_file(&path));
+
+    fs::write(&path, b"not gzip").unwrap();
+    assert!(!is_valid_cache_file(&path));
+
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn test_verified_cache_hit_without_network() {
+    let dir = temp_dir("verified-hit");
+    let state = Coh3DataState::default();
+    let client = http_client().unwrap();
+    // Not a real tag - a download attempt would end with a 404 and return None
+    let tag = "v0.0.0-test";
+    let path = cache_file_path(&dir, tag, "mp-maps.json");
+    write_atomic(&path, &compress(br#"{"maps": []}"#).unwrap()).unwrap();
+
+    let result = tauri::async_runtime::block_on(ensure_cached(
+        &state,
+        &client,
+        &dir,
+        tag,
+        "mp-maps.json",
+        true,
+    ))
+    .unwrap();
+    assert_eq!(result, Some(path));
 
     fs::remove_dir_all(&dir).unwrap();
 }
@@ -119,21 +186,35 @@ fn test_download_and_cache_real_files() {
     let tag = "v3.0.3-2";
 
     tauri::async_runtime::block_on(async {
-        let path = ensure_cached(&state, &client, &dir, tag, "locales/en-locstring.json")
-            .await
-            .unwrap()
-            .expect("en locstring exists");
+        let path = ensure_cached(
+            &state,
+            &client,
+            &dir,
+            tag,
+            "locales/en-locstring.json",
+            false,
+        )
+        .await
+        .unwrap()
+        .expect("en locstring exists");
         let json = decompress_to_string(&fs::read(&path).unwrap()).unwrap();
         let parsed: serde_json::Value = serde_json::from_str(&json).unwrap();
         assert_eq!(parsed["300"], "Error");
 
         // Cached now - served from the disk
-        let again = ensure_cached(&state, &client, &dir, tag, "locales/en-locstring.json")
-            .await
-            .unwrap();
+        let again = ensure_cached(
+            &state,
+            &client,
+            &dir,
+            tag,
+            "locales/en-locstring.json",
+            true,
+        )
+        .await
+        .unwrap();
         assert_eq!(again, Some(path));
 
-        let tips_path = ensure_cached(&state, &client, &dir, tag, "ingame-tips.json")
+        let tips_path = ensure_cached(&state, &client, &dir, tag, "ingame-tips.json", false)
             .await
             .unwrap()
             .expect("ingame tips exist since v3.0.3-2");
@@ -142,9 +223,17 @@ fn test_download_and_cache_real_files() {
                 .unwrap();
         assert!(!tips["tips"].as_array().unwrap().is_empty());
 
+        // A corrupted cache file is downloaded again when verified
+        fs::write(&tips_path, b"corrupted").unwrap();
+        let fixed = ensure_cached(&state, &client, &dir, tag, "ingame-tips.json", true)
+            .await
+            .unwrap();
+        assert_eq!(fixed.as_ref(), Some(&tips_path));
+        assert!(is_valid_cache_file(&tips_path));
+
         // A file the tag doesn't ship (v3.0.3-1 had no ingame tips yet) is reported as
         // missing, not as an error
-        let missing = ensure_cached(&state, &client, &dir, "v3.0.3-1", "ingame-tips.json")
+        let missing = ensure_cached(&state, &client, &dir, "v3.0.3-1", "ingame-tips.json", true)
             .await
             .unwrap();
         assert_eq!(missing, None);
