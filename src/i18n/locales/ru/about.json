@@ -6,18 +6,18 @@
     "outdated": "Последняя стабильная версия: {{latestVersion}}.",
     "installUpdate": "Установить обновление",
     "checkForUpdates": "Проверить обновления",
-    "downloadManually": "или <link>скачать вручную</link>",
-    "newerThanStable": "Ваша текущая версия ({{appVersion}}) новее последней стабильной версии ({{latestVersion}}). Если возникнут проблемы, скачайте последнюю стабильную версию на <link>coh3stats.com/desktop-app</link>."
+    "downloadManually": "или <anchor>скачать вручную</anchor>",
+    "newerThanStable": "Ваша текущая версия ({{appVersion}}) новее последней стабильной версии ({{latestVersion}}). Если возникнут проблемы, скачайте последнюю стабильную версию на <anchor>coh3stats.com/desktop-app</anchor>."
   },
   "links": {
-    "website": "Посетите наш сайт <link>coh3stats.com</link>.",
+    "website": "Посетите наш сайт <anchor>coh3stats.com</anchor>.",
     "help": "Хотите помочь? <bugLink>Сообщите об ошибке</bugLink>, <donateLink>сделайте пожертвование</donateLink> или <discordLink>присоединяйтесь к нашему Discord и участвуйте!</discordLink>"
   },
   "logoAlt": "Логотип COH3 Stats",
   "getOnMsStore": "Получить в Microsoft Store",
   "arrangedTeams": {
     "title": "Собранные команды",
-    "description": "<link>Узнайте больше о собранных командах</link> и о том, как они работают в Company of Heroes 3."
+    "description": "<anchor>Узнайте больше о собранных командах</anchor> и о том, как они работают в Company of Heroes 3."
   },
   "reportingBug": {
     "title": "Сообщить об ошибке",

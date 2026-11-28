@@ -20,7 +20,7 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
   side,
   onTeamGroupsChange,
 }) => {
-  const { t } = useTranslation("game");
+  const { t, i18n } = useTranslation("game");
   const [teamData, setTeamData] = useState<TeamDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -163,8 +163,12 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
             {teamData.s > 0 ? `+${teamData.s}` : teamData.s}
           </Text>
           <Text>{winLossRatio}%</Text>
-          <Text c="green">{t("playerStats.winsShort", { value: teamData.w })}</Text>
-          <Text c="red">{t("playerStats.lossesShort", { value: teamData.l })}</Text>
+          <Text c="green">
+            {t("playerStats.winsShort", { value: teamData.w.toLocaleString(i18n.language) })}
+          </Text>
+          <Text c="red">
+            {t("playerStats.lossesShort", { value: teamData.l.toLocaleString(i18n.language) })}
+          </Text>
         </Group>
       </Group>
     </Paper>

@@ -32,6 +32,22 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
     return { hasError: true };
   }
 
+  // The error screen reads translations directly, so re-render it when the language
+  // changes (eg. the saved language is applied after the screen was already shown).
+  private handleLanguageChanged = () => {
+    if (this.state.hasError) {
+      this.forceUpdate();
+    }
+  };
+
+  componentDidMount() {
+    i18n.on("languageChanged", this.handleLanguageChanged);
+  }
+
+  componentWillUnmount() {
+    i18n.off("languageChanged", this.handleLanguageChanged);
+  }
+
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error("ErrorBoundary caught an error:", error, errorInfo);
     TauriError(error.toString());

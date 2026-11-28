@@ -7,13 +7,15 @@ export interface PlayerLossesProps {
 }
 
 export const PlayerLosses: React.FC<PlayerLossesProps> = ({ losses }) => {
-  const { t } = useTranslation("game");
+  const { t, i18n } = useTranslation("game");
   let content = "-";
   let color: MantineColor | undefined;
   if (losses !== undefined && losses !== null) {
     const lossesNumber = Number(losses);
     if (!isNaN(lossesNumber) && lossesNumber >= 0) {
-      content = t("playerStats.lossesShort", { value: lossesNumber });
+      content = t("playerStats.lossesShort", {
+        value: lossesNumber.toLocaleString(i18n.language),
+      });
       color = "red";
     }
   }

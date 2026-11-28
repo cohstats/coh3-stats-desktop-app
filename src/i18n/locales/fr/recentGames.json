@@ -3,7 +3,7 @@
   "refresh": "Actualiser",
   "clickRowHint": "Cliquez sur une ligne pour plus de détails",
   "showPlayerFlags": "Afficher les drapeaux des joueurs",
-  "onlyAutomatchShown": "Seules les parties rapides sont affichées<br/>Consultez la <link>fiche joueur en ligne</link> pour plus de parties",
+  "onlyAutomatchShown": "Seules les parties rapides sont affichées<br/>Consultez la <anchor>fiche joueur en ligne</anchor> pour plus de parties",
   "alerts": {
     "playerDetectedTitle": "Joueur détecté",
     "playerDetected": "Chargement automatique des parties récentes du joueur actuel (ID : {{id}})",

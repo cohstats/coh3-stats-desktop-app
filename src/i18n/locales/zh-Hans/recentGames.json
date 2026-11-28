@@ -3,7 +3,7 @@
   "refresh": "刷新",
   "clickRowHint": "点击行查看详细信息",
   "showPlayerFlags": "显示玩家国旗",
-  "onlyAutomatchShown": "仅显示自动匹配对局<br/>更多对局请查看<link>在线玩家资料卡</link>",
+  "onlyAutomatchShown": "仅显示自动匹配对局<br/>更多对局请查看<anchor>在线玩家资料卡</anchor>",
   "alerts": {
     "playerDetectedTitle": "已检测到玩家",
     "playerDetected": "正在自动加载当前玩家的最近对局（ID：{{id}}）",

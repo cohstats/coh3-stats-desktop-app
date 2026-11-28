@@ -3,7 +3,7 @@
   "refresh": "Refresh",
   "clickRowHint": "Click on the row for more details",
   "showPlayerFlags": "Show Player Flags",
-  "onlyAutomatchShown": "Only automatch games are shown<br/>See <link>online player card</link> for more games",
+  "onlyAutomatchShown": "Only automatch games are shown<br/>See <anchor>online player card</anchor> for more games",
   "alerts": {
     "playerDetectedTitle": "Player Detected",
     "playerDetected": "Automatically loading recent matches for current player (ID: {{id}})",

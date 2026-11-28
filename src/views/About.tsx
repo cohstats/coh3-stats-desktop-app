@@ -129,7 +129,7 @@ export const About: React.FC = () => {
                           t={t}
                           i18nKey="version.downloadManually"
                           components={{
-                            link: (
+                            anchor: (
                               <Anchor
                                 href="https://coh3stats.com/desktop-app"
                                 target="_blank"
@@ -154,7 +154,7 @@ export const About: React.FC = () => {
                         i18nKey="version.newerThanStable"
                         values={{ appVersion, latestVersion }}
                         components={{
-                          link: (
+                          anchor: (
                             <Anchor
                               href="https://coh3stats.com/desktop-app"
                               target="_blank"
@@ -175,7 +175,7 @@ export const About: React.FC = () => {
             <Trans
               t={t}
               i18nKey="links.website"
-              components={{ link: <Anchor onClick={() => open(config.COH3STATS_BASE_ULR)} /> }}
+              components={{ anchor: <Anchor onClick={() => open(config.COH3STATS_BASE_ULR)} /> }}
             />
           </Text>
           <Text component="p" size="sm">
@@ -245,7 +245,7 @@ export const About: React.FC = () => {
           t={t}
           i18nKey="arrangedTeams.description"
           components={{
-            link: <Anchor onClick={() => open("https://coh3stats.com/about#arrangedteams")} />,
+            anchor: <Anchor onClick={() => open("https://coh3stats.com/about#arrangedteams")} />,
           }}
         />
       </Text>

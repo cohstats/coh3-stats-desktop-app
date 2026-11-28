@@ -6,18 +6,18 @@
     "outdated": "The latest production version is reported as {{latestVersion}}.",
     "installUpdate": "Install Update",
     "checkForUpdates": "Check for Updates",
-    "downloadManually": "or <link>download manually</link>",
-    "newerThanStable": "Your current version ({{appVersion}}) is newer than the last reported stable version ({{latestVersion}}). If you experience any issues, you can download the latest stable version from <link>coh3stats.com/desktop-app</link>."
+    "downloadManually": "or <anchor>download manually</anchor>",
+    "newerThanStable": "Your current version ({{appVersion}}) is newer than the last reported stable version ({{latestVersion}}). If you experience any issues, you can download the latest stable version from <anchor>coh3stats.com/desktop-app</anchor>."
   },
   "links": {
-    "website": "Visit our website <link>coh3stats.com</link>.",
+    "website": "Visit our website <anchor>coh3stats.com</anchor>.",
     "help": "Want to help? <bugLink>Report a bug</bugLink>, <donateLink>make a donation</donateLink> or <discordLink>join our discord and get involved!</discordLink>"
   },
   "logoAlt": "COH3 Stats logo",
   "getOnMsStore": "Get the App on Microsoft Store",
   "arrangedTeams": {
     "title": "Arranged Teams",
-    "description": "<link>Learn more about arranged teams</link> and how they work in Company of Heroes 3."
+    "description": "<anchor>Learn more about arranged teams</anchor> and how they work in Company of Heroes 3."
   },
   "reportingBug": {
     "title": "Reporting a bug",

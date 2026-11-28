@@ -7,13 +7,13 @@ export interface PlayerWinsProps {
 }
 
 export const PlayerWins: React.FC<PlayerWinsProps> = ({ wins }) => {
-  const { t } = useTranslation("game");
+  const { t, i18n } = useTranslation("game");
   let content = "-";
   let color: MantineColor | undefined;
   if (wins !== undefined && wins !== null) {
     const winsNumber = Number(wins);
     if (!isNaN(winsNumber) && winsNumber >= 0) {
-      content = t("playerStats.winsShort", { value: winsNumber });
+      content = t("playerStats.winsShort", { value: winsNumber.toLocaleString(i18n.language) });
       color = "green";
     }
   }

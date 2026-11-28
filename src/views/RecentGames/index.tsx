@@ -467,7 +467,7 @@ export const RecentGames: React.FC = () => {
               i18nKey="onlyAutomatchShown"
               components={{
                 br: <br />,
-                link: (
+                anchor: (
                   <Anchor
                     onClick={() => openLink(coh3statsPlayerProfile(currentPlayerRelicId))}
                     style={{ cursor: "pointer" }}

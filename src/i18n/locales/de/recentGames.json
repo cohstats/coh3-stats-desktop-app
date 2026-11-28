@@ -3,7 +3,7 @@
   "refresh": "Aktualisieren",
   "clickRowHint": "Klicke auf eine Zeile für weitere Details",
   "showPlayerFlags": "Spielerflaggen anzeigen",
-  "onlyAutomatchShown": "Es werden nur Automatch-Spiele angezeigt<br/>Weitere Spiele findest du auf der <link>Online-Spielerkarte</link>",
+  "onlyAutomatchShown": "Es werden nur Automatch-Spiele angezeigt<br/>Weitere Spiele findest du auf der <anchor>Online-Spielerkarte</anchor>",
   "alerts": {
     "playerDetectedTitle": "Spieler erkannt",
     "playerDetected": "Letzte Spiele des aktuellen Spielers werden automatisch geladen (ID: {{id}})",

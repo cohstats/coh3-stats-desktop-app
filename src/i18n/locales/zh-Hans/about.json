@@ -6,18 +6,18 @@
     "outdated": "最新正式版本为 {{latestVersion}}。",
     "installUpdate": "安装更新",
     "checkForUpdates": "检查更新",
-    "downloadManually": "或<link>手动下载</link>",
-    "newerThanStable": "您当前的版本（{{appVersion}}）比最新发布的稳定版本（{{latestVersion}}）更新。如果遇到问题，可以从 <link>coh3stats.com/desktop-app</link> 下载最新的稳定版本。"
+    "downloadManually": "或<anchor>手动下载</anchor>",
+    "newerThanStable": "您当前的版本（{{appVersion}}）比最新发布的稳定版本（{{latestVersion}}）更新。如果遇到问题，可以从 <anchor>coh3stats.com/desktop-app</anchor> 下载最新的稳定版本。"
   },
   "links": {
-    "website": "访问我们的网站 <link>coh3stats.com</link>。",
+    "website": "访问我们的网站 <anchor>coh3stats.com</anchor>。",
     "help": "想帮忙吗？<bugLink>报告错误</bugLink>、<donateLink>捐助我们</donateLink>，或<discordLink>加入我们的 Discord 一起参与！</discordLink>"
   },
   "logoAlt": "COH3 Stats 标志",
   "getOnMsStore": "从 Microsoft Store 获取应用",
   "arrangedTeams": {
     "title": "预组队伍",
-    "description": "<link>了解更多关于预组队伍的信息</link>，以及它们在 Company of Heroes 3 中的运作方式。"
+    "description": "<anchor>了解更多关于预组队伍的信息</anchor>，以及它们在 Company of Heroes 3 中的运作方式。"
   },
   "reportingBug": {
     "title": "报告错误",

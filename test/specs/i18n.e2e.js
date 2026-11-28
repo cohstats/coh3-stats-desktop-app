@@ -108,6 +108,21 @@ describe("Translations", () => {
     }
   });
 
+  it("Should not use HTML void element names as <Trans> components", () => {
+    // <Trans> treats these as self-closing, so eg. <link>text</link> renders an empty
+    // link with the text outside of it. Use another name (eg. <anchor>).
+    const voidTag = /<(area|base|col|embed|hr|img|input|link|meta|param|source|track|wbr)>/;
+    for (const { code } of LANGUAGES) {
+      for (const file of fs.readdirSync(path.join(SRC_I18N, "locales", code))) {
+        const raw = fs.readFileSync(path.join(SRC_I18N, "locales", code, file), "utf8");
+        expect({ file: `${code}/${file}`, match: raw.match(voidTag)?.[0] ?? null }).toEqual({
+          file: `${code}/${file}`,
+          match: null,
+        });
+      }
+    }
+  });
+
   for (const language of [...OTHER_LANGUAGES, ENGLISH]) {
     describe(`${language.label} (${language.code})`, () => {
       const common = readLocale(language.code, "common");

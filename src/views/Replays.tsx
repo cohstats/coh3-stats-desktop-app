@@ -26,7 +26,7 @@ export const Replays: React.FC = () => {
               t={t}
               i18nKey="cohdb.visit"
               components={{
-                link: <Anchor onClick={() => openLink(config.COHDB_BASE_URL)} fw={700} />,
+                anchor: <Anchor onClick={() => openLink(config.COHDB_BASE_URL)} fw={700} />,
               }}
             />
           </Text>
@@ -36,7 +36,7 @@ export const Replays: React.FC = () => {
               t={t}
               i18nKey="coh3stats"
               components={{
-                link: <Anchor onClick={() => openLink("https://coh3stats.com")} fw={700} />,
+                anchor: <Anchor onClick={() => openLink("https://coh3stats.com")} fw={700} />,
               }}
             />
           </Text>

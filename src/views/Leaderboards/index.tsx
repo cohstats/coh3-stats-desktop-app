@@ -218,7 +218,7 @@ export const Leaderboards: React.FC = () => {
         </Container>
         <Space h="md" />
         {error !== null ? (
-          <ErrorCard title={t("error.title")} body={error || t("error.fallback")} />
+          <ErrorCard title={t("error.title")} body={t("error.fallback")} />
         ) : (
           <DataTable
             withTableBorder={true}

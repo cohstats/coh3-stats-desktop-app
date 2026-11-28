@@ -1,8 +1,8 @@
 {
   "title": "Analyse des replays",
   "cohdb": {
-    "visit": "Rendez-vous sur <link>cohdb.com</link> pour mettre en ligne et analyser vos replays de Company of Heroes 3.",
+    "visit": "Rendez-vous sur <anchor>cohdb.com</anchor> pour mettre en ligne et analyser vos replays de Company of Heroes 3.",
     "description": "COHDB propose des outils complets d'analyse de replays pour vous aider à progresser et à revoir vos parties."
   },
-  "coh3stats": "Vous pouvez aussi consulter <link>coh3stats.com</link> pour plus de statistiques et de classements."
+  "coh3stats": "Vous pouvez aussi consulter <anchor>coh3stats.com</anchor> pour plus de statistiques et de classements."
 }
