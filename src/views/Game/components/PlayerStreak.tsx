@@ -1,11 +1,13 @@
 import { MantineColor, Text, Tooltip } from "@mantine/core";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export interface PlayerStreakProps {
   streak: unknown;
 }
 
 export const PlayerStreak: React.FC<PlayerStreakProps> = ({ streak }) => {
+  const { t } = useTranslation("game");
   let content = "-";
   let color: MantineColor | undefined;
   if (streak !== undefined && streak !== null) {
@@ -23,7 +25,7 @@ export const PlayerStreak: React.FC<PlayerStreakProps> = ({ streak }) => {
   }
   return (
     <>
-      <Tooltip label="Win streak">
+      <Tooltip label={t("playerStats.streak")}>
         <Text c={color}>{content}</Text>
       </Tooltip>
     </>

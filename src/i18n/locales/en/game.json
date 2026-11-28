@@ -1,0 +1,60 @@
+{
+  "waitingForGame": "Waiting for a game",
+  "waitingForLogfile": "Waiting for logfile",
+  "playerCard": {
+    "you": "(You)",
+    "factionBestRank": "R #<b>{{rank}}</b> in {{mode}} -",
+    "factionWinRate_one": "WR <b>{{winRate}}%</b> in <b>{{count}}</b> game |",
+    "factionWinRate_other": "WR <b>{{winRate}}%</b> in <b>{{count}}</b> games |",
+    "totalWinRate_one": "Total WR <b>{{winRate}}%</b> in <b>{{count}}</b> game",
+    "totalWinRate_other": "Total WR <b>{{winRate}}%</b> in <b>{{count}}</b> games"
+  },
+  "playerStats": {
+    "rank": "Rank",
+    "elo": "ELO",
+    "streak": "Win streak",
+    "winRatio": "Win Ratio",
+    "wins": "Wins",
+    "losses": "Losses",
+    "winsShort": "{{value}}W",
+    "lossesShort": "{{value}}L"
+  },
+  "mapCard": {
+    "title": "Map - {{name}}"
+  },
+  "summary": {
+    "totalElo": "Total ELO",
+    "averageElo": "Average ELO",
+    "averageWinRate": "Average WinRate",
+    "mapWinRate": "Map WinRate Composition",
+    "basedOnComposition": "Based on team composition {{composition}}.",
+    "analysisFromPatch": "Map game analysis from patch",
+    "mapStatsError": "Error fetching map stats. Please report on Discord."
+  },
+  "arrangedTeam": {
+    "checking": "Checking for arranged team...",
+    "playerFallback": "Player {{id}}",
+    "knownFriends": "Known Friends: {{names}}",
+    "friendsGroup": "Friends Group",
+    "friendsGroupInfo": "These players have played together in various teams. Most likely they are all playing together.",
+    "randomTeam": "Random Team",
+    "randomTeamInfo": "It's still possible that this team is not yet tracked by coh3stats, head over to the about page to learn more about arranged teams.",
+    "arrangedTeam": "Arranged Team",
+    "eloRating": "ELO Rating"
+  },
+  "gameState": {
+    "tooltip": "Current game state - shows whether you are in menu, loading, or in-game",
+    "iconAlt": "Game state",
+    "states": {
+      "Closed": "Closed",
+      "Menu": "Menu",
+      "Loading": "Loading",
+      "InGame": "InGame"
+    }
+  },
+  "onlinePlayers": {
+    "tooltip": "Amount of online Steam players in Company of Heroes 3 as of {{date}}",
+    "playersInGame": "Players in game",
+    "notAvailable": "N/A"
+  }
+}

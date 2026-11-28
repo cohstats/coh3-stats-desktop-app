@@ -1,0 +1,97 @@
+{
+  "title": "최근 게임",
+  "refresh": "새로고침",
+  "clickRowHint": "행을 클릭하면 자세한 정보를 볼 수 있습니다",
+  "showPlayerFlags": "플레이어 국기 표시",
+  "onlyAutomatchShown": "자동 매칭 게임만 표시됩니다<br/>더 많은 게임은 <link>온라인 플레이어 카드</link>에서 확인하세요",
+  "alerts": {
+    "playerDetectedTitle": "플레이어 감지됨",
+    "playerDetected": "현재 플레이어의 최근 경기를 자동으로 불러오는 중입니다 (ID: {{id}})",
+    "waitingForPlayerTitle": "플레이어 대기 중",
+    "waitingForPlayer": "게임을 시작하거나 참가하면 최근 전적을 자동으로 불러옵니다.",
+    "waitingForLogFileTitle": "로그 파일 대기 중",
+    "waitingForLogFile": "게임 로그 파일을 찾는 중..."
+  },
+  "errors": {
+    "renderTitle": "최근 경기를 표시하는 중 오류가 발생했습니다",
+    "missingData": "경기 데이터 또는 플레이어 프로필 ID가 없습니다",
+    "noProfileId": "플레이어 프로필 ID가 없습니다",
+    "loadFailed": "전적을 불러오지 못했습니다",
+    "notificationTitle": "오류"
+  },
+  "table": {
+    "columns": {
+      "played": "플레이",
+      "result": "결과",
+      "axisPlayers": "추축군 플레이어",
+      "alliesPlayers": "연합군 플레이어",
+      "map": "맵",
+      "mode": "모드"
+    },
+    "details": "상세"
+  },
+  "results": {
+    "victory": "승리",
+    "defeat": "패배",
+    "victoryShort": "승",
+    "defeatShort": "패",
+    "desync": "동기화 오류",
+    "error": "오류"
+  },
+  "matchTypes": {
+    "custom": "사용자 지정",
+    "versus": "{{size}} vs {{size}}",
+    "versusAi": "{{size}}v{{size}} AI {{difficulty}}",
+    "unknown": "알 수 없음",
+    "difficulty": {
+      "easy": "쉬움",
+      "medium": "보통",
+      "hard": "어려움",
+      "expert": "전문가"
+    }
+  },
+  "players": {
+    "notAvailable": "없음",
+    "fallbackName": "플레이어 {{id}}",
+    "unrankedTooltip": "이 모드에서 랭크가 없는 플레이어입니다.\n플레이한 게임이 10판 미만입니다.",
+    "customEloTooltip": "사용자 지정 게임에 표시되는 ELO는 정확하지 않습니다. 사용자 지정 게임은 ELO에 영향을 주지 않습니다."
+  },
+  "drawer": {
+    "openInBrowser": "브라우저에서 열기",
+    "urlCopied": "URL이 클립보드에 복사됨",
+    "title": "경기 상세 - {{matchType}} - {{map}}",
+    "playedOn": "{{date}}에 플레이",
+    "duration": "게임 시간 {{duration}}"
+  },
+  "details": {
+    "groups": {
+      "units": "유닛",
+      "squads": "분대",
+      "vehicles": "차량",
+      "strategyPoints": "전략 거점",
+      "abilitiesUsed": "사용한 능력"
+    },
+    "columns": {
+      "factionEloAlias": "진영 / ELO / 이름",
+      "damageDealt": "가한 피해",
+      "kd": "K / D",
+      "killed": "처치",
+      "lost": "손실",
+      "madeLost": "생산 / 손실",
+      "capturedLost": "점령 / 손실",
+      "recaptured": "재점령",
+      "unitAbilities": "유닛",
+      "battlegroupAbilities": "전투단",
+      "apm": "APM",
+      "gameTime": "게임 시간"
+    },
+    "tooltips": {
+      "apm": "분당 행동 수",
+      "averageApm": "평균 분당 행동 수",
+      "legend": "<strong>전략 거점 재점령</strong> - 플레이어가 거점을 무력화하면 재점령으로 집계됩니다.<br/><strong>게임 시간</strong> - 게임에 참여한 시간입니다. 팀의 다른 플레이어보다 짧다면 게임이 끝나기 전에 나간 것입니다.<br/><strong>APM</strong> - 분당 행동 수.<br/><strong>전투단</strong> - 전투단 능력 사용 횟수"
+    },
+    "imageAlt": {
+      "infantry": "보병"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "waitingForGame": "게임 대기 중",
+  "waitingForLogfile": "로그 파일 대기 중",
+  "playerCard": {
+    "you": "(나)",
+    "factionBestRank": "{{mode}} 최고 #<b>{{rank}}</b> -",
+    "factionWinRate_other": "승률 <b>{{winRate}}%</b> (<b>{{count}}</b>게임) |",
+    "totalWinRate_other": "전체 승률 <b>{{winRate}}%</b> (<b>{{count}}</b>게임)"
+  },
+  "playerStats": {
+    "rank": "순위",
+    "elo": "ELO",
+    "streak": "연승/연패",
+    "winRatio": "승률",
+    "wins": "승리",
+    "losses": "패배",
+    "winsShort": "{{value}}승",
+    "lossesShort": "{{value}}패"
+  },
+  "mapCard": {
+    "title": "맵 - {{name}}"
+  },
+  "summary": {
+    "totalElo": "총 ELO",
+    "averageElo": "평균 ELO",
+    "averageWinRate": "평균 승률",
+    "mapWinRate": "맵 진영 조합 승률",
+    "basedOnComposition": "진영 조합 {{composition}} 기준.",
+    "analysisFromPatch": "맵 분석 기준 패치",
+    "mapStatsError": "맵 통계를 불러오지 못했습니다. Discord에 제보해 주세요."
+  },
+  "arrangedTeam": {
+    "checking": "고정 팀 확인 중...",
+    "playerFallback": "플레이어 {{id}}",
+    "knownFriends": "알려진 친구: {{names}}",
+    "friendsGroup": "친구 그룹",
+    "friendsGroupInfo": "이 플레이어들은 여러 팀에서 함께 플레이한 적이 있습니다. 함께 플레이하고 있을 가능성이 높습니다.",
+    "randomTeam": "랜덤 팀",
+    "randomTeamInfo": "coh3stats에서 아직 추적하지 않는 팀일 수도 있습니다. 고정 팀에 대한 자세한 내용은 정보 페이지를 확인하세요.",
+    "arrangedTeam": "고정 팀",
+    "eloRating": "ELO 점수"
+  },
+  "gameState": {
+    "tooltip": "현재 게임 상태 - 메뉴, 로딩 중, 게임 중인지 표시합니다",
+    "iconAlt": "게임 상태",
+    "states": {
+      "Closed": "종료됨",
+      "Menu": "메뉴",
+      "Loading": "로딩 중",
+      "InGame": "게임 중"
+    }
+  },
+  "onlinePlayers": {
+    "tooltip": "Company of Heroes 3 Steam 접속자 수 ({{date}} 기준)",
+    "playersInGame": "접속 중인 플레이어",
+    "notAvailable": "없음"
+  }
+}

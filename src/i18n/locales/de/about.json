@@ -1,0 +1,35 @@
+{
+  "title": "Über {{appName}}",
+  "version": {
+    "label": "Version",
+    "msStoreEdition": "Microsoft Store Edition – Updates werden über den Microsoft Store verwaltet",
+    "outdated": "Die neueste Produktionsversion ist {{latestVersion}}.",
+    "installUpdate": "Update installieren",
+    "checkForUpdates": "Nach Updates suchen",
+    "downloadManually": "oder <link>manuell herunterladen</link>",
+    "newerThanStable": "Deine aktuelle Version ({{appVersion}}) ist neuer als die zuletzt gemeldete stabile Version ({{latestVersion}}). Falls Probleme auftreten, kannst du die neueste stabile Version von <link>coh3stats.com/desktop-app</link> herunterladen."
+  },
+  "links": {
+    "website": "Besuche unsere Website <link>coh3stats.com</link>.",
+    "help": "Möchtest du helfen? <bugLink>Melde einen Fehler</bugLink>, <donateLink>spende</donateLink> oder <discordLink>tritt unserem Discord bei und mach mit!</discordLink>"
+  },
+  "logoAlt": "COH3 Stats Logo",
+  "getOnMsStore": "App im Microsoft Store herunterladen",
+  "arrangedTeams": {
+    "title": "Feste Teams",
+    "description": "<link>Erfahre mehr über feste Teams</link> und wie sie in Company of Heroes 3 funktionieren."
+  },
+  "reportingBug": {
+    "title": "Fehler melden",
+    "description": "Bei Problemen melde sie bitte im Discord-Kanal bugs-and-questions mit möglichst vielen Details, einschließlich der warnings.log:",
+    "appLogs": "Du kannst auch die Logs der App {{appName}} mitschicken. Sie befinden sich hier:"
+  },
+  "donate": {
+    "title": "Spenden",
+    "button": "Spenden",
+    "kofiAlt": "Ko-fi-Spenden",
+    "paragraph1": "COH3 Stats bietet umfassende Analysen und Datenverarbeitung in Echtzeit für die Company of Heroes 3 Community. Der Betrieb dieser Dienste erfordert erhebliche Serverressourcen und Bandbreite, die laufende Kosten verursachen.",
+    "paragraph2": "Deine Spende hilft, die Serverkosten und Verbesserungen der Plattform zu decken. Jeder Beitrag unterstützt direkt die Infrastruktur, die COH3 Stats zuverlässig am Laufen hält.",
+    "paragraph3": "Wir danken allen, die uns unterstützt haben. Eure Großzügigkeit ermöglicht es uns, diese Dienste der gesamten COH3 Community kostenlos anzubieten. Vielen Dank!"
+  }
+}

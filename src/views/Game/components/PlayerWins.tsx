@@ -1,23 +1,25 @@
 import { MantineColor, Text, Tooltip } from "@mantine/core";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export interface PlayerWinsProps {
   wins: unknown;
 }
 
 export const PlayerWins: React.FC<PlayerWinsProps> = ({ wins }) => {
+  const { t } = useTranslation("game");
   let content = "-";
   let color: MantineColor | undefined;
   if (wins !== undefined && wins !== null) {
     const winsNumber = Number(wins);
     if (!isNaN(winsNumber) && winsNumber >= 0) {
-      content = winsNumber + "W";
+      content = t("playerStats.winsShort", { value: winsNumber });
       color = "green";
     }
   }
   return (
     <>
-      <Tooltip label="Wins">
+      <Tooltip label={t("playerStats.wins")}>
         <Text c={color}>{content}</Text>
       </Tooltip>
     </>

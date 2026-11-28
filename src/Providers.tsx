@@ -10,6 +10,7 @@ import { SteamOnlinePlayersProvider } from "./providers/SteamOnlinePlayersProvid
 import { useFontScale } from "./config-store/fontScaleConfig";
 import { FontScaleInjector } from "./providers/FontScaleInjector";
 import { UpdaterProvider } from "./providers/UpdaterProvider";
+import { LanguageSync } from "./providers/LanguageSync";
 
 interface ProvidersProps {
   children?: React.ReactNode;
@@ -110,6 +111,7 @@ export const Providers: React.FC<ProvidersProps> = ({ children }) => {
         }}
       >
         <FontScaleInjector />
+        <LanguageSync />
         <Notifications pauseResetOnHover="notification" />
         <UpdaterProvider>
           <SteamOnlinePlayersProvider>

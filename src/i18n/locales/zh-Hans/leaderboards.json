@@ -1,0 +1,33 @@
+{
+  "filters": {
+    "region": "地区",
+    "platform": "平台",
+    "faction": "阵营",
+    "type": "类型"
+  },
+  "regions": {
+    "global": "全球",
+    "europe": "欧洲",
+    "na": "北美",
+    "me": "中东",
+    "asia": "亚洲",
+    "sa": "南美",
+    "oceania": "大洋洲",
+    "africa": "非洲",
+    "unkown": "未知"
+  },
+  "columns": {
+    "rank": "排名",
+    "tier": "等级",
+    "alias": "别名",
+    "streak": "连胜",
+    "wins": "胜利",
+    "losses": "失败",
+    "ratio": "胜率",
+    "total": "总计"
+  },
+  "error": {
+    "title": "获取排行榜时出错",
+    "fallback": "无法加载排行榜数据"
+  }
+}

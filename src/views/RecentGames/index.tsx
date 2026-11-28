@@ -17,6 +17,7 @@ import {
 import { IconInfoCircle, IconRefresh, IconEyePlus } from "@tabler/icons-react";
 import { open as openLink } from "@tauri-apps/plugin-shell";
 import { DataTable } from "mantine-datatable";
+import { Trans, useTranslation } from "react-i18next";
 import { useDisclosure, useLocalStorage } from "@mantine/hooks";
 import { getPlayerMatches } from "../../utils/coh3-matches";
 import { coh3statsPlayerProfile } from "../../utils/external-routes";
@@ -24,7 +25,7 @@ import { ProcessedMatch } from "../../utils/data-types";
 import { showNotification } from "../../utils/notifications";
 import { useLogFilePath, usePlayerProfileID } from "../../game-data-provider/configValues";
 import {
-  matchTypesAsObject,
+  getMatchTypeName,
   raceIDs,
   getMatchDuration,
   getMatchPlayersByFaction,
@@ -39,33 +40,30 @@ import classes from "./matches-table.module.css";
 import events from "../../mixpanel/mixpanel";
 
 /**
- * Simple time ago calculation
+ * Simple time ago calculation, localized with Intl.RelativeTimeFormat
  */
-const getTimeAgo = (timestamp: number): string => {
+const getTimeAgo = (timestamp: number, language: string): string => {
   const now = Math.floor(Date.now() / 1000); // Current time in seconds
   const diff = now - timestamp;
+  const rtf = new Intl.RelativeTimeFormat(language, { numeric: "auto" });
 
   if (diff < 60) {
-    return "just now";
+    return rtf.format(0, "second");
   } else if (diff < 3600) {
-    const minutes = Math.floor(diff / 60);
-    return `${minutes} min${minutes !== 1 ? "s" : ""} ago`;
+    return rtf.format(-Math.floor(diff / 60), "minute");
   } else if (diff < 86400) {
-    const hours = Math.floor(diff / 3600);
-    return `${hours} hour${hours !== 1 ? "s" : ""} ago`;
+    return rtf.format(-Math.floor(diff / 3600), "hour");
   } else if (diff < 2592000) {
-    const days = Math.floor(diff / 86400);
-    return `${days} day${days !== 1 ? "s" : ""} ago`;
+    return rtf.format(-Math.floor(diff / 86400), "day");
   } else if (diff < 31536000) {
-    const months = Math.floor(diff / 2592000);
-    return `${months} month${months !== 1 ? "s" : ""} ago`;
+    return rtf.format(-Math.floor(diff / 2592000), "month");
   } else {
-    const years = Math.floor(diff / 31536000);
-    return `${years} year${years !== 1 ? "s" : ""} ago`;
+    return rtf.format(-Math.floor(diff / 31536000), "year");
   }
 };
 
 export const RecentGames: React.FC = () => {
+  const { t, i18n } = useTranslation("recentGames");
   const [matchData, setMatchData] = useState<ProcessedMatch[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -86,7 +84,7 @@ export const RecentGames: React.FC = () => {
 
   const loadPlayerMatches = async (relicProfileId: string) => {
     if (!relicProfileId.trim()) {
-      setError("No player profile ID available");
+      setError(t("errors.noProfileId"));
       return;
     }
 
@@ -97,10 +95,10 @@ export const RecentGames: React.FC = () => {
       const data = await getPlayerMatches(relicProfileId);
       setMatchData(data);
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Failed to load match history";
+      const errorMessage = err instanceof Error ? err.message : t("errors.loadFailed");
       setError(errorMessage);
       showNotification({
-        title: "Error",
+        title: t("errors.notificationTitle"),
         message: errorMessage,
         type: "error",
         autoCloseInMs: 5000,
@@ -150,7 +148,7 @@ export const RecentGames: React.FC = () => {
   if (error) {
     return (
       <Box p="md">
-        <ErrorCard title={"Error rendering recent matches"} body={JSON.stringify(error)} />
+        <ErrorCard title={t("errors.renderTitle")} body={JSON.stringify(error)} />
       </Box>
     );
   }
@@ -160,33 +158,36 @@ export const RecentGames: React.FC = () => {
       <Box p="md" pt={"xs"}>
         <Stack gap="md">
           <Group justify="space-between" align="center">
-            <Title order={2}>Recent Games</Title>
+            <Title order={2}>{t("title")}</Title>
             <Button
               leftSection={<IconRefresh size={16} />}
               onClick={handleRefresh}
               disabled={loading || !currentPlayerRelicId}
               variant="light"
             >
-              Refresh
+              {t("refresh")}
             </Button>
           </Group>
 
           {/* Show current player info when available */}
           {currentPlayerRelicId && (
-            <Alert icon={<IconInfoCircle size={16} />} title="Player Detected" color="green">
-              <Text size="sm">
-                Automatically loading recent matches for current player (ID:{" "}
-                {currentPlayerRelicId})
-              </Text>
+            <Alert
+              icon={<IconInfoCircle size={16} />}
+              title={t("alerts.playerDetectedTitle")}
+              color="green"
+            >
+              <Text size="sm">{t("alerts.playerDetected", { id: currentPlayerRelicId })}</Text>
             </Alert>
           )}
 
           {/* Show waiting message when no player is detected */}
           {!currentPlayerRelicId && logFilePath !== undefined && (
-            <Alert icon={<IconInfoCircle size={16} />} title="Waiting for Player" color="blue">
-              <Text size="sm">
-                Start or join a game to automatically load your recent match history.
-              </Text>
+            <Alert
+              icon={<IconInfoCircle size={16} />}
+              title={t("alerts.waitingForPlayerTitle")}
+              color="blue"
+            >
+              <Text size="sm">{t("alerts.waitingForPlayer")}</Text>
             </Alert>
           )}
 
@@ -194,17 +195,14 @@ export const RecentGames: React.FC = () => {
           {logFilePath === undefined && (
             <Alert
               icon={<IconInfoCircle size={16} />}
-              title="Waiting for Log File"
+              title={t("alerts.waitingForLogFileTitle")}
               color="yellow"
             >
-              <Text size="sm">Waiting for game log file to be detected...</Text>
+              <Text size="sm">{t("alerts.waitingForLogFile")}</Text>
             </Alert>
           )}
 
-          <ErrorCard
-            title={"Error rendering recent matches"}
-            body={"Missing matchData or profileID"}
-          />
+          <ErrorCard title={t("errors.renderTitle")} body={t("errors.missingData")} />
         </Stack>
       </Box>
     );
@@ -220,14 +218,14 @@ export const RecentGames: React.FC = () => {
         />
 
         <Group justify="space-between" align="center">
-          <Title order={2}>Recent Games</Title>
+          <Title order={2}>{t("title")}</Title>
           <Button
             leftSection={<IconRefresh size={16} />}
             onClick={handleRefresh}
             disabled={loading || !currentPlayerRelicId}
             variant="light"
           >
-            Refresh
+            {t("refresh")}
           </Button>
         </Group>
 
@@ -235,7 +233,7 @@ export const RecentGames: React.FC = () => {
           <Group gap={5} wrap={"nowrap"}>
             <IconInfoCircle size={18} />
             <Text span size={"sm"}>
-              Click on the row for more details
+              {t("clickRowHint")}
             </Text>
           </Group>
           <Switch
@@ -243,7 +241,7 @@ export const RecentGames: React.FC = () => {
             onChange={(event) => {
               setShowCountryFlag(`${event.currentTarget.checked}`);
             }}
-            label="Show Player Flags"
+            label={t("showPlayerFlags")}
           />
         </Flex>
 
@@ -273,7 +271,9 @@ export const RecentGames: React.FC = () => {
           columns={[
             {
               accessor: "completiontime",
-              title: "Played",
+              title: (
+                <span data-testid="recent-games-column-played">{t("table.columns.played")}</span>
+              ),
               textAlign: "center",
               width: 110,
               render: (record) => {
@@ -300,7 +300,7 @@ export const RecentGames: React.FC = () => {
                       )}
                     </div>
                     <Text size="xs" c="dimmed">
-                      {getTimeAgo(record.completiontime as number)}
+                      {getTimeAgo(record.completiontime as number, i18n.language)}
                     </Text>
                   </>
                 );
@@ -308,7 +308,7 @@ export const RecentGames: React.FC = () => {
             },
             {
               accessor: "result",
-              title: "Result",
+              title: t("table.columns.result"),
               textAlign: "center",
               render: (record) => {
                 if (!currentPlayerRelicId) return null;
@@ -333,7 +333,7 @@ export const RecentGames: React.FC = () => {
                         className={`${classes["row-indicator"]} ${classes["win-indicator"]}`}
                       ></div>
                       <Badge color={"blue"} variant="filled" w={"9ch"}>
-                        V +{ratingChange}
+                        {t("results.victoryShort")} +{ratingChange}
                       </Badge>
                     </div>
                   );
@@ -347,20 +347,20 @@ export const RecentGames: React.FC = () => {
                           {ratingChange}
                         </div>
                         <Badge color={"red"} variant="filled" w={"9ch"}>
-                          D {ratingChange}
+                          {t("results.defeatShort")} {ratingChange}
                         </Badge>
                       </>
                     );
                   } else if (playerResult?.resulttype === 4) {
                     return (
                       <Badge color={"gray"} variant="filled" w={"14ch"}>
-                        DE-SYNC
+                        {t("results.desync")}
                       </Badge>
                     );
                   } else {
                     return (
                       <Badge color={"gray"} variant="filled" w={"14ch"}>
-                        ERROR
+                        {t("results.error")}
                       </Badge>
                     );
                   }
@@ -369,7 +369,7 @@ export const RecentGames: React.FC = () => {
             },
             {
               accessor: "axis_players",
-              title: "Axis Players",
+              title: t("table.columns.axisPlayers"),
               textAlign: "left",
               width: "50%",
               render: (record) => {
@@ -389,7 +389,7 @@ export const RecentGames: React.FC = () => {
             },
             {
               accessor: "allies_players",
-              title: "Allies Players",
+              title: t("table.columns.alliesPlayers"),
               textAlign: "left",
               width: "50%",
               render: (record) => {
@@ -409,7 +409,7 @@ export const RecentGames: React.FC = () => {
             },
             {
               accessor: "mapname",
-              title: "Map",
+              title: t("table.columns.map"),
               width: "90px",
               textAlign: "center",
               render: (record) => {
@@ -417,14 +417,11 @@ export const RecentGames: React.FC = () => {
               },
             },
             {
-              title: "Mode",
+              title: t("table.columns.mode"),
               accessor: "matchtype_id",
               textAlign: "center",
               render: ({ matchtype_id, startgametime, completiontime }) => {
-                const matchType =
-                  matchTypesAsObject[matchtype_id as number]["localizedName"] ||
-                  matchTypesAsObject[matchtype_id as number]["name"] ||
-                  "unknown";
+                const matchType = getMatchTypeName(matchtype_id as number);
                 return (
                   <>
                     <div style={{ whiteSpace: "nowrap" }}>{matchType}</div>
@@ -444,6 +441,7 @@ export const RecentGames: React.FC = () => {
                   <Button
                     variant="default"
                     size="compact-md"
+                    data-testid="recent-games-details-button"
                     onClick={() => {
                       setSelectedMatchRecord(record as unknown as ProcessedMatch);
                       open();
@@ -452,7 +450,7 @@ export const RecentGames: React.FC = () => {
                     <Group gap="xs" wrap="nowrap">
                       <IconEyePlus size={18} />
                       <Text component="span" visibleFrom="md">
-                        Details
+                        {t("table.details")}
                       </Text>
                     </Group>
                   </Button>
@@ -464,15 +462,19 @@ export const RecentGames: React.FC = () => {
 
         {currentPlayerRelicId && (
           <Text span size={"sm"} ta={"center"}>
-            Only automatch games are shown <br />
-            See{" "}
-            <Anchor
-              onClick={() => openLink(coh3statsPlayerProfile(currentPlayerRelicId))}
-              style={{ cursor: "pointer" }}
-            >
-              online player card
-            </Anchor>{" "}
-            for more games
+            <Trans
+              t={t}
+              i18nKey="onlyAutomatchShown"
+              components={{
+                br: <br />,
+                link: (
+                  <Anchor
+                    onClick={() => openLink(coh3statsPlayerProfile(currentPlayerRelicId))}
+                    style={{ cursor: "pointer" }}
+                  />
+                ),
+              }}
+            />
           </Text>
         )}
       </Stack>

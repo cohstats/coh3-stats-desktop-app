@@ -1,0 +1,65 @@
+{
+  "mainMenu": {
+    "game": "Game",
+    "recentGames": "Recent Games",
+    "leaderboards": "Leaderboards",
+    "settings": "Settings",
+    "replays": "Replays",
+    "about": "About",
+    "debug": "Debug"
+  },
+  "window": {
+    "minimize": "Minimize window",
+    "maximize": "Maximize window",
+    "close": "Close window"
+  },
+  "colorScheme": {
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
+  },
+  "discord": {
+    "tooltip": "Discord channel",
+    "linkTitle": "Link to our Discord channel"
+  },
+  "errors": {
+    "title": "Oops! Something went wrong.",
+    "defaultMessage": "There was an error rendering this component.",
+    "reportOnDiscord": "Please report this problem in our Discord with as many details as possible.",
+    "warningsLogHint": "Try to provide a warnings.log file located at:",
+    "appLogsHint": "You can also provide the logs from the COH3 Stats Desktop app which are located here:",
+    "views": {
+      "game": "Error in Game view. Please try refreshing.",
+      "settings": "Error in Settings view. Please try again later.",
+      "replays": "Error loading Replays. Please check your connection.",
+      "about": "Error loading About page. Please try again.",
+      "recentGames": "Error loading Recent Games. Please check your connection and try again.",
+      "leaderboards": "Error loading Leaderboards. Please check your connection and try again."
+    }
+  },
+  "updater": {
+    "modalTitle": "Update Available",
+    "newVersionAvailable": "A new version <strong>{{version}}</strong> is available.",
+    "releaseNotes": "Release Notes:",
+    "downloading": "Downloading update... {{progress}}%",
+    "installLater": "Install Later",
+    "installNow": "Install Now",
+    "noUpdates": {
+      "title": "No Updates",
+      "message": "You're running the latest version."
+    },
+    "installed": {
+      "title": "Update Installed",
+      "message": "The application will now restart to complete the update."
+    },
+    "failed": {
+      "title": "Update Failed",
+      "message": "Failed to download or install the update. Please try again later."
+    }
+  },
+  "factions": {
+    "american": "US Forces",
+    "german": "Wehrmacht",
+    "dak": "Deutsches Afrikakorps",
+    "british": "British Forces"
+  }
+}

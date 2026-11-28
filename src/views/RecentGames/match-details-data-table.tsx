@@ -1,4 +1,5 @@
 import React from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { DataTable, DataTableColumnGroup } from "mantine-datatable";
 import { PlayerReport } from "../../utils/data-types";
 import { Group, Image, Badge, Tooltip, Anchor, Text } from "@mantine/core";
@@ -14,6 +15,12 @@ interface PlayerMatchesDataTableProps {
 }
 
 const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
+  const { t, i18n } = useTranslation("recentGames");
+  const formatNumber = (value: number) => value.toLocaleString(i18n.language);
+  const formatDecimal = (value: number) =>
+    value.toLocaleString(i18n.language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const notAvailable = t("players.notAvailable");
+
   // Custom games might have no player data
   if (data.length === 0) {
     return <></>;
@@ -27,22 +34,22 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
         <Group justify="center">
           {data[0].resulttype === 1 && (
             <Badge color={"blue"} variant="filled" w={"25ch"}>
-              VICTORY
+              {t("results.victory")}
             </Badge>
           )}
           {data[0].resulttype === 0 && (
             <Badge color={"red"} variant="filled" w={"25ch"}>
-              DEFEAT
+              {t("results.defeat")}
             </Badge>
           )}
           {data[0].resulttype === 4 && (
             <Badge color={"gray"} variant="filled" w={"25ch"}>
-              DE-SYNC
+              {t("results.desync")}
             </Badge>
           )}
           {data[0].resulttype !== 1 && data[0].resulttype !== 0 && data[0].resulttype !== 4 && (
             <Badge color={"gray"} variant="filled" w={"25ch"}>
-              ERROR
+              {t("results.error")}
             </Badge>
           )}
         </Group>
@@ -50,7 +57,7 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
       columns: [
         {
           accessor: "playerName",
-          title: <>&nbsp; Faction &nbsp; /&nbsp; ELO&nbsp; /&nbsp; Alias</>,
+          title: <>&nbsp; {t("details.columns.factionEloAlias")}</>,
           width: 250,
           render: (record) => {
             const factionName = raceIDs[record.race_id] || "unknown";
@@ -88,7 +95,8 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
                     onClick={() => open(coh3statsPlayerProfile(record.profile_id))}
                     style={{ cursor: "pointer" }}
                   >
-                    {record.profile?.alias || `Player ${record.profile_id}`}
+                    {record.profile?.alias ||
+                      t("players.fallbackName", { id: record.profile_id })}
                   </Anchor>
                 </div>
               </Group>
@@ -103,14 +111,14 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
       columns: [
         {
           accessor: "dmgdone",
-          title: "Damage Dealt",
+          title: t("details.columns.damageDealt"),
           textAlign: "center",
-          render: ({ counters }) => counters.dmgdone.toLocaleString(),
+          render: ({ counters }) => formatNumber(counters.dmgdone),
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.dmgdone, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.dmgdone, 0),
+              )}
             </div>
           ),
         },
@@ -122,57 +130,57 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
         <Group gap={4} justify="center">
           <Image
             src={getIconsPathOnCDN(`/icons/races/common/symbols/building_barracks.webp`)}
-            alt="Infantry"
+            alt={t("details.imageAlt.infantry")}
             w={20}
             h={20}
             fallbackSrc="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjY2NjIi8+Cjx0ZXh0IHg9IjEwIiB5PSIxNCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VTwvdGV4dD4KPC9zdmc+"
           />
-          Units
+          {t("details.groups.units")}
         </Group>
       ),
       textAlign: "center",
       columns: [
         {
           accessor: "kd_ratio",
-          title: "K / D",
+          title: t("details.columns.kd"),
           textAlign: "center",
           render: ({ counters }) => {
             const kills = counters.ekills;
             const deaths = counters.edeaths;
-            return deaths !== 0 ? (kills / deaths).toFixed(2) : kills.toString();
+            return deaths !== 0 ? formatDecimal(kills / deaths) : formatNumber(kills);
           },
           footer: (
             <div style={{ textAlign: "center" }}>
-              {(
+              {formatDecimal(
                 Object.values(data).reduce((acc, curr) => acc + curr.counters.ekills, 0) /
-                Object.values(data).reduce((acc, curr) => acc + curr.counters.edeaths, 0)
-              ).toFixed(2)}
+                  Object.values(data).reduce((acc, curr) => acc + curr.counters.edeaths, 0),
+              )}
             </div>
           ),
         },
         {
           accessor: "ekills",
-          title: "Killed",
+          title: t("details.columns.killed"),
           textAlign: "center",
-          render: ({ counters }) => counters.ekills ?? "N/A",
+          render: ({ counters }) => counters.ekills ?? notAvailable,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.ekills, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.ekills, 0),
+              )}
             </div>
           ),
         },
         {
           accessor: "edeaths",
-          title: "Lost",
+          title: t("details.columns.lost"),
           textAlign: "center",
-          render: ({ counters }) => counters.edeaths ?? "N/A",
+          render: ({ counters }) => counters.edeaths ?? notAvailable,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.edeaths, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.edeaths, 0),
+              )}
             </div>
           ),
         },
@@ -184,42 +192,43 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
         <Group gap={"xs"} justify="center">
           <Image
             src={getIconsPathOnCDN("/icons/common/squad/squad.webp")}
-            alt="Squads"
+            alt={t("details.groups.squads")}
             w={20}
             h={20}
           />
-          Squads
+          {t("details.groups.squads")}
         </Group>
       ),
       textAlign: "center",
       columns: [
         {
           accessor: "sqkill",
-          title: "Killed",
+          title: t("details.columns.killed"),
           textAlign: "center",
-          render: ({ counters }) => counters.sqkill ?? "N/A",
+          render: ({ counters }) => counters.sqkill ?? notAvailable,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.sqkill, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.sqkill, 0),
+              )}
             </div>
           ),
         },
         {
           accessor: "sqprod",
-          title: "Made / Lost",
+          title: t("details.columns.madeLost"),
           textAlign: "center",
-          render: ({ counters }) => `${counters.sqprod ?? "N/A"} / ${counters.sqlost ?? "N/A"}`,
+          render: ({ counters }) =>
+            `${counters.sqprod ?? notAvailable} / ${counters.sqlost ?? notAvailable}`,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.sqprod, 0)
-                .toLocaleString() +
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.sqprod, 0),
+              ) +
                 " / " +
-                Object.values(data)
-                  .reduce((acc, curr) => acc + curr.counters.sqlost, 0)
-                  .toLocaleString()}
+                formatNumber(
+                  Object.values(data).reduce((acc, curr) => acc + curr.counters.sqlost, 0),
+                )}
             </div>
           ),
         },
@@ -231,43 +240,44 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
         <Group gap={"xs"} justify="center">
           <Image
             src={getIconsPathOnCDN(`/icons/races/common/symbols/building_tank_depot.webp`)}
-            alt="vehicles"
+            alt={t("details.groups.vehicles")}
             w={20}
             h={20}
             fallbackSrc="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjY2NjIi8+Cjx0ZXh0IHg9IjEwIiB5PSIxNCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VjwvdGV4dD4KPC9zdmc+"
           />
-          Vehicles
+          {t("details.groups.vehicles")}
         </Group>
       ),
       textAlign: "center",
       columns: [
         {
           accessor: "vkill",
-          title: "Killed",
+          title: t("details.columns.killed"),
           textAlign: "center",
-          render: ({ counters }) => counters.vkill ?? "N/A",
+          render: ({ counters }) => counters.vkill ?? notAvailable,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.vkill, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.vkill, 0),
+              )}
             </div>
           ),
         },
         {
           accessor: "vprod",
-          title: "Made / Lost",
+          title: t("details.columns.madeLost"),
           textAlign: "center",
-          render: ({ counters }) => `${counters.vprod ?? "N/A"} / ${counters.vlost ?? "N/A"}`,
+          render: ({ counters }) =>
+            `${counters.vprod ?? notAvailable} / ${counters.vlost ?? notAvailable}`,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.vprod, 0)
-                .toLocaleString() +
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.vprod, 0),
+              ) +
                 " / " +
-                Object.values(data)
-                  .reduce((acc, curr) => acc + curr.counters.vlost, 0)
-                  .toLocaleString()}
+                formatNumber(
+                  Object.values(data).reduce((acc, curr) => acc + curr.counters.vlost, 0),
+                )}
             </div>
           ),
         },
@@ -279,43 +289,44 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
         <Group gap={"xs"} justify="center">
           <Image
             src={getIconsPathOnCDN(`10_retreatpoint`, "export_flatten")}
-            alt="strategy points"
+            alt={t("details.groups.strategyPoints")}
             w={15}
             h={15}
             fallbackSrc="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAxNSAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiBmaWxsPSIjY2NjIi8+Cjx0ZXh0IHg9IjcuNSIgeT0iMTEiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiMzMzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlA8L3RleHQ+Cjwvc3ZnPg=="
           />
-          Strategy points
+          {t("details.groups.strategyPoints")}
         </Group>
       ),
       textAlign: "center",
       columns: [
         {
           accessor: "pcap",
-          title: "Captured / Lost",
+          title: t("details.columns.capturedLost"),
           textAlign: "center",
-          render: ({ counters }) => `${counters.pcap ?? "N/A"} / ${counters.plost ?? "N/A"}`,
+          render: ({ counters }) =>
+            `${counters.pcap ?? notAvailable} / ${counters.plost ?? notAvailable}`,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.pcap, 0)
-                .toLocaleString() +
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.pcap, 0),
+              ) +
                 " / " +
-                Object.values(data)
-                  .reduce((acc, curr) => acc + curr.counters.plost, 0)
-                  .toLocaleString()}
+                formatNumber(
+                  Object.values(data).reduce((acc, curr) => acc + curr.counters.plost, 0),
+                )}
             </div>
           ),
         },
         {
           accessor: "precap",
-          title: "Recaptured",
+          title: t("details.columns.recaptured"),
           textAlign: "center",
-          render: ({ counters }) => counters.precap ?? "N/A",
+          render: ({ counters }) => counters.precap ?? notAvailable,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.precap, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.precap, 0),
+              )}
             </div>
           ),
         },
@@ -323,32 +334,32 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
     },
     {
       id: "abil-used",
-      title: "Abilities Used",
+      title: t("details.groups.abilitiesUsed"),
       textAlign: "center",
       columns: [
         {
           accessor: "abil",
-          title: "Unit",
+          title: t("details.columns.unitAbilities"),
           textAlign: "center",
-          render: ({ counters }) => counters.abil ?? "N/A",
+          render: ({ counters }) => counters.abil ?? notAvailable,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.abil, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.abil, 0),
+              )}
             </div>
           ),
         },
         {
           accessor: "cabil",
-          title: "BG",
+          title: t("details.columns.battlegroupAbilities"),
           textAlign: "center",
-          render: ({ counters }) => counters.cabil ?? "N/A",
+          render: ({ counters }) => counters.cabil ?? notAvailable,
           footer: (
             <div style={{ textAlign: "center" }}>
-              {Object.values(data)
-                .reduce((acc, curr) => acc + curr.counters.cabil, 0)
-                .toLocaleString()}
+              {formatNumber(
+                Object.values(data).reduce((acc, curr) => acc + curr.counters.cabil, 0),
+              )}
             </div>
           ),
         },
@@ -359,15 +370,11 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
       title: (
         <Tooltip
           label={
-            <>
-              <strong>Recaptured Strategy Points</strong> - When player neutralizes point, it's
-              counted as recapture.
-              <br />
-              <strong>Game Time</strong> - Time spent in the game. If someone has less than the
-              rest of the team, it means they left the game before end. <br />
-              <strong>APM</strong> - Actions Per Minute. <br />
-              <strong>BG</strong> - Battle Group <br />
-            </>
+            <Trans
+              t={t}
+              i18nKey="details.tooltips.legend"
+              components={{ strong: <strong />, br: <br /> }}
+            />
           }
           withArrow
         >
@@ -379,8 +386,8 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
         {
           accessor: "totalcmds",
           title: (
-            <Tooltip label="Actions Per Minute" withArrow>
-              <span>APM</span>
+            <Tooltip label={t("details.tooltips.apm")} withArrow>
+              <span>{t("details.columns.apm")}</span>
             </Tooltip>
           ),
           textAlign: "center",
@@ -405,7 +412,7 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
                 const averageAPM =
                   GameTime > 0 ? (totalCommands / (GameTime / 60)).toFixed(0) : "0";
                 return (
-                  <Tooltip label="Average Actions Per Minute" withArrow>
+                  <Tooltip label={t("details.tooltips.averageApm")} withArrow>
                     <span>{averageAPM}*</span>
                   </Tooltip>
                 );
@@ -415,10 +422,10 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
         },
         {
           accessor: "gt",
-          title: "Game Time",
+          title: t("details.columns.gameTime"),
           textAlign: "center",
           render: ({ counters }) => (
-            <>{counters.gt ? getMatchDurationGameTime(counters.gt) : "N/A"}</>
+            <>{counters.gt ? getMatchDurationGameTime(counters.gt) : notAvailable}</>
           ),
           footer: (
             <div style={{ textAlign: "center" }}>

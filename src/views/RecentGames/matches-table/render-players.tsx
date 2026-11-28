@@ -1,5 +1,6 @@
 import { Group, Text, Tooltip, Image, Anchor } from "@mantine/core";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-shell";
 import { raceIDs } from "../../../utils/match-helpers";
 import { coh3statsPlayerProfile } from "../../../utils/external-routes";
@@ -39,6 +40,7 @@ const RenderPlayer = ({
   matchType: number;
   renderFlag: boolean;
 }) => {
+  const { t } = useTranslation("recentGames");
   const isCustomGame = matchType === 0;
   const matchHistory = playerInfo.matchhistorymember;
 
@@ -71,10 +73,10 @@ const RenderPlayer = ({
         withArrow
         multiline
         style={{ maxWidth: "30ch" }}
-        label={"Player is un-ranked in this mode.\n Have less than 10 games."}
+        label={t("players.unrankedTooltip")}
       >
         <Text c={"dimmed"} size={"sm"}>
-          N/A
+          {t("players.notAvailable")}
         </Text>
       </Tooltip>
     );
@@ -87,7 +89,7 @@ const RenderPlayer = ({
         withArrow
         multiline
         style={{ maxWidth: "30ch" }}
-        label={"ELO displayed in custom games is not accurate. Custom games doesn't affect ELO."}
+        label={t("players.customEloTooltip")}
       >
         <span>{matchHistory.oldrating}*</span>
       </Tooltip>

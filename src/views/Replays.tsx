@@ -1,11 +1,13 @@
 import { Box, Text, Anchor, Paper, Title, Stack } from "@mantine/core";
 import { useEffect } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { open as openLink } from "@tauri-apps/plugin-shell";
 import events from "../mixpanel/mixpanel";
 import { COHDBIcon } from "../components/other/COHDB-icon";
 import config from "../config";
 
 export const Replays: React.FC = () => {
+  const { t } = useTranslation("replays");
   useEffect(() => {
     events.open_replays().then();
   }, []);
@@ -16,26 +18,27 @@ export const Replays: React.FC = () => {
         <Stack gap="md">
           <Title order={3}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-              <COHDBIcon size={24} /> Replay Analysis
+              <COHDBIcon size={24} /> {t("title")}
             </span>
           </Title>
           <Text size="lg" data-testid="replays-description">
-            Visit{" "}
-            <Anchor onClick={() => openLink(config.COHDB_BASE_URL)} fw={700}>
-              cohdb.com
-            </Anchor>{" "}
-            to upload and analyze your Company of Heroes 3 replays.
+            <Trans
+              t={t}
+              i18nKey="cohdb.visit"
+              components={{
+                link: <Anchor onClick={() => openLink(config.COHDB_BASE_URL)} fw={700} />,
+              }}
+            />
           </Text>
+          <Text>{t("cohdb.description")}</Text>
           <Text>
-            COHDB offers comprehensive replay analysis tools to help you improve your gameplay and
-            review your matches.
-          </Text>
-          <Text>
-            You can also visit{" "}
-            <Anchor onClick={() => openLink("https://coh3stats.com")} fw={700}>
-              coh3stats.com
-            </Anchor>{" "}
-            for additional stats and leaderboards.
+            <Trans
+              t={t}
+              i18nKey="coh3stats"
+              components={{
+                link: <Anchor onClick={() => openLink("https://coh3stats.com")} fw={700} />,
+              }}
+            />
           </Text>
         </Stack>
       </Paper>

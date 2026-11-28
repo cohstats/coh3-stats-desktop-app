@@ -1,0 +1,33 @@
+{
+  "filters": {
+    "region": "지역",
+    "platform": "플랫폼",
+    "faction": "진영",
+    "type": "유형"
+  },
+  "regions": {
+    "global": "전체",
+    "europe": "유럽",
+    "na": "북미",
+    "me": "중동",
+    "asia": "아시아",
+    "sa": "남미",
+    "oceania": "오세아니아",
+    "africa": "아프리카",
+    "unkown": "알 수 없음"
+  },
+  "columns": {
+    "rank": "순위",
+    "tier": "티어",
+    "alias": "닉네임",
+    "streak": "연속",
+    "wins": "승",
+    "losses": "패",
+    "ratio": "승률",
+    "total": "합계"
+  },
+  "error": {
+    "title": "순위표를 불러오는 중 오류가 발생했습니다",
+    "fallback": "순위표 데이터를 불러오지 못했습니다"
+  }
+}

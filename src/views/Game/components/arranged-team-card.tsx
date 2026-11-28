@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Paper, Text, Group, Stack, Loader, Badge, Tooltip, Anchor } from "@mantine/core";
 import { IconInfoCircle } from "@tabler/icons-react";
+import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-shell";
 import { FullPlayerData, TeamSide } from "../../../game-data-provider/GameData-types";
 import { TeamDetails } from "../../../utils/data-types";
@@ -19,6 +20,7 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
   side,
   onTeamGroupsChange,
 }) => {
+  const { t } = useTranslation("game");
   const [teamData, setTeamData] = useState<TeamDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +61,7 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
         <Group justify="center">
           <Loader size="sm" />
           <Text size="sm" c="dimmed">
-            Checking for arranged team...
+            {t("arrangedTeam.checking")}
           </Text>
         </Group>
       </Paper>
@@ -77,26 +79,26 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
               const playerNames = group.playerIds
                 .map((playerId) => {
                   const player = players.find((p) => parseInt(p.relicID, 10) === playerId);
-                  return player?.name || `Player ${playerId}`;
+                  return player?.name || t("arrangedTeam.playerFallback", { id: playerId });
                 })
                 .join(", ");
 
               return (
                 <Tooltip
                   key={index}
-                  label={`Known Friends: ${playerNames}`}
+                  label={t("arrangedTeam.knownFriends", { names: playerNames })}
                   multiline
                   w={300}
                   withArrow
                 >
                   <Badge color={group.color} variant="filled">
-                    Friends Group
+                    {t("arrangedTeam.friendsGroup")}
                   </Badge>
                 </Tooltip>
               );
             })}
             <Tooltip
-              label="These players have played together in vairous teams. Most likely they are all playing together."
+              label={t("arrangedTeam.friendsGroupInfo")}
               multiline
               w={300}
               withArrow
@@ -114,10 +116,10 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
       <Paper shadow="xs" withBorder p="xs" mb="xs">
         <Group justify="center" align="center" pos="relative">
           <Badge color="gray" variant="filled">
-            Random Team
+            {t("arrangedTeam.randomTeam")}
           </Badge>
           <Tooltip
-            label="It's still possible that this team is not yet tracked by coh3stats, head over to the about page to learn more about arranged teams."
+            label={t("arrangedTeam.randomTeamInfo")}
             multiline
             w={300}
             withArrow
@@ -144,25 +146,25 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
         {teamDetailsUrl ? (
           <Anchor onClick={() => open(teamDetailsUrl)}>
             <Badge color="blue" variant="filled" style={{ cursor: "pointer" }}>
-              Arranged Team
+              {t("arrangedTeam.arrangedTeam")}
             </Badge>
           </Anchor>
         ) : (
           <Badge color="blue" variant="filled">
-            Arranged Team
+            {t("arrangedTeam.arrangedTeam")}
           </Badge>
         )}
 
         <Group gap="md">
-          <Tooltip label="ELO Rating" withArrow>
+          <Tooltip label={t("arrangedTeam.eloRating")} withArrow>
             <Text>{teamData.elo}</Text>
           </Tooltip>
           <Text c={teamData.s > 0 ? "green" : teamData.s < 0 ? "red" : "gray"}>
             {teamData.s > 0 ? `+${teamData.s}` : teamData.s}
           </Text>
           <Text>{winLossRatio}%</Text>
-          <Text c="green">{teamData.w} W</Text>
-          <Text c="red">{teamData.l} L</Text>
+          <Text c="green">{t("playerStats.winsShort", { value: teamData.w })}</Text>
+          <Text c="red">{t("playerStats.lossesShort", { value: teamData.l })}</Text>
         </Group>
       </Group>
     </Paper>

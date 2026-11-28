@@ -3,6 +3,7 @@ import { appLocalDataDir } from "@tauri-apps/api/path";
 import { open } from "@tauri-apps/plugin-shell";
 import { fetch } from "@tauri-apps/plugin-http";
 import React, { useState, useEffect } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import {
   Title,
   Code,
@@ -46,6 +47,7 @@ const compareVersions = (version1: string, version2: string): number => {
 };
 
 export const About: React.FC = () => {
+  const { t } = useTranslation("about");
   const [appVersion, setAppVersion] = useState<string>();
   const [pathToLogs, setPathToLogs] = useState<string>();
   const [appName, setAppName] = useState<string>();
@@ -77,17 +79,17 @@ export const About: React.FC = () => {
       {/* Top section with logo and version info */}
       <Grid style={{ margin: 0 }}>
         <Grid.Col span="auto">
-          <Title size="h3">About - {appName}</Title>
+          <Title size="h3">{t("title", { appName })}</Title>
           <Divider p="xs" mt={"xs"} />
           <Group gap="xs">
-            <Title order={4}>Version </Title>
+            <Title order={4}>{t("version.label")}</Title>
             <Code color="green" data-testid="app-version">
               {appVersion}
             </Code>
           </Group>
           {config.MS_STORE_EDITION && (
             <Text component="p" size="sm" c="dimmed" mt="xs">
-              Microsoft Store Edition - Updates are managed through the Microsoft Store
+              {t("version.msStoreEdition")}
             </Text>
           )}
           {!config.MS_STORE_EDITION &&
@@ -103,7 +105,7 @@ export const About: React.FC = () => {
                   <>
                     <Space h="xs" />
                     <Text component="p" size="sm" c={"red"}>
-                      The latest production version is reported as {latestVersion}.
+                      {t("version.outdated", { latestVersion })}
                     </Text>
                     <Group gap="xs" mt="xs">
                       <Button
@@ -118,17 +120,24 @@ export const About: React.FC = () => {
                         }}
                         loading={isChecking}
                       >
-                        {updateAvailable ? "Install Update" : "Check for Updates"}
+                        {updateAvailable
+                          ? t("version.installUpdate")
+                          : t("version.checkForUpdates")}
                       </Button>
                       <Text component="span" size="sm" c="dimmed">
-                        or{" "}
-                        <Anchor
-                          href="https://coh3stats.com/desktop-app"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          download manually
-                        </Anchor>
+                        <Trans
+                          t={t}
+                          i18nKey="version.downloadManually"
+                          components={{
+                            link: (
+                              <Anchor
+                                href="https://coh3stats.com/desktop-app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              />
+                            ),
+                          }}
+                        />
                       </Text>
                     </Group>
                     <Space h="xs" />
@@ -140,17 +149,20 @@ export const About: React.FC = () => {
                   <>
                     <Space h="xs" />
                     <Text component="p" size="sm" c={"yellow"}>
-                      Your current version ({appVersion}) is newer than the last reported stable
-                      version ({latestVersion}). If you experience any issues, you can download
-                      the latest stable version from{" "}
-                      <Anchor
-                        href="https://coh3stats.com/desktop-app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        coh3stats.com/desktop-app
-                      </Anchor>
-                      .
+                      <Trans
+                        t={t}
+                        i18nKey="version.newerThanStable"
+                        values={{ appVersion, latestVersion }}
+                        components={{
+                          link: (
+                            <Anchor
+                              href="https://coh3stats.com/desktop-app"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            />
+                          ),
+                        }}
+                      />
                     </Text>
                     <Space h="xs" />
                   </>
@@ -160,25 +172,32 @@ export const About: React.FC = () => {
               return null;
             })()}
           <Text component="p" size="sm">
-            Visit our website{" "}
-            <Anchor onClick={() => open(config.COH3STATS_BASE_ULR)}>coh3stats.com</Anchor>.
+            <Trans
+              t={t}
+              i18nKey="links.website"
+              components={{ link: <Anchor onClick={() => open(config.COH3STATS_BASE_ULR)} /> }}
+            />
           </Text>
           <Text component="p" size="sm">
-            Want to help?{" "}
-            <Anchor
-              onClick={() => open("https://github.com/cohstats/coh3-stats-desktop-app/issues")}
-            >
-              Report a bug
-            </Anchor>
-            , <Anchor onClick={() => open("https://coh3stats.com/about")}>make a donation</Anchor>{" "}
-            or{" "}
-            <Anchor onClick={() => open(config.DISCORD_JOIN_LINK)}>
-              join our discord and get involved!
-            </Anchor>
+            <Trans
+              t={t}
+              i18nKey="links.help"
+              components={{
+                bugLink: (
+                  <Anchor
+                    onClick={() =>
+                      open("https://github.com/cohstats/coh3-stats-desktop-app/issues")
+                    }
+                  />
+                ),
+                donateLink: <Anchor onClick={() => open("https://coh3stats.com/about")} />,
+                discordLink: <Anchor onClick={() => open(config.DISCORD_JOIN_LINK)} />,
+              }}
+            />
           </Text>
         </Grid.Col>
         <Grid.Col span="content" pl={"md"}>
-          <img src={logoBig} alt="Coh3Stats Logo" width={130} />
+          <img src={logoBig} alt={t("logoAlt")} width={130} />
         </Grid.Col>
       </Grid>
       <Group>
@@ -197,7 +216,7 @@ export const About: React.FC = () => {
               variant="filled"
               leftSection={<IconBrandWindows size={20} style={{ marginLeft: 6 }} />}
             >
-              Get the App on Microsoft Store
+              {t("getOnMsStore")}
             </Button>
           </Anchor>
         ) : (
@@ -205,10 +224,10 @@ export const About: React.FC = () => {
             <Group gap="xs">
               <img
                 src="https://storage.ko-fi.com/cdn/cup-border.png"
-                alt="Ko-fi donations"
+                alt={t("donate.kofiAlt")}
                 width={18}
               />
-              Donate
+              {t("donate.button")}
             </Group>
           </Button>
         )}
@@ -220,41 +239,39 @@ export const About: React.FC = () => {
       <Divider />
       <Space h={"xs"} />
 
-      <Title order={4}>Arranged Teams</Title>
+      <Title order={4}>{t("arrangedTeams.title")}</Title>
       <Text component="p" size="sm">
-        <Anchor onClick={() => open("https://coh3stats.com/about#arrangedteams")}>
-          Learn more about arranged teams
-        </Anchor>{" "}
-        and how they work in Company of Heroes 3.
+        <Trans
+          t={t}
+          i18nKey="arrangedTeams.description"
+          components={{
+            link: <Anchor onClick={() => open("https://coh3stats.com/about#arrangedteams")} />,
+          }}
+        />
       </Text>
 
       <Space h={"xs"} />
-      <Title order={4}>Reporting a bug</Title>
+      <Title order={4}>{t("reportingBug.title")}</Title>
       <Text component="p" size="sm">
-        In case of issues please, please try to report them in Discord sections bugs-and-questions
-        with as much details as possible. Including warnings.log{" "}
+        {t("reportingBug.description")}{" "}
         <Code> C:\Users\Username\Documents\My Games\Company of Heroes 3\warnings.log</Code>
         <br />
         <br />
-        You can also provide the logs from the {appName} app which are located here:
+        {t("reportingBug.appLogs", { appName })}
         <br />
         <Code>{pathToLogs}\logs</Code>
       </Text>
 
       <Space h={"lg"} />
-      <Title order={4}>Donate</Title>
+      <Title order={4}>{t("donate.title")}</Title>
       <Text component="p" size="sm">
-        COH3 Stats provides comprehensive analytics and real-time data processing for the Company
-        of Heroes 3 community. Running these services requires significant server resources and
-        bandwidth, which come with ongoing costs.
+        {t("donate.paragraph1")}
       </Text>
       <Text component="p" size="sm">
-        Your donations help cover server expenses and platform improvements. Every contribution
-        directly supports the infrastructure that keeps COH3 Stats running smoothly.
+        {t("donate.paragraph2")}
       </Text>
       <Text component="p" size="sm">
-        We're grateful to everyone who has supported us. Your generosity enables us to provide
-        these services free to the entire COH3 community. Thank you!
+        {t("donate.paragraph3")}
       </Text>
       <Space h={"xs"} />
       <Group>
@@ -262,10 +279,10 @@ export const About: React.FC = () => {
           <Group gap="xs">
             <img
               src="https://storage.ko-fi.com/cdn/cup-border.png"
-              alt="Ko-fi donations"
+              alt={t("donate.kofiAlt")}
               width={18}
             />
-            Donate
+            {t("donate.button")}
           </Group>
         </Button>
         <DiscordIcon />

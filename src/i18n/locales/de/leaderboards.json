@@ -1,0 +1,33 @@
+{
+  "filters": {
+    "region": "Region",
+    "platform": "Plattform",
+    "faction": "Fraktion",
+    "type": "Typ"
+  },
+  "regions": {
+    "global": "Global",
+    "europe": "Europa",
+    "na": "Nordamerika",
+    "me": "Naher Osten",
+    "asia": "Asien",
+    "sa": "Südamerika",
+    "oceania": "Ozeanien",
+    "africa": "Afrika",
+    "unkown": "Unbekannt"
+  },
+  "columns": {
+    "rank": "Rang",
+    "tier": "Stufe",
+    "alias": "Spielername",
+    "streak": "Serie",
+    "wins": "Siege",
+    "losses": "Niederlagen",
+    "ratio": "Verhältnis",
+    "total": "Gesamt"
+  },
+  "error": {
+    "title": "Fehler beim Abrufen der Bestenlisten",
+    "fallback": "Die Bestenlisten konnten nicht geladen werden"
+  }
+}

@@ -2,10 +2,20 @@ import React from "react";
 import { error as TauriError } from "@tauri-apps/plugin-log";
 import { Code, Space, Stack, Text, Title } from "@mantine/core";
 import * as Sentry from "@sentry/react";
+import i18n from "../i18n";
+
+type ViewErrorKey =
+  | "errors.views.game"
+  | "errors.views.settings"
+  | "errors.views.replays"
+  | "errors.views.about"
+  | "errors.views.recentGames"
+  | "errors.views.leaderboards";
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
-  fallbackMessage?: string;
+  /** Translation key of the view-specific message, resolved when the error screen renders. */
+  fallbackMessageKey?: ViewErrorKey;
 }
 
 interface ErrorBoundaryState {
@@ -32,23 +42,22 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 
   render() {
     if (this.state.hasError) {
+      // Uses the i18n instance directly (not hooks/context) so the error screen
+      // still renders even if something in the React tree is broken.
       return (
         <Stack align="center" justify="center" style={{ minHeight: "100vh" }}>
-          <Title order={2}>Oops! Something went wrong.</Title>
-          <Text>
-            {this.props.fallbackMessage || "There was an error rendering this component. "}
-          </Text>
-          Please report this problem in our Discord with as many details as possible.
+          <Title order={2}>{i18n.t("errors.title")}</Title>
+          <Text>{i18n.t(this.props.fallbackMessageKey ?? "errors.defaultMessage")}</Text>
+          {i18n.t("errors.reportOnDiscord")}
           <div>
             <Text size="sm">
-              Try to provide a warnings.log file located at:
+              {i18n.t("errors.warningsLogHint")}
               <br />
               <Code>C:\Users\Username\Documents\My Games\Company of Heroes 3\warnings.log</Code>
             </Text>
             <Space h="md" />
             <Text size="sm">
-              You can also provide the logs from the COH3 Stats Desktop app which are located
-              here:
+              {i18n.t("errors.appLogsHint")}
               <br />
               <Code>C:\Users\Username\AppData\Roaming\com.coh3stats.desktop\logs</Code>
             </Text>
@@ -62,39 +71,27 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 }
 
 export const GameErrorBoundary: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <ErrorBoundary fallbackMessage="Error in Game view. Please try refreshing.">
-    {children}
-  </ErrorBoundary>
+  <ErrorBoundary fallbackMessageKey="errors.views.game">{children}</ErrorBoundary>
 );
 
 export const SettingsErrorBoundary: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <ErrorBoundary fallbackMessage="Error in Settings view. Please try again later.">
-    {children}
-  </ErrorBoundary>
+  <ErrorBoundary fallbackMessageKey="errors.views.settings">{children}</ErrorBoundary>
 );
 
 export const ReplaysErrorBoundary: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <ErrorBoundary fallbackMessage="Error loading Replays. Please check your connection.">
-    {children}
-  </ErrorBoundary>
+  <ErrorBoundary fallbackMessageKey="errors.views.replays">{children}</ErrorBoundary>
 );
 
 export const AboutErrorBoundary: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <ErrorBoundary fallbackMessage="Error loading About page. Please try again.">
-    {children}
-  </ErrorBoundary>
+  <ErrorBoundary fallbackMessageKey="errors.views.about">{children}</ErrorBoundary>
 );
 
 export const RecentGamesErrorBoundary: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <ErrorBoundary fallbackMessage="Error loading Recent Games. Please check your connection and try again.">
-    {children}
-  </ErrorBoundary>
+  <ErrorBoundary fallbackMessageKey="errors.views.recentGames">{children}</ErrorBoundary>
 );
 
 export const LeaderboardsErrorBoundary: React.FC<React.PropsWithChildren> = ({ children }) => (
-  <ErrorBoundary fallbackMessage="Error loading Leaderboards. Please check your connection and try again.">
-    {children}
-  </ErrorBoundary>
+  <ErrorBoundary fallbackMessageKey="errors.views.leaderboards">{children}</ErrorBoundary>
 );
 
 export { ErrorBoundary };

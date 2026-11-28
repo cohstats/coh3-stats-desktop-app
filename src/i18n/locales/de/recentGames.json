@@ -1,0 +1,97 @@
+{
+  "title": "Letzte Spiele",
+  "refresh": "Aktualisieren",
+  "clickRowHint": "Klicke auf eine Zeile für weitere Details",
+  "showPlayerFlags": "Spielerflaggen anzeigen",
+  "onlyAutomatchShown": "Es werden nur Automatch-Spiele angezeigt<br/>Weitere Spiele findest du auf der <link>Online-Spielerkarte</link>",
+  "alerts": {
+    "playerDetectedTitle": "Spieler erkannt",
+    "playerDetected": "Letzte Spiele des aktuellen Spielers werden automatisch geladen (ID: {{id}})",
+    "waitingForPlayerTitle": "Warte auf Spieler",
+    "waitingForPlayer": "Starte ein Spiel oder tritt einem bei, um deinen Spielverlauf automatisch zu laden.",
+    "waitingForLogFileTitle": "Warte auf Logdatei",
+    "waitingForLogFile": "Warte darauf, dass die Logdatei des Spiels erkannt wird..."
+  },
+  "errors": {
+    "renderTitle": "Fehler beim Anzeigen der letzten Spiele",
+    "missingData": "Spieldaten oder Spielerprofil-ID fehlen",
+    "noProfileId": "Keine Spielerprofil-ID verfügbar",
+    "loadFailed": "Spielverlauf konnte nicht geladen werden",
+    "notificationTitle": "Fehler"
+  },
+  "table": {
+    "columns": {
+      "played": "Gespielt",
+      "result": "Ergebnis",
+      "axisPlayers": "Achsenspieler",
+      "alliesPlayers": "Alliiertenspieler",
+      "map": "Karte",
+      "mode": "Modus"
+    },
+    "details": "Details"
+  },
+  "results": {
+    "victory": "SIEG",
+    "defeat": "NIEDERLAGE",
+    "victoryShort": "S",
+    "defeatShort": "N",
+    "desync": "DESYNC",
+    "error": "FEHLER"
+  },
+  "matchTypes": {
+    "custom": "Benutzerdefiniert",
+    "versus": "{{size}} vs {{size}}",
+    "versusAi": "{{size}}v{{size}} KI {{difficulty}}",
+    "unknown": "Unbekannt",
+    "difficulty": {
+      "easy": "Leicht",
+      "medium": "Mittel",
+      "hard": "Schwer",
+      "expert": "Experte"
+    }
+  },
+  "players": {
+    "notAvailable": "k. A.",
+    "fallbackName": "Spieler {{id}}",
+    "unrankedTooltip": "Spieler ist in diesem Modus nicht gewertet.\nWeniger als 10 Spiele gespielt.",
+    "customEloTooltip": "Die ELO in benutzerdefinierten Spielen ist nicht genau. Benutzerdefinierte Spiele beeinflussen die ELO nicht."
+  },
+  "drawer": {
+    "openInBrowser": "Im Browser öffnen",
+    "urlCopied": "URL in die Zwischenablage kopiert",
+    "title": "Spieldetails - {{matchType}} - {{map}}",
+    "playedOn": "Gespielt am {{date}}",
+    "duration": "Dauer: {{duration}}"
+  },
+  "details": {
+    "groups": {
+      "units": "Einheiten",
+      "squads": "Trupps",
+      "vehicles": "Fahrzeuge",
+      "strategyPoints": "Strategiepunkte",
+      "abilitiesUsed": "Genutzte Fähigkeiten"
+    },
+    "columns": {
+      "factionEloAlias": "Fraktion / ELO / Name",
+      "damageDealt": "Schaden",
+      "kd": "K / D",
+      "killed": "Getötet",
+      "lost": "Verloren",
+      "madeLost": "Gebaut / Verloren",
+      "capturedLost": "Erobert / Verloren",
+      "recaptured": "Zurückerobert",
+      "unitAbilities": "Einheit",
+      "battlegroupAbilities": "KG",
+      "apm": "APM",
+      "gameTime": "Spielzeit"
+    },
+    "tooltips": {
+      "apm": "Aktionen pro Minute",
+      "averageApm": "Durchschnittliche Aktionen pro Minute",
+      "legend": "<strong>Zurückeroberte Strategiepunkte</strong> - Neutralisiert ein Spieler einen Punkt, zählt das als Rückeroberung.<br/><strong>Spielzeit</strong> - Im Spiel verbrachte Zeit. Hat jemand weniger als der Rest des Teams, hat er das Spiel vor dem Ende verlassen.<br/><strong>APM</strong> - Aktionen pro Minute.<br/><strong>KG</strong> - Kampfgruppe"
+    },
+    "imageAlt": {
+      "infantry": "Infanterie"
+    }
+  }
+}

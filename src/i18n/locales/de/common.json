@@ -1,0 +1,65 @@
+{
+  "mainMenu": {
+    "game": "Spiel",
+    "recentGames": "Letzte Spiele",
+    "leaderboards": "Bestenlisten",
+    "settings": "Einstellungen",
+    "replays": "Wiederholungen",
+    "about": "Über",
+    "debug": "Debug"
+  },
+  "window": {
+    "minimize": "Fenster minimieren",
+    "maximize": "Fenster maximieren",
+    "close": "Fenster schließen"
+  },
+  "colorScheme": {
+    "lightMode": "Heller Modus",
+    "darkMode": "Dunkler Modus"
+  },
+  "discord": {
+    "tooltip": "Discord-Kanal",
+    "linkTitle": "Link zu unserem Discord-Kanal"
+  },
+  "errors": {
+    "title": "Hoppla! Etwas ist schiefgelaufen.",
+    "defaultMessage": "Beim Anzeigen dieser Komponente ist ein Fehler aufgetreten.",
+    "reportOnDiscord": "Bitte melde dieses Problem auf unserem Discord mit möglichst vielen Details.",
+    "warningsLogHint": "Füge nach Möglichkeit die Datei warnings.log bei. Sie befindet sich hier:",
+    "appLogsHint": "Du kannst auch die Logs der COH3 Stats Desktop-App beifügen. Sie befinden sich hier:",
+    "views": {
+      "game": "Fehler in der Spielansicht. Bitte versuche, die Seite neu zu laden.",
+      "settings": "Fehler in den Einstellungen. Bitte versuche es später erneut.",
+      "replays": "Fehler beim Laden der Wiederholungen. Bitte prüfe deine Verbindung.",
+      "about": "Fehler beim Laden der Info-Seite. Bitte versuche es erneut.",
+      "recentGames": "Fehler beim Laden der letzten Spiele. Bitte prüfe deine Verbindung und versuche es erneut.",
+      "leaderboards": "Fehler beim Laden der Bestenlisten. Bitte prüfe deine Verbindung und versuche es erneut."
+    }
+  },
+  "updater": {
+    "modalTitle": "Update verfügbar",
+    "newVersionAvailable": "Eine neue Version <strong>{{version}}</strong> ist verfügbar.",
+    "releaseNotes": "Versionshinweise:",
+    "downloading": "Update wird heruntergeladen … {{progress}} %",
+    "installLater": "Später installieren",
+    "installNow": "Jetzt installieren",
+    "noUpdates": {
+      "title": "Keine Updates",
+      "message": "Du verwendest bereits die neueste Version."
+    },
+    "installed": {
+      "title": "Update installiert",
+      "message": "Die Anwendung wird jetzt neu gestartet, um das Update abzuschließen."
+    },
+    "failed": {
+      "title": "Update fehlgeschlagen",
+      "message": "Das Update konnte nicht heruntergeladen oder installiert werden. Bitte versuche es später erneut."
+    }
+  },
+  "factions": {
+    "american": "US-Streitkräfte",
+    "german": "Wehrmacht",
+    "dak": "Deutsches Afrikakorps",
+    "british": "Britische Streitkräfte"
+  }
+}

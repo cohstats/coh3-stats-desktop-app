@@ -1,0 +1,35 @@
+{
+  "title": "About - {{appName}}",
+  "version": {
+    "label": "Version",
+    "msStoreEdition": "Microsoft Store Edition - Updates are managed through the Microsoft Store",
+    "outdated": "The latest production version is reported as {{latestVersion}}.",
+    "installUpdate": "Install Update",
+    "checkForUpdates": "Check for Updates",
+    "downloadManually": "or <link>download manually</link>",
+    "newerThanStable": "Your current version ({{appVersion}}) is newer than the last reported stable version ({{latestVersion}}). If you experience any issues, you can download the latest stable version from <link>coh3stats.com/desktop-app</link>."
+  },
+  "links": {
+    "website": "Visit our website <link>coh3stats.com</link>.",
+    "help": "Want to help? <bugLink>Report a bug</bugLink>, <donateLink>make a donation</donateLink> or <discordLink>join our discord and get involved!</discordLink>"
+  },
+  "logoAlt": "COH3 Stats logo",
+  "getOnMsStore": "Get the App on Microsoft Store",
+  "arrangedTeams": {
+    "title": "Arranged Teams",
+    "description": "<link>Learn more about arranged teams</link> and how they work in Company of Heroes 3."
+  },
+  "reportingBug": {
+    "title": "Reporting a bug",
+    "description": "In case of issues please, please try to report them in Discord sections bugs-and-questions with as much details as possible. Including warnings.log",
+    "appLogs": "You can also provide the logs from the {{appName}} app which are located here:"
+  },
+  "donate": {
+    "title": "Donate",
+    "button": "Donate",
+    "kofiAlt": "Ko-fi donations",
+    "paragraph1": "COH3 Stats provides comprehensive analytics and real-time data processing for the Company of Heroes 3 community. Running these services requires significant server resources and bandwidth, which come with ongoing costs.",
+    "paragraph2": "Your donations help cover server expenses and platform improvements. Every contribution directly supports the infrastructure that keeps COH3 Stats running smoothly.",
+    "paragraph3": "We're grateful to everyone who has supported us. Your generosity enables us to provide these services free to the entire COH3 community. Thank you!"
+  }
+}

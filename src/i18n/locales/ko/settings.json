@@ -1,0 +1,90 @@
+{
+  "language": "언어",
+  "languageDescription": "앱 언어입니다. 유닛 이름 등 게임 데이터도 가능한 경우 이 언어로 표시됩니다.",
+  "on": "켜짐",
+  "off": "꺼짐",
+  "select": "선택",
+  "learnMore": "자세히 보기",
+  "copy": "복사",
+  "logFile": {
+    "required": "앱이 작동하려면 CoH3의 warnings.log 파일 경로가 올바르게 지정되어야 합니다.",
+    "requiredTooltip": "앱이 계속 로딩 중이라면 경로가 잘못되었을 가능성이 높습니다. OneDrive, Dropbox 등의 서비스가 설치되어 있을 때 자주 발생합니다. 올바른 warnings.log 파일을 찾아 주세요. 기본 경로: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\warnings.log",
+    "pathLabel": "warnings.log 경로:",
+    "found": "로그 파일을 찾았습니다",
+    "notFound": "로그 파일을 찾을 수 없습니다",
+    "dialogTitle": "CoH3 warnings.log 파일 선택",
+    "dialogFilterName": "로그 파일"
+  },
+  "playback": {
+    "title": "리플레이(playback) 폴더 경로.",
+    "tooltip": "게임이 리플레이 파일을 저장하는 폴더의 경로입니다. 기본 경로: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\playback. OneDrive, Dropbox 등의 서비스가 설치되어 있으면 경로가 다를 수 있습니다.",
+    "pathLabel": "playback 경로:",
+    "found": "리플레이 폴더를 찾았습니다",
+    "notFound": "리플레이 폴더를 찾을 수 없습니다",
+    "dialogTitle": "CoH3 리플레이 폴더 선택"
+  },
+  "gameFound": {
+    "title": "게임을 찾았을 때",
+    "playSound": "소리 재생",
+    "volume": "음량",
+    "switchToGameTab": "게임 탭으로 전환",
+    "switchToGameTabTooltip": "게임을 찾으면 COH3 Desktop App이 자동으로 게임 탭으로 전환합니다.",
+    "bringToFront": "앱을 맨 앞으로 가져오기",
+    "bringToFrontTooltip": "Windows에서 앱을 다른 창들보다 맨 앞으로 가져옵니다."
+  },
+  "audio": {
+    "title": "게임 오디오 제어",
+    "autoMute": "게임이 백그라운드일 때 자동 음소거",
+    "autoMuteTooltip": "게임 창에 포커스가 없을 때 Company of Heroes 3를 자동으로 음소거합니다",
+    "muteOnlyInMenu": "메뉴에서만 음소거",
+    "muteOnlyInMenuTooltip": "활성화하면 로딩 중이나 게임 플레이 중이 아닌 메뉴에서만 음소거됩니다. 주의! 게임 / 메뉴 감지는 100% 정확하지 않습니다."
+  },
+  "supporter": {
+    "title": "서포터 기능",
+    "tooltip": "서포터 기능은 많은 API 호출이 필요하기 때문에 Microsoft Store 에디션에서만 사용할 수 있습니다. 얻는 방법을 보려면 클릭하세요.",
+    "learnMoreMsStore": "MS Store 에디션 자세히 보기"
+  },
+  "gameOverlay": {
+    "title": "인게임 매치업 오버레이",
+    "msStoreOnly": "인게임 매치업 오버레이는 많은 API 호출이 필요하기 때문에 Microsoft Store 에디션에서만 사용할 수 있습니다.",
+    "description": "게임 로딩 화면 위에 양 팀 정보를 표시합니다. CoH3가 테두리 없는 창 또는 창 모드여야 합니다. 전용 전체 화면은 지원되지 않습니다.",
+    "modalText": "매치 로딩이 시작되면 게임 위에 양 팀의 진영, 국가, 랭크, ELO, 승 / 패 기록, 그리고 고정 팀 또는 친구 그룹 감지 결과가 오버레이로 표시됩니다. 매치가 시작되면 바로 사라지며, 포커스를 가져가거나 클릭을 가로채지 않습니다.",
+    "modalRequirements": "CoH3가 테두리 없는 창 또는 창 모드로 실행되어야 합니다. 전용 전체 화면은 지원되지 않습니다.",
+    "imageAlt": "인게임 매치업 오버레이 예시"
+  },
+  "friendsGroups": {
+    "title": "친구 그룹 감지",
+    "msStoreOnly": "친구 그룹 감지는 많은 API 호출이 필요하기 때문에 Microsoft Store 에디션에서만 사용할 수 있습니다.",
+    "description": "기본 고정 팀 감지 외에도 부분 고정 팀과 여러 팀에 걸친 친구 그룹 가능성을 감지합니다.",
+    "modalText": "기본 고정 팀 감지는 그룹의 모든 플레이어가 한 팀으로 함께 플레이했을 때만 작동합니다. 친구 그룹 감지는 부분 팀(예: 3인 팀 + 랜덤 1명)도 표시할 수 있으며, 여러 팀의 플레이어를 묶어 함께 플레이한 적은 없지만 친구인 새로운 그룹도 감지할 수 있습니다.",
+    "imageAlt": "친구 그룹 감지 예시"
+  },
+  "extendedPlayerInfo": {
+    "label": "확장 플레이어 정보 표시",
+    "tooltip": "해당 진영의 최고 랭크와 모드, 모든 모드에서의 해당 진영 전체 승률, 그리고 모든 게임의 전체 승률을 표시합니다.",
+    "imageAlt": "확장 플레이어 정보 예시"
+  },
+  "mapView": {
+    "label": "맵 표시 방식 선택",
+    "default": "기본",
+    "tm": "TM",
+    "colored": "컬러",
+    "none": "없음",
+    "imageAlt": "맵 예시"
+  },
+  "colorTheme": "색상 테마",
+  "fontScale": "글꼴 크기:",
+  "obs": {
+    "title": "OBS 스트리머 오버레이",
+    "restartRequired": "스트리머 오버레이를 켜거나 끄려면 재시작이 필요합니다",
+    "restart": "재시작",
+    "onlyShowIngame": "로딩 / 게임 중에만 통계 표시",
+    "showFlags": "국기 표시",
+    "instructions": "<setup>설정 방법</setup> 및 <css>사용자 지정 CSS 방법</css>을 참고하세요",
+    "availableAt": "스트리머 오버레이 주소:",
+    "deprecatedLocalFile": "지원 중단 - 로컬 파일 streamerOverlay.html",
+    "hide": "숨기기",
+    "localFileIssue": "로컬 파일은 새로고침 시 깜빡임 문제가 있으므로 로컬 웹 서버 사용을 권장합니다.",
+    "localFilePath": "streamerOverlay.html 경로:"
+  }
+}

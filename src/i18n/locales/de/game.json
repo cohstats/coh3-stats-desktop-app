@@ -1,0 +1,60 @@
+{
+  "waitingForGame": "Warte auf ein Spiel",
+  "waitingForLogfile": "Warte auf Logdatei",
+  "playerCard": {
+    "you": "(Du)",
+    "factionBestRank": "R #<b>{{rank}}</b> in {{mode}} -",
+    "factionWinRate_one": "WR <b>{{winRate}}%</b> in <b>{{count}}</b> Spiel |",
+    "factionWinRate_other": "WR <b>{{winRate}}%</b> in <b>{{count}}</b> Spielen |",
+    "totalWinRate_one": "Gesamt-WR <b>{{winRate}}%</b> in <b>{{count}}</b> Spiel",
+    "totalWinRate_other": "Gesamt-WR <b>{{winRate}}%</b> in <b>{{count}}</b> Spielen"
+  },
+  "playerStats": {
+    "rank": "Rang",
+    "elo": "ELO",
+    "streak": "Serie",
+    "winRatio": "Siegquote",
+    "wins": "Siege",
+    "losses": "Niederlagen",
+    "winsShort": "{{value}}S",
+    "lossesShort": "{{value}}N"
+  },
+  "mapCard": {
+    "title": "Karte - {{name}}"
+  },
+  "summary": {
+    "totalElo": "Gesamt-ELO",
+    "averageElo": "Durchschn. ELO",
+    "averageWinRate": "Durchschn. Siegquote",
+    "mapWinRate": "Karten-Siegquote der Aufstellung",
+    "basedOnComposition": "Basierend auf der Teamaufstellung {{composition}}.",
+    "analysisFromPatch": "Kartenanalyse aus Patch",
+    "mapStatsError": "Fehler beim Laden der Kartenstatistiken. Bitte auf Discord melden."
+  },
+  "arrangedTeam": {
+    "checking": "Suche nach festem Team...",
+    "playerFallback": "Spieler {{id}}",
+    "knownFriends": "Bekannte Freunde: {{names}}",
+    "friendsGroup": "Freundesgruppe",
+    "friendsGroupInfo": "Diese Spieler haben schon in verschiedenen Teams zusammengespielt. Höchstwahrscheinlich spielen sie gemeinsam.",
+    "randomTeam": "Zufallsteam",
+    "randomTeamInfo": "Möglicherweise wird dieses Team von coh3stats noch nicht erfasst. Mehr über feste Teams erfährst du auf der Info-Seite.",
+    "arrangedTeam": "Festes Team",
+    "eloRating": "ELO-Wertung"
+  },
+  "gameState": {
+    "tooltip": "Aktueller Spielstatus - zeigt, ob du im Menü, im Ladebildschirm oder im Spiel bist",
+    "iconAlt": "Spielstatus",
+    "states": {
+      "Closed": "Geschlossen",
+      "Menu": "Menü",
+      "Loading": "Lädt",
+      "InGame": "Im Spiel"
+    }
+  },
+  "onlinePlayers": {
+    "tooltip": "Anzahl der Steam-Spieler, die gerade Company of Heroes 3 spielen (Stand: {{date}})",
+    "playersInGame": "Spieler im Spiel",
+    "notAvailable": "k. A."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "language": "Language",
+  "languageDescription": "Language of the app. Game data like unit names follow it where available.",
+  "on": "ON",
+  "off": "OFF",
+  "select": "Select",
+  "learnMore": "Learn More",
+  "copy": "Copy",
+  "logFile": {
+    "required": "Correct path to warnings.log file from CoH3 is required for the app to work.",
+    "requiredTooltip": "If the app is stuck loading, you most likely have the wrong path. This often happens when you have OneDrive, Dropbox, or similar services installed. Please locate the correct warnings.log file. The default path is: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\warnings.log",
+    "pathLabel": "Path to warnings.log:",
+    "found": "Log file found",
+    "notFound": "Could not find log file",
+    "dialogTitle": "Select CoH3 warnings.log file",
+    "dialogFilterName": "Log file"
+  },
+  "playback": {
+    "title": "Path to playback directory.",
+    "tooltip": "This is the path to the folder where your game stores replay files. The default path is: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\playback. Sometimes when you have OneDrive, Dropbox, or similar services installed, this path might be different.",
+    "pathLabel": "Path to playback:",
+    "found": "Playback directory found",
+    "notFound": "Could not find playback directory",
+    "dialogTitle": "Select CoH3 playback directory"
+  },
+  "gameFound": {
+    "title": "When game is found",
+    "playSound": "Play sound",
+    "volume": "Volume",
+    "switchToGameTab": "Switch to game tab",
+    "switchToGameTabTooltip": "When the game is found, the COH3 Desktop App will automatically switch to the game tab.",
+    "bringToFront": "Bring App to front",
+    "bringToFrontTooltip": "It will bring the App to front (on top of other windows) in Windows."
+  },
+  "audio": {
+    "title": "Game Audio Control",
+    "autoMute": "Auto-mute game when not in foreground",
+    "autoMuteTooltip": "Automatically mute Company of Heroes 3 when the game window is not in focus",
+    "muteOnlyInMenu": "Only mute when in Menu",
+    "muteOnlyInMenuTooltip": "When enabled, the game will only be muted in the Menu, not during Loading or active gameplay. WARNING! The game / menu detection is not 100% accurate."
+  },
+  "supporter": {
+    "title": "Supporter features",
+    "tooltip": "Supporter features are available only in the Microsoft Store Edition of the app, because of the extensive API calls required. Click for more info on how to get it.",
+    "learnMoreMsStore": "Learn more about MS Store Edition"
+  },
+  "gameOverlay": {
+    "title": "In-Game Matchup Overlay",
+    "msStoreOnly": "The In-Game Matchup Overlay is available only in Microsoft Store Edition due to extensive API calls required.",
+    "description": "Shows both teams over the game's loading screen. Requires CoH3 in Borderless or Windowed display mode. Exclusive Fullscreen is not supported.",
+    "modalText": "When a match starts loading, the overlay is drawn on top of the game with both teams: faction, country, rank, ELO, win / loss record, and the arranged team or friends group detection. It disappears as soon as the match starts, and it never takes focus or swallows your clicks.",
+    "modalRequirements": "Requires CoH3 to run in Borderless or Windowed display mode. Exclusive Fullscreen is not supported.",
+    "imageAlt": "In-Game Matchup Overlay Example"
+  },
+  "friendsGroups": {
+    "title": "Friends Groups Detection",
+    "msStoreOnly": "Friends Groups Detection is available only in Microsoft Store Edition due to extensive API calls required.",
+    "description": "Detects partial arranged teams and possible friends groups across teams, beyond the default arranged team detection.",
+    "modalText": "The default arranged team detection works only when all players from the group played together as team. However the Friends Group Detection can show partial teams (for example 3 man team + 1 random), it can also combine players across various teams, detecting possible new groups which never played together before but they are friends.",
+    "imageAlt": "Friends Groups Detection Example"
+  },
+  "extendedPlayerInfo": {
+    "label": "Show extended player info",
+    "tooltip": "Shows best rank and mode for a given faction. Total WinRate for the given faction across all modes. And overall winrate in all games.",
+    "imageAlt": "Extended player info example"
+  },
+  "mapView": {
+    "label": "Select map view markings",
+    "default": "Default",
+    "tm": "TM",
+    "colored": "Colored",
+    "none": "None",
+    "imageAlt": "Map example"
+  },
+  "colorTheme": "Color Theme",
+  "fontScale": "Font Scale:",
+  "obs": {
+    "title": "OBS Streamer Overlay",
+    "restartRequired": "Restart required to enable / disable streamer overlay",
+    "restart": "Restart",
+    "onlyShowIngame": "Only show stats when loading / ingame",
+    "showFlags": "Show flags",
+    "instructions": "Follow the <setup>Setup instructions</setup> & <css>Custom CSS instructions</css>",
+    "availableAt": "Streamer overlay available at:",
+    "deprecatedLocalFile": "Deprecated - local file streamerOverlay.html",
+    "hide": "Hide",
+    "localFileIssue": "Local file has issue with refresh flicker, we recommend local web server to avoid this issue.",
+    "localFilePath": "Path to streamerOverlay.html:"
+  }
+}
