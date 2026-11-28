@@ -1,0 +1,65 @@
+{
+  "mainMenu": {
+    "game": "Partie",
+    "recentGames": "Parties récentes",
+    "leaderboards": "Classements",
+    "settings": "Paramètres",
+    "replays": "Replays",
+    "about": "À propos",
+    "debug": "Débogage"
+  },
+  "window": {
+    "minimize": "Réduire la fenêtre",
+    "maximize": "Agrandir la fenêtre",
+    "close": "Fermer la fenêtre"
+  },
+  "colorScheme": {
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre"
+  },
+  "discord": {
+    "tooltip": "Serveur Discord",
+    "linkTitle": "Lien vers notre serveur Discord"
+  },
+  "errors": {
+    "title": "Oups ! Une erreur est survenue.",
+    "defaultMessage": "Une erreur s'est produite lors de l'affichage de ce composant.",
+    "reportOnDiscord": "Merci de signaler ce problème sur notre Discord avec un maximum de détails.",
+    "warningsLogHint": "Essayez de fournir le fichier warnings.log situé ici :",
+    "appLogsHint": "Vous pouvez aussi fournir les journaux de l'application de bureau COH3 Stats, qui se trouvent ici :",
+    "views": {
+      "game": "Erreur dans la vue Partie. Essayez d'actualiser.",
+      "settings": "Erreur dans la vue Paramètres. Réessayez plus tard.",
+      "replays": "Erreur lors du chargement des replays. Vérifiez votre connexion.",
+      "about": "Erreur lors du chargement de la page À propos. Réessayez.",
+      "recentGames": "Erreur lors du chargement des parties récentes. Vérifiez votre connexion et réessayez.",
+      "leaderboards": "Erreur lors du chargement des classements. Vérifiez votre connexion et réessayez."
+    }
+  },
+  "updater": {
+    "modalTitle": "Mise à jour disponible",
+    "newVersionAvailable": "Une nouvelle version <strong>{{version}}</strong> est disponible.",
+    "releaseNotes": "Notes de version :",
+    "downloading": "Téléchargement de la mise à jour... {{progress}} %",
+    "installLater": "Installer plus tard",
+    "installNow": "Installer maintenant",
+    "noUpdates": {
+      "title": "Aucune mise à jour",
+      "message": "Vous utilisez la dernière version."
+    },
+    "installed": {
+      "title": "Mise à jour installée",
+      "message": "L'application va redémarrer pour terminer la mise à jour."
+    },
+    "failed": {
+      "title": "Échec de la mise à jour",
+      "message": "Impossible de télécharger ou d'installer la mise à jour. Réessayez plus tard."
+    }
+  },
+  "factions": {
+    "american": "Forces américaines",
+    "german": "Wehrmacht",
+    "dak": "Deutsches Afrikakorps",
+    "british": "Forces britanniques"
+  }
+}

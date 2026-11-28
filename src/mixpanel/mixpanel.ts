@@ -1,6 +1,7 @@
 import mixpanel from "mixpanel-browser";
 import { getClientId, getVersion } from "./propertyGetters";
 import config from "../config";
+import { getLanguage } from "../config-store/languageConfig";
 
 // We are sending analytics only in prod or if it's enabled here
 const shouldSendAnalytics =
@@ -26,7 +27,13 @@ const getCommonProperties = async () => ({
 const events = {
   init: async (): Promise<void> => {
     if (!shouldSendAnalytics) return;
-    mixpanel.track("app_init", await getCommonProperties());
+    mixpanel.track("app_init", {
+      ...(await getCommonProperties()),
+      // UI language from the config store (i18next may not have applied it yet)
+      language: await getLanguage(),
+      // Raw OS/webview locale, eg. "cs-CZ" - shows demand for languages we don't translate yet
+      system_language: navigator.language,
+    });
   },
   open_about: async (): Promise<void> => {
     if (!shouldSendAnalytics) return;

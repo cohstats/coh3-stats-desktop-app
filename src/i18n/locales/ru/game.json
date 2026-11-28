@@ -1,0 +1,64 @@
+{
+  "waitingForGame": "Ожидание игры",
+  "waitingForLogfile": "Ожидание лог-файла",
+  "playerCard": {
+    "you": "(Вы)",
+    "factionBestRank": "Место #<b>{{rank}}</b> в {{mode}} -",
+    "factionWinRate_one": "WR <b>{{winRate}}%</b> в <b>{{count}}</b> игре |",
+    "factionWinRate_few": "WR <b>{{winRate}}%</b> в <b>{{count}}</b> играх |",
+    "factionWinRate_many": "WR <b>{{winRate}}%</b> в <b>{{count}}</b> играх |",
+    "factionWinRate_other": "WR <b>{{winRate}}%</b> в <b>{{count}}</b> игры |",
+    "totalWinRate_one": "Общий WR <b>{{winRate}}%</b> в <b>{{count}}</b> игре",
+    "totalWinRate_few": "Общий WR <b>{{winRate}}%</b> в <b>{{count}}</b> играх",
+    "totalWinRate_many": "Общий WR <b>{{winRate}}%</b> в <b>{{count}}</b> играх",
+    "totalWinRate_other": "Общий WR <b>{{winRate}}%</b> в <b>{{count}}</b> игры"
+  },
+  "playerStats": {
+    "rank": "Место",
+    "elo": "ELO",
+    "streak": "Серия побед",
+    "winRatio": "% побед",
+    "wins": "Победы",
+    "losses": "Поражения",
+    "winsShort": "{{value}}В",
+    "lossesShort": "{{value}}П"
+  },
+  "mapCard": {
+    "title": "Карта - {{name}}"
+  },
+  "summary": {
+    "totalElo": "Сумма ELO",
+    "averageElo": "Среднее ELO",
+    "averageWinRate": "Средний % побед",
+    "mapWinRate": "% побед составов на карте",
+    "basedOnComposition": "На основе состава команды {{composition}}.",
+    "analysisFromPatch": "Анализ игр на карте по патчу",
+    "mapStatsError": "Ошибка загрузки статистики карты. Сообщите об этом в Discord."
+  },
+  "arrangedTeam": {
+    "checking": "Проверка на собранную команду...",
+    "playerFallback": "Игрок {{id}}",
+    "knownFriends": "Известные друзья: {{names}}",
+    "friendsGroup": "Группа друзей",
+    "friendsGroupInfo": "Эти игроки уже играли вместе в разных командах. Скорее всего, они играют вместе.",
+    "randomTeam": "Случайная команда",
+    "randomTeamInfo": "Возможно, эта команда ещё не отслеживается coh3stats. Подробнее о собранных командах - на странице «О приложении».",
+    "arrangedTeam": "Собранная команда",
+    "eloRating": "Рейтинг ELO"
+  },
+  "gameState": {
+    "tooltip": "Текущее состояние игры - показывает, находитесь ли вы в меню, на загрузке или в игре",
+    "iconAlt": "Состояние игры",
+    "states": {
+      "Closed": "Закрыта",
+      "Menu": "Меню",
+      "Loading": "Загрузка",
+      "InGame": "В игре"
+    }
+  },
+  "onlinePlayers": {
+    "tooltip": "Количество игроков Steam онлайн в Company of Heroes 3 на {{date}}",
+    "playersInGame": "Игроков в игре",
+    "notAvailable": "Н/Д"
+  }
+}

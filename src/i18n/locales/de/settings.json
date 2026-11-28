@@ -1,6 +1,5 @@
 {
   "language": "Sprache",
-  "languageDescription": "Sprache der App. Spieldaten wie Einheitennamen folgen ihr, sofern verfügbar.",
   "on": "AN",
   "off": "AUS",
   "select": "Auswählen",

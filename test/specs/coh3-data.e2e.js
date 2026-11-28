@@ -14,7 +14,7 @@ import zlib from "zlib";
  */
 
 const DATA_FILES = ["ingame-tips.json", "mp-maps.json"];
-const LOCALES = ["en", "zh-hans", "de", "ko"];
+const LOCALES = ["en", "zh-hans", "de", "ko", "fr", "ru"];
 const ALL_FILES = [...DATA_FILES, ...LOCALES.map((l) => `locales/${l}-locstring.json`)];
 
 // Downloading 6 files (~15MB of JSON) on a slow runner takes a while
@@ -115,7 +115,7 @@ describe("coh3-data download and cache", function () {
       expect(result.summary.value300).toBe("Error");
     });
 
-    for (const locale of ["zh-Hans", "de", "ko"]) {
+    for (const locale of ["zh-Hans", "de", "ko", "fr", "ru"]) {
       it(`Should return the ${locale} locstring`, async () => {
         const result = await invoke("get_coh3_locstring", { locale });
         expect(result.errorMessage).toBeUndefined();
@@ -133,7 +133,7 @@ describe("coh3-data download and cache", function () {
     });
 
     it("Should reject an unsupported locale", async () => {
-      const result = await invoke("get_coh3_locstring", { locale: "fr" });
+      const result = await invoke("get_coh3_locstring", { locale: "ja" });
       expect(result.ok).toBe(false);
       expect(result.errorMessage).toContain("Unsupported locale");
     });

@@ -1,6 +1,5 @@
 {
   "language": "언어",
-  "languageDescription": "앱 언어입니다. 유닛 이름 등 게임 데이터도 가능한 경우 이 언어로 표시됩니다.",
   "on": "켜짐",
   "off": "꺼짐",
   "select": "선택",

@@ -53,6 +53,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             <img src={logo} width={20} className={classes.logo} />
             <Link
               to={Routes.GAME}
+              data-testid="nav-game"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.GAME ? classes.selectedLink : ""
               }`}
@@ -61,6 +62,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             </Link>
             <Link
               to={Routes.RECENT_GAMES}
+              data-testid="nav-recent-games"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.RECENT_GAMES ? classes.selectedLink : ""
               }`}
@@ -69,6 +71,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             </Link>
             <Link
               to={Routes.LEADERBOARDS}
+              data-testid="nav-leaderboards"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.LEADERBOARDS ? classes.selectedLink : ""
               }`}
@@ -77,6 +80,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             </Link>
             <Link
               to={Routes.SETTINGS}
+              data-testid="nav-settings"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.SETTINGS ? classes.selectedLink : ""
               }`}
@@ -85,6 +89,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             </Link>
             <Link
               to={Routes.REPLAYS}
+              data-testid="nav-replays"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.REPLAYS ? classes.selectedLink : ""
               }`}
@@ -93,6 +98,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             </Link>
             <Link
               to={Routes.ABOUT}
+              data-testid="nav-about"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.ABOUT ? classes.selectedLink : ""
               }`}
@@ -102,6 +108,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             {import.meta.env.DEV && (
               <Link
                 to={Routes.DEBUG}
+                data-testid="nav-debug"
                 className={`${classes.link} ${classes.navLink} ${
                   location.pathname === Routes.DEBUG ? classes.selectedLink : ""
                 }`}

@@ -49,7 +49,7 @@ import { MapViewSettings } from "../game-data-provider/GameData-types";
 import { ColorSchemeToggle } from "../components/ToggleCollorShemeButton";
 import { useFontScale } from "../config-store/fontScaleConfig";
 import { useLanguage } from "../config-store/languageConfig";
-import { isSupportedLanguage, SUPPORTED_LANGUAGES } from "../i18n/languages";
+import { getLanguageFlagUrl, isSupportedLanguage, SUPPORTED_LANGUAGES } from "../i18n/languages";
 import { Trans, useTranslation } from "react-i18next";
 import config from "../config";
 import { Link } from "react-router";
@@ -548,10 +548,20 @@ export const Settings: React.FC = () => {
             <Select
               data-testid="language-select"
               label={t("language")}
-              description={t("languageDescription")}
               allowDeselect={false}
               w={260}
               data={SUPPORTED_LANGUAGES.map((l) => ({ value: l.code, label: l.label }))}
+              leftSection={
+                language ? (
+                  <Image src={getLanguageFlagUrl(language)} alt="" w={20} h={15} />
+                ) : undefined
+              }
+              renderOption={({ option }) => (
+                <Group gap="xs" wrap="nowrap">
+                  <Image src={getLanguageFlagUrl(option.value)} alt="" w={20} h={15} />
+                  <span>{option.label}</span>
+                </Group>
+              )}
               value={language ?? null}
               onChange={(value) => {
                 if (value && isSupportedLanguage(value)) {

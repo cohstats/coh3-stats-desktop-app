@@ -1,0 +1,89 @@
+{
+  "language": "Langue",
+  "on": "OUI",
+  "off": "NON",
+  "select": "Choisir",
+  "learnMore": "En savoir plus",
+  "copy": "Copier",
+  "logFile": {
+    "required": "Le chemin correct vers le fichier warnings.log de CoH3 est nécessaire au fonctionnement de l'application.",
+    "requiredTooltip": "Si l'application reste bloquée au chargement, le chemin est très probablement incorrect. Cela arrive souvent lorsque OneDrive, Dropbox ou un service similaire est installé. Veuillez localiser le bon fichier warnings.log. Le chemin par défaut est : C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\warnings.log",
+    "pathLabel": "Chemin vers warnings.log :",
+    "found": "Fichier journal trouvé",
+    "notFound": "Fichier journal introuvable",
+    "dialogTitle": "Choisir le fichier warnings.log de CoH3",
+    "dialogFilterName": "Fichier journal"
+  },
+  "playback": {
+    "title": "Chemin vers le dossier playback.",
+    "tooltip": "Il s'agit du chemin vers le dossier où le jeu enregistre les fichiers de replay. Le chemin par défaut est : C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\playback. Si OneDrive, Dropbox ou un service similaire est installé, ce chemin peut être différent.",
+    "pathLabel": "Chemin vers playback :",
+    "found": "Dossier playback trouvé",
+    "notFound": "Dossier playback introuvable",
+    "dialogTitle": "Choisir le dossier playback de CoH3"
+  },
+  "gameFound": {
+    "title": "Quand une partie est trouvée",
+    "playSound": "Jouer un son",
+    "volume": "Volume",
+    "switchToGameTab": "Basculer vers l'onglet Partie",
+    "switchToGameTabTooltip": "Quand une partie est trouvée, l'application de bureau COH3 bascule automatiquement vers l'onglet Partie.",
+    "bringToFront": "Mettre l'application au premier plan",
+    "bringToFrontTooltip": "Place l'application au premier plan (au-dessus des autres fenêtres) sous Windows."
+  },
+  "audio": {
+    "title": "Contrôle du son du jeu",
+    "autoMute": "Couper le son du jeu en arrière-plan",
+    "autoMuteTooltip": "Coupe automatiquement le son de Company of Heroes 3 quand la fenêtre du jeu n'a pas le focus",
+    "muteOnlyInMenu": "Couper le son uniquement dans le menu",
+    "muteOnlyInMenuTooltip": "Si activé, le son du jeu n'est coupé que dans le menu, pas pendant le chargement ni en cours de partie. ATTENTION ! La détection jeu / menu n'est pas fiable à 100 %."
+  },
+  "supporter": {
+    "title": "Fonctionnalités supporter",
+    "tooltip": "Les fonctionnalités supporter ne sont disponibles que dans l'édition Microsoft Store de l'application, en raison du grand nombre d'appels API nécessaires. Cliquez pour savoir comment l'obtenir.",
+    "learnMoreMsStore": "En savoir plus sur l'édition MS Store"
+  },
+  "gameOverlay": {
+    "title": "Overlay des équipes en jeu",
+    "msStoreOnly": "L'overlay des équipes en jeu n'est disponible que dans l'édition Microsoft Store, en raison du grand nombre d'appels API nécessaires.",
+    "description": "Affiche les deux équipes par-dessus l'écran de chargement du jeu. CoH3 doit être en mode d'affichage Fenêtré sans bordure ou Fenêtré. Le mode Plein écran exclusif n'est pas pris en charge.",
+    "modalText": "Lorsqu'une partie commence à charger, l'overlay s'affiche par-dessus le jeu avec les deux équipes : faction, pays, rang, ELO, bilan victoires / défaites, ainsi que la détection des équipes organisées et des groupes d'amis. Il disparaît dès le début de la partie, ne prend jamais le focus et n'intercepte pas vos clics.",
+    "modalRequirements": "CoH3 doit être en mode d'affichage Fenêtré sans bordure ou Fenêtré. Le mode Plein écran exclusif n'est pas pris en charge.",
+    "imageAlt": "Exemple d'overlay des équipes en jeu"
+  },
+  "friendsGroups": {
+    "title": "Détection des groupes d'amis",
+    "msStoreOnly": "La détection des groupes d'amis n'est disponible que dans l'édition Microsoft Store, en raison du grand nombre d'appels API nécessaires.",
+    "description": "Détecte les équipes partiellement organisées et les groupes d'amis possibles entre équipes, au-delà de la détection standard des équipes organisées.",
+    "modalText": "La détection standard des équipes organisées ne fonctionne que si tous les joueurs du groupe ont déjà joué ensemble en équipe. La détection des groupes d'amis, elle, peut afficher des équipes partielles (par exemple une équipe de 3 + 1 joueur aléatoire) et relier des joueurs issus de différentes équipes, pour détecter de nouveaux groupes possibles d'amis qui n'ont encore jamais joué ensemble.",
+    "imageAlt": "Exemple de détection des groupes d'amis"
+  },
+  "extendedPlayerInfo": {
+    "label": "Afficher les infos détaillées des joueurs",
+    "tooltip": "Affiche le meilleur rang et le mode correspondant pour la faction, le taux de victoire total de la faction tous modes confondus, ainsi que le taux de victoire global sur toutes les parties.",
+    "imageAlt": "Exemple d'infos détaillées des joueurs"
+  },
+  "mapView": {
+    "label": "Marquages de la vue de la carte",
+    "default": "Par défaut",
+    "tm": "TM",
+    "colored": "Coloré",
+    "none": "Aucun",
+    "imageAlt": "Exemple de carte"
+  },
+  "colorTheme": "Thème de couleurs",
+  "fontScale": "Taille de police :",
+  "obs": {
+    "title": "Overlay OBS pour streamers",
+    "restartRequired": "Redémarrage nécessaire pour activer / désactiver l'overlay pour streamers",
+    "restart": "Redémarrer",
+    "onlyShowIngame": "Afficher les stats uniquement en chargement / en partie",
+    "showFlags": "Afficher les drapeaux",
+    "instructions": "Suivez les <setup>instructions d'installation</setup> et les <css>instructions CSS personnalisé</css>",
+    "availableAt": "Overlay pour streamers disponible à l'adresse :",
+    "deprecatedLocalFile": "Obsolète - fichier local streamerOverlay.html",
+    "hide": "Masquer",
+    "localFileIssue": "Le fichier local provoque un scintillement lors de l'actualisation. Nous recommandons le serveur web local pour éviter ce problème.",
+    "localFilePath": "Chemin vers streamerOverlay.html :"
+  }
+}

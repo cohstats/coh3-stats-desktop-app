@@ -1,0 +1,62 @@
+{
+  "waitingForGame": "En attente d'une partie",
+  "waitingForLogfile": "En attente du fichier journal",
+  "playerCard": {
+    "you": "(Vous)",
+    "factionBestRank": "R #<b>{{rank}}</b> en {{mode}} -",
+    "factionWinRate_one": "Vict. <b>{{winRate}} %</b> sur <b>{{count}}</b> partie |",
+    "factionWinRate_many": "Vict. <b>{{winRate}} %</b> sur <b>{{count}}</b> parties |",
+    "factionWinRate_other": "Vict. <b>{{winRate}} %</b> sur <b>{{count}}</b> parties |",
+    "totalWinRate_one": "Vict. totales <b>{{winRate}} %</b> sur <b>{{count}}</b> partie",
+    "totalWinRate_many": "Vict. totales <b>{{winRate}} %</b> sur <b>{{count}}</b> parties",
+    "totalWinRate_other": "Vict. totales <b>{{winRate}} %</b> sur <b>{{count}}</b> parties"
+  },
+  "playerStats": {
+    "rank": "Rang",
+    "elo": "ELO",
+    "streak": "Série",
+    "winRatio": "Taux de victoire",
+    "wins": "Victoires",
+    "losses": "Défaites",
+    "winsShort": "{{value}}V",
+    "lossesShort": "{{value}}D"
+  },
+  "mapCard": {
+    "title": "Carte - {{name}}"
+  },
+  "summary": {
+    "totalElo": "ELO total",
+    "averageElo": "ELO moyen",
+    "averageWinRate": "Taux de victoire moyen",
+    "mapWinRate": "Taux de victoire de la composition sur la carte",
+    "basedOnComposition": "Selon la composition d'équipe {{composition}}.",
+    "analysisFromPatch": "Analyse des parties sur la carte, version du jeu",
+    "mapStatsError": "Erreur lors du chargement des statistiques de la carte. Merci de le signaler sur Discord."
+  },
+  "arrangedTeam": {
+    "checking": "Recherche d'une équipe organisée...",
+    "playerFallback": "Joueur {{id}}",
+    "knownFriends": "Amis connus : {{names}}",
+    "friendsGroup": "Groupe d'amis",
+    "friendsGroupInfo": "Ces joueurs ont déjà joué ensemble dans différentes équipes. Ils jouent très probablement tous ensemble.",
+    "randomTeam": "Équipe aléatoire",
+    "randomTeamInfo": "Il est possible que cette équipe ne soit pas encore suivie par coh3stats. Consultez la page À propos pour en savoir plus sur les équipes organisées.",
+    "arrangedTeam": "Équipe organisée",
+    "eloRating": "Classement ELO"
+  },
+  "gameState": {
+    "tooltip": "État actuel du jeu - indique si vous êtes dans le menu, en chargement ou en partie",
+    "iconAlt": "État du jeu",
+    "states": {
+      "Closed": "Fermé",
+      "Menu": "Menu",
+      "Loading": "Chargement",
+      "InGame": "En partie"
+    }
+  },
+  "onlinePlayers": {
+    "tooltip": "Nombre de joueurs Steam en ligne sur Company of Heroes 3 au {{date}}",
+    "playersInGame": "Joueurs en jeu",
+    "notAvailable": "N/D"
+  }
+}

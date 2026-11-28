@@ -2,12 +2,20 @@
 // backend downloads (`LOCALES` in src-tauri/src/coh3_data.rs), so game data (unit names,
 // maps, ...) is available in the same languages as the UI.
 // Codes match the folder names used on coh3stats.com (public/locales/<code>).
+// `flag` is a country code of an SVG in public/flags/4x3/.
 export const SUPPORTED_LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "de", label: "Deutsch" },
-  { code: "ko", label: "한국어" },
-  { code: "zh-Hans", label: "简体中文" },
+  { code: "en", label: "English", flag: "gb" },
+  { code: "de", label: "Deutsch", flag: "de" },
+  { code: "ko", label: "한국어", flag: "kr" },
+  { code: "zh-Hans", label: "简体中文", flag: "cn" },
+  { code: "fr", label: "Français", flag: "fr" },
+  { code: "ru", label: "Русский", flag: "ru" },
 ] as const;
+
+export const getLanguageFlagUrl = (code: string): string | undefined => {
+  const language = SUPPORTED_LANGUAGES.find((l) => l.code === code);
+  return language ? `/flags/4x3/${language.flag}.svg` : undefined;
+};
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]["code"];
 

@@ -1,0 +1,33 @@
+{
+  "filters": {
+    "region": "Région",
+    "platform": "Plateforme",
+    "faction": "Faction",
+    "type": "Type"
+  },
+  "regions": {
+    "global": "Mondial",
+    "europe": "Europe",
+    "na": "Amérique du Nord",
+    "me": "Moyen-Orient",
+    "asia": "Asie",
+    "sa": "Amérique du Sud",
+    "oceania": "Océanie",
+    "africa": "Afrique",
+    "unkown": "Inconnue"
+  },
+  "columns": {
+    "rank": "Rang",
+    "tier": "Palier",
+    "alias": "Pseudo",
+    "streak": "Série",
+    "wins": "Victoires",
+    "losses": "Défaites",
+    "ratio": "Ratio",
+    "total": "Total"
+  },
+  "error": {
+    "title": "Erreur lors du chargement des classements",
+    "fallback": "Impossible de charger les données du classement"
+  }
+}

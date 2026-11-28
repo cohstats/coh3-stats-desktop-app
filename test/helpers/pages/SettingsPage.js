@@ -19,7 +19,8 @@ class SettingsPage extends BasePage {
    * @param {number} timeout - Maximum time to wait
    */
   async waitForPageLoad(timeout = 5000) {
-    await this.waitForText("Path to warnings.log:", timeout);
+    const label = await this.getByTestId("log-file-path-label");
+    await label.waitForExist({ timeout });
     await this.pause(1000); // Give input element time to render
   }
 
@@ -141,7 +142,7 @@ class SettingsPage extends BasePage {
    * @returns {Promise<boolean>}
    */
   async isPageLoaded() {
-    return await this.hasText("Path to warnings.log:");
+    return await (await this.getByTestId("log-file-path-label")).isExisting();
   }
 
   /**
@@ -303,7 +304,7 @@ class SettingsPage extends BasePage {
    * @returns {Promise<boolean>}
    */
   async isRestartRequiredShown() {
-    return await this.hasText("Restart required to enable / disable streamer overlay");
+    return await (await this.getByTestId("obs-restart-required")).isExisting();
   }
 
   /**
@@ -429,6 +430,77 @@ class SettingsPage extends BasePage {
     if (isEnabled) {
       await this.toggleOnlyShowIngame();
     }
+  }
+
+  // ==================== Language ====================
+
+  get languageSelectSelector() {
+    return '[data-testid="language-select"]';
+  }
+
+  /**
+   * Get the language dropdown input
+   * @returns {Promise<WebdriverIO.Element>}
+   */
+  async getLanguageSelect() {
+    return await $(this.languageSelectSelector);
+  }
+
+  /**
+   * Label of the selected language as shown in the dropdown (e.g. "Deutsch")
+   * @returns {Promise<string>}
+   */
+  async getSelectedLanguageLabel() {
+    const select = await this.getLanguageSelect();
+    await select.waitForExist({ timeout: 10000 });
+    return await select.getValue();
+  }
+
+  /**
+   * Flag image shown next to the selected language
+   * @returns {Promise<string|null>} The flag image src
+   */
+  async getSelectedLanguageFlagSrc() {
+    const select = await this.getLanguageSelect();
+    const flag = await select.parentElement().$("img");
+    return (await flag.isExisting()) ? await flag.getAttribute("src") : null;
+  }
+
+  async openLanguageDropdown() {
+    const select = await this.getLanguageSelect();
+    await select.waitForExist({ timeout: 10000 });
+    await select.scrollIntoView();
+    await select.click();
+    await $('[role="option"]').waitForDisplayed({ timeout: 5000 });
+  }
+
+  /**
+   * Labels of all options in the language dropdown, in order
+   * @returns {Promise<string[]>}
+   */
+  async getLanguageOptionLabels() {
+    await this.openLanguageDropdown();
+    const labels = [];
+    for (const option of await $$('[role="option"]')) {
+      labels.push((await option.getText()).trim());
+    }
+    await browser.keys("Escape");
+    return labels;
+  }
+
+  /**
+   * Pick a language in the dropdown by its label (e.g. "Deutsch", "简体中文")
+   * @param {string} label - Language label as shown in the dropdown
+   */
+  async selectLanguage(label) {
+    await this.openLanguageDropdown();
+    const option = await $(`//*[@role="option" and normalize-space()="${label}"]`);
+    await option.waitForDisplayed({ timeout: 5000 });
+    await option.click();
+    await browser.waitUntil(async () => (await this.getSelectedLanguageLabel()) === label, {
+      timeout: 5000,
+      timeoutMsg: `Language "${label}" was not selected`,
+    });
   }
 }
 

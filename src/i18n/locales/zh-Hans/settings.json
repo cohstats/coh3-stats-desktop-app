@@ -1,6 +1,5 @@
 {
   "language": "语言",
-  "languageDescription": "应用语言。单位名称等游戏数据在可用时也会使用此语言。",
   "on": "开",
   "off": "关",
   "select": "选择",

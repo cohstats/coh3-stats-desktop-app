@@ -1,6 +1,5 @@
 {
   "language": "Language",
-  "languageDescription": "Language of the app. Game data like unit names follow it where available.",
   "on": "ON",
   "off": "OFF",
   "select": "Select",
