@@ -33,9 +33,9 @@ import classes from "./map-card.module.css";
 
 const MAP_HEIGHT = 270;
 /** Width of the resource panel next to the map, plus the gap between them. */
-const RESOURCE_PANEL_WIDTH = 140;
-/** Same height as the income text plus the level badge next to it. */
-const RESOURCE_ICON_SIZE = 42;
+const RESOURCE_PANEL_WIDTH = 150;
+/** Same size as the faction icons of the summary card next to the map. */
+const RESOURCE_ICON_SIZE = 35;
 const RESOURCE_PANEL_SPACE = RESOURCE_PANEL_WIDTH + 16;
 
 const RESOURCE_ICONS: Record<MpMapResource, string> = {
@@ -45,9 +45,11 @@ const RESOURCE_ICONS: Record<MpMapResource, string> = {
 };
 
 const LEVEL_COLORS: Record<MpMapResourceLevel, string> = {
+  veryHigh: "teal",
   high: "green",
   medium: "gray",
   low: "orange",
+  veryLow: "red",
 };
 
 interface MapCardProps {

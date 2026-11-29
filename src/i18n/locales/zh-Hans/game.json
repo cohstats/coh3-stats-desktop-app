@@ -28,12 +28,14 @@
       "perSideTooltip": "每方：{{income}}/分钟",
       "medianTooltip": "典型 {{layout}} 地图（中位数）：{{median}}/分钟（{{difference}}）",
       "comparedTo": "对比 {{layout}} 地图",
-      "comparedToTooltip": "与大厅中的 {{count}} 张 {{layout}} 地图相比。高 / 低 = 比典型（中位数）{{layout}} 地图多 / 少至少 10%。"
+      "comparedToTooltip": "与大厅中的 {{count}} 张 {{layout}} 地图相比。高 / 低 = 比典型（中位数）{{layout}} 地图多 / 少至少 10%，很高 / 很低 = 至少 25%。"
     },
     "levels": {
+      "veryHigh": "很高",
       "high": "高",
       "medium": "中",
-      "low": "低"
+      "low": "低",
+      "veryLow": "很低"
     }
   },
   "summary": {

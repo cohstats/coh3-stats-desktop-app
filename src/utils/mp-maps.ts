@@ -112,14 +112,18 @@ const MP_MAP_RESOURCES: Array<{ resource: MpMapResource; pointKind: string }> = 
   { resource: "manpower", pointKind: "strategic" },
 ];
 
-type MpMapResourceLevel = "high" | "medium" | "low";
+type MpMapResourceLevel = "veryHigh" | "high" | "medium" | "low" | "veryLow";
 
 /**
- * How far from the typical map a map has to be to count as high / low. Most maps sit on the same
- * handful of values (eg. 32 fuel), 10% is enough to leave those at medium while the maps which give
- * noticeably more or less stand out.
+ * How far from the typical map a map has to be to count as high / low, and as very high / very low.
+ * Most maps sit on the same handful of values (eg. 32 fuel), 10% is enough to leave those at medium
+ * while the maps which give noticeably more or less stand out. The outliers are mostly 25% - 50%
+ * away from the typical map, those get the "very" levels.
  */
 const LEVEL_THRESHOLD = 0.1;
+const STRONG_LEVEL_THRESHOLD = 0.25;
+/** The income values have rounding errors baked in (eg. `5.001`), a 25% map can come out at 24.99%. */
+const LEVEL_EPSILON = 0.005;
 
 type MpMapResourceComparison = {
   resource: MpMapResource;
@@ -162,8 +166,10 @@ const median = (values: number[]): number => {
 };
 
 const getLevel = (difference: number): MpMapResourceLevel => {
-  if (difference >= LEVEL_THRESHOLD) return "high";
-  if (difference <= -LEVEL_THRESHOLD) return "low";
+  if (difference >= STRONG_LEVEL_THRESHOLD - LEVEL_EPSILON) return "veryHigh";
+  if (difference >= LEVEL_THRESHOLD - LEVEL_EPSILON) return "high";
+  if (difference <= -STRONG_LEVEL_THRESHOLD + LEVEL_EPSILON) return "veryLow";
+  if (difference <= -LEVEL_THRESHOLD + LEVEL_EPSILON) return "low";
   return "medium";
 };
 

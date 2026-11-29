@@ -28,12 +28,14 @@
       "perSideTooltip": "진영당: {{income}}/분",
       "medianTooltip": "일반적인 {{layout}} 맵 (중앙값): {{median}}/분 ({{difference}})",
       "comparedTo": "{{layout}} 맵 대비",
-      "comparedToTooltip": "로비의 {{layout}} 맵 {{count}}개와 비교합니다. 높음 / 낮음 = 일반적인(중앙값) {{layout}} 맵보다 10% 이상 많음 / 적음."
+      "comparedToTooltip": "로비의 {{layout}} 맵 {{count}}개와 비교합니다. 높음 / 낮음 = 일반적인(중앙값) {{layout}} 맵보다 10% 이상 많음 / 적음, 매우 높음 / 매우 낮음 = 25% 이상."
     },
     "levels": {
+      "veryHigh": "매우 높음",
       "high": "높음",
       "medium": "보통",
-      "low": "낮음"
+      "low": "낮음",
+      "veryLow": "매우 낮음"
     }
   },
   "summary": {

@@ -30,12 +30,14 @@
       "perSideTooltip": "Per side: {{income}}/min",
       "medianTooltip": "Typical {{layout}} map (median): {{median}}/min ({{difference}})",
       "comparedTo": "vs. {{layout}} maps",
-      "comparedToTooltip": "Compared with the {{count}} {{layout}} maps in the lobby. High / Low = at least 10% more / less than the typical (median) {{layout}} map."
+      "comparedToTooltip": "Compared with the {{count}} {{layout}} maps in the lobby. High / Low = at least 10% more / less than the typical (median) {{layout}} map, Very high / Very low = at least 25%."
     },
     "levels": {
+      "veryHigh": "Very high",
       "high": "High",
       "medium": "Medium",
-      "low": "Low"
+      "low": "Low",
+      "veryLow": "Very low"
     }
   },
   "summary": {

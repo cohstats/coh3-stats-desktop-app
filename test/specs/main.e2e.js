@@ -66,7 +66,7 @@ describe("COH3 Stats Desktop App - E2E Tests", () => {
       const levels = await GamePage.getMapResourceLevels();
       expect(Object.keys(levels).sort()).toEqual(["fuel", "manpower", "munition"]);
       for (const level of Object.values(levels)) {
-        expect(["high", "medium", "low"]).toContain(level);
+        expect(["veryHigh", "high", "medium", "low", "veryLow"]).toContain(level);
       }
     });
   });

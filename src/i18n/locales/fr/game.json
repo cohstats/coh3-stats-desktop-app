@@ -32,12 +32,14 @@
       "perSideTooltip": "Par camp : {{income}}/min",
       "medianTooltip": "Carte {{layout}} typique (médiane) : {{median}}/min ({{difference}})",
       "comparedTo": "vs cartes {{layout}}",
-      "comparedToTooltip": "Comparé aux {{count}} cartes {{layout}} du lobby. Élevé / Faible = au moins 10 % de plus / de moins que la carte {{layout}} typique (médiane)."
+      "comparedToTooltip": "Comparé aux {{count}} cartes {{layout}} du lobby. Élevé / Faible = au moins 10 % de plus / de moins que la carte {{layout}} typique (médiane), Très élevé / Très faible = au moins 25 %."
     },
     "levels": {
+      "veryHigh": "Très élevé",
       "high": "Élevé",
       "medium": "Moyen",
-      "low": "Faible"
+      "low": "Faible",
+      "veryLow": "Très faible"
     }
   },
   "summary": {

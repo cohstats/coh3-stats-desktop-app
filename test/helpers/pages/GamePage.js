@@ -204,7 +204,7 @@ class GamePage extends BasePage {
   }
 
   /**
-   * Levels (high / medium / low) of the fuel, munition and manpower tags next to the map
+   * Levels (veryHigh / high / medium / low / veryLow) of the fuel, munition and manpower tags next to the map
    * @returns {Promise<Record<string, string>>}
    */
   async getMapResourceLevels() {

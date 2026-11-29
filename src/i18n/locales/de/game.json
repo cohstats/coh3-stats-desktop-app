@@ -30,12 +30,14 @@
       "perSideTooltip": "Pro Seite: {{income}}/min",
       "medianTooltip": "Typische {{layout}}-Karte (Median): {{median}}/min ({{difference}})",
       "comparedTo": "vs. {{layout}}-Karten",
-      "comparedToTooltip": "Verglichen mit den {{count}} {{layout}}-Karten in der Lobby. Hoch / Niedrig = mindestens 10 % mehr / weniger als die typische (Median-) {{layout}}-Karte."
+      "comparedToTooltip": "Verglichen mit den {{count}} {{layout}}-Karten in der Lobby. Hoch / Niedrig = mindestens 10 % mehr / weniger als die typische (Median-) {{layout}}-Karte, Sehr hoch / Sehr niedrig = mindestens 25 %."
     },
     "levels": {
+      "veryHigh": "Sehr hoch",
       "high": "Hoch",
       "medium": "Mittel",
-      "low": "Niedrig"
+      "low": "Niedrig",
+      "veryLow": "Sehr niedrig"
     }
   },
   "summary": {
