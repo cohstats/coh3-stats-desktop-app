@@ -10,6 +10,11 @@ import { MapStatsContext } from "../../../providers/MapStatsProvider";
 import { open as openLink } from "@tauri-apps/plugin-shell";
 import config from "../../../config";
 import events from "../../../mixpanel/mixpanel";
+import { useTranslation } from "react-i18next";
+
+// Win rate (0-1) as a percentage with one decimal, in the UI language (50.5 / 50,5)
+const formatWinRate = (rate: number, language: string) =>
+  (rate * 100).toLocaleString(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 interface MapCardProps {
   gameData: GameDataTypes;
@@ -43,6 +48,7 @@ const matchType = (leftPlayerLength: number, rightPlayerLength: number) => {
 };
 
 const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
+  const { t, i18n } = useTranslation("game");
   const { data, error, loading } = useContext(MapStatsContext);
 
   if (!gameData) return null;
@@ -138,22 +144,23 @@ const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
       <Grid justify="center" align="center">
         <Grid.Col span={4}>
           <Text c={mapTeamWinRate.left >= 0.5 ? "green" : "red"} ta={"right"}>
-            {(mapTeamWinRate.left * 100).toFixed(1)} %
+            {formatWinRate(mapTeamWinRate.left, i18n.language)} %
           </Text>
         </Grid.Col>
         <Grid.Col span={4}>
           <Text fw={700} ta={"center"}>
-            Map WinRate Composition
+            {t("summary.mapWinRate")}
             <HoverCard width={300} shadow="md">
               <HoverCard.Target>
                 <IconInfoCircle size={20} style={{ marginBottom: -5, marginLeft: 3 }} />
               </HoverCard.Target>
               <HoverCard.Dropdown>
                 <Text>
-                  Based on team composition {mapTeamWinRate.factionMatrixString}
-                  .
+                  {t("summary.basedOnComposition", {
+                    composition: mapTeamWinRate.factionMatrixString,
+                  })}
                   <br />
-                  Map game analysis from patch
+                  {t("summary.analysisFromPatch")}
                   <br /> {latestPatchInfo.group} -{" "}
                   <span style={{ whiteSpace: "nowrap" }}>v{latestPatchInfo.label}</span>
                   <br />
@@ -167,12 +174,17 @@ const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
         </Grid.Col>
         <Grid.Col span={4}>
           <Text c={mapTeamWinRate.right >= 0.5 ? "green" : "red"} ta={"left"}>
-            {(mapTeamWinRate.right * 100).toFixed(1)} %
+            {formatWinRate(mapTeamWinRate.right, i18n.language)} %
           </Text>
         </Grid.Col>
       </Grid>
     </>
   );
+};
+
+const MapStatsError: React.FC = () => {
+  const { t, i18n } = useTranslation("game");
+  return <div>{t("summary.mapStatsError")}</div>;
 };
 
 class CompositionErrorBoundary extends React.Component {
@@ -192,7 +204,7 @@ class CompositionErrorBoundary extends React.Component {
     // @ts-ignore
     if (this.state.hasError) {
       // You can render any custom fallback UI
-      return <div>Error fetching map stats. Please report on discord.</div>;
+      return <MapStatsError />;
     }
 
     // @ts-ignore
@@ -201,6 +213,7 @@ class CompositionErrorBoundary extends React.Component {
 }
 
 const SummaryCard: React.FC<MapCardProps> = ({ gameData }) => {
+  const { t, i18n } = useTranslation("game");
   if (!gameData) return null;
   const localGameData = gameData.gameData;
 
@@ -257,7 +270,7 @@ const SummaryCard: React.FC<MapCardProps> = ({ gameData }) => {
         </Grid.Col>
         <Grid.Col span={4}>
           <Text fw={700} ta={"center"}>
-            Total ELO
+            {t("summary.totalElo")}
           </Text>
         </Grid.Col>
         <Grid.Col span={4}>
@@ -273,7 +286,7 @@ const SummaryCard: React.FC<MapCardProps> = ({ gameData }) => {
         </Grid.Col>
         <Grid.Col span={4}>
           <Text fw={700} ta={"center"}>
-            Average ELO
+            {t("summary.averageElo")}
           </Text>
         </Grid.Col>
         <Grid.Col span={4}>
@@ -286,17 +299,17 @@ const SummaryCard: React.FC<MapCardProps> = ({ gameData }) => {
       <Grid key={"win-rate-grid"} justify="center" align="center">
         <Grid.Col span={4}>
           <Text c={averageWinRateLeft >= 0.5 ? "green" : "red"} ta={"right"}>
-            {(averageWinRateLeft * 100).toFixed(1)} %
+            {formatWinRate(averageWinRateLeft, i18n.language)} %
           </Text>
         </Grid.Col>
         <Grid.Col span={4}>
           <Text fw={700} ta={"center"}>
-            Average WinRate
+            {t("summary.averageWinRate")}
           </Text>
         </Grid.Col>
         <Grid.Col span={4}>
           <Text c={averageWinRateRight >= 0.5 ? "green" : "red"} ta={"left"}>
-            {(averageWinRateRight * 100).toFixed(1)} %
+            {formatWinRate(averageWinRateRight, i18n.language)} %
           </Text>
         </Grid.Col>
       </Grid>

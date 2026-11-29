@@ -48,6 +48,9 @@ import { getMapsUrlOnCDN } from "../utils/utils";
 import { MapViewSettings } from "../game-data-provider/GameData-types";
 import { ColorSchemeToggle } from "../components/ToggleCollorShemeButton";
 import { useFontScale } from "../config-store/fontScaleConfig";
+import { useLanguage } from "../config-store/languageConfig";
+import { getLanguageFlagUrl, isSupportedLanguage, SUPPORTED_LANGUAGES } from "../i18n/languages";
+import { Trans, useTranslation } from "react-i18next";
 import config from "../config";
 import { Link } from "react-router";
 import { Routes } from "../Router";
@@ -68,6 +71,8 @@ export const Settings: React.FC = () => {
   const [mapViewSettings, setMapViewSettings] = useMapViewSettings();
   const [showExtendedPlayerInfo, setShowExtendedPlayerInfo] = useShowExtendedPlayerInfo();
   const [fontScale, setFontScale] = useFontScale();
+  const [language, setLanguage] = useLanguage();
+  const { t } = useTranslation("settings");
 
   const [streamerOverlayEnabled, setStreamerOverlayEnabled] = useStreamerOverlayEnabled();
   const [appDataPath, setAppDataPath] = useState<string>("");
@@ -91,13 +96,13 @@ export const Settings: React.FC = () => {
 
   const openLogfileDialog = async () => {
     const selected = await open({
-      title: "Select Coh3 warnings.log file",
+      title: t("logFile.dialogTitle"),
       multiple: false,
       directory: false,
       defaultPath: logFilePath,
       filters: [
         {
-          name: "Logfile",
+          name: t("logFile.dialogFilterName"),
           extensions: ["log"],
         },
       ],
@@ -110,7 +115,7 @@ export const Settings: React.FC = () => {
 
   const openPlaybackDialog = async () => {
     const selected = await open({
-      title: "Select CoH3 playback directory",
+      title: t("playback.dialogTitle"),
       multiple: false,
       directory: true,
       defaultPath: playbackPath,
@@ -125,20 +130,13 @@ export const Settings: React.FC = () => {
     <>
       <Box p="xl" pt={"md"}>
         <Stack>
-          <Tooltip
-            multiline
-            w={600}
-            label={
-              "If the app is stuck loading, you most likely have the wrong path. This often happens when you have OneDrive, Dropbox, or similar services installed. Please locate the correct warnings.log file. The default path is: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\warnings.log"
-            }
-          >
+          <Tooltip multiline w={600} label={t("logFile.requiredTooltip")}>
             <div>
-              Correct path to warnings.log file from CoH3 is required for the app to work.{" "}
-              <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
+              {t("logFile.required")} <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
             </div>
           </Tooltip>
           <Group>
-            <div>Path to warnings.log:</div>
+            <div data-testid="log-file-path-label">{t("logFile.pathLabel")}</div>
             <div>
               <Group gap="xs">
                 <Group gap={"xs"}>
@@ -149,11 +147,11 @@ export const Settings: React.FC = () => {
                     data-testid="log-file-path-input"
                   />
                   <Button variant="default" onClick={openLogfileDialog}>
-                    Select
+                    {t("select")}
                   </Button>
                 </Group>
                 <Tooltip
-                  label={logFilePath !== undefined ? "Log file found" : "Could not find log file"}
+                  label={logFilePath !== undefined ? t("logFile.found") : t("logFile.notFound")}
                 >
                   <ActionIcon
                     variant="light"
@@ -173,20 +171,13 @@ export const Settings: React.FC = () => {
           {/* Playback directory section hidden - kept for potential future use */}
           {false && (
             <>
-              <Tooltip
-                multiline
-                w={650}
-                label={
-                  "This is the path to the folder where your game stores replay files. The default path is: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\playback. Sometimes when you have OneDrive, Dropbox, or similar services installed, this path might be different."
-                }
-              >
+              <Tooltip multiline w={650} label={t("playback.tooltip")}>
                 <div>
-                  Path to playback directory.{" "}
-                  <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
+                  {t("playback.title")} <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
                 </div>
               </Tooltip>
               <Group>
-                <div>Path to playback:</div>
+                <div>{t("playback.pathLabel")}</div>
                 <div>
                   <Group gap="xs">
                     <Group gap={"xs"}>
@@ -197,14 +188,12 @@ export const Settings: React.FC = () => {
                         data-testid="playback-path-input"
                       />
                       <Button variant="default" onClick={openPlaybackDialog}>
-                        Select
+                        {t("select")}
                       </Button>
                     </Group>
                     <Tooltip
                       label={
-                        playbackPath !== undefined
-                          ? "Playback directory found"
-                          : "Could not find playback directory"
+                        playbackPath !== undefined ? t("playback.found") : t("playback.notFound")
                       }
                     >
                       <ActionIcon
@@ -225,7 +214,7 @@ export const Settings: React.FC = () => {
             </>
           )}
           <Divider />
-          <Text fw={700}>When game is found</Text>
+          <Text fw={700}>{t("gameFound.title")}</Text>
           <Stack gap="md" pl="md">
             <Group>
               <Checkbox
@@ -235,13 +224,13 @@ export const Settings: React.FC = () => {
                   setPlaySound(event.currentTarget.checked);
                 }}
               />
-              <div>Play sound</div>
-              <Tooltip label="Play sound">
+              <div>{t("gameFound.playSound")}</div>
+              <Tooltip label={t("gameFound.playSound")}>
                 <ActionIcon radius="xl" variant="filled" color="blue" onClick={playSoundFunc}>
                   <IconPlayerPlay size="1.125rem" />
                 </ActionIcon>
               </Tooltip>
-              <Text>Volume</Text>
+              <Text>{t("gameFound.volume")}</Text>
               <Slider
                 min={0.1}
                 max={1}
@@ -269,13 +258,10 @@ export const Settings: React.FC = () => {
                   }}
                 />
               </div>
-              <Tooltip
-                multiline
-                w={450}
-                label="When the game is found, the COH3 Desktop App will automatically switch to the game tab."
-              >
+              <Tooltip multiline w={450} label={t("gameFound.switchToGameTabTooltip")}>
                 <div>
-                  Switch to game tab <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
+                  {t("gameFound.switchToGameTab")}{" "}
+                  <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
                 </div>
               </Tooltip>
             </Group>
@@ -295,19 +281,16 @@ export const Settings: React.FC = () => {
                   }}
                 />
               </div>
-              <Tooltip
-                multiline
-                w={450}
-                label="It will bring the App to front (on top of other windows) in Windows."
-              >
+              <Tooltip multiline w={450} label={t("gameFound.bringToFrontTooltip")}>
                 <div>
-                  Bring App to front <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
+                  {t("gameFound.bringToFront")}{" "}
+                  <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
                 </div>
               </Tooltip>
             </Group>
           </Stack>
           <Divider />
-          <Text fw={700}>Game Audio Control</Text>
+          <Text fw={700}>{t("audio.title")}</Text>
           <Stack gap="md" pl="md">
             <Group>
               <div>
@@ -319,14 +302,9 @@ export const Settings: React.FC = () => {
                   }}
                 />
               </div>
-              <Tooltip
-                multiline
-                w={300}
-                label="Automatically mute Company of Heroes 3 when the game window is not in focus"
-              >
+              <Tooltip multiline w={300} label={t("audio.autoMuteTooltip")}>
                 <div>
-                  Auto-mute game when not in foreground{" "}
-                  <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
+                  {t("audio.autoMute")} <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
                 </div>
               </Tooltip>
             </Group>
@@ -345,25 +323,18 @@ export const Settings: React.FC = () => {
                   }}
                 />
               </div>
-              <Tooltip
-                multiline
-                w={300}
-                label="When enabled, the game will only be muted in the Menu, not during Loading or active gameplay. WARNING! The game / menu detection is not 100% accurate."
-              >
+              <Tooltip multiline w={300} label={t("audio.muteOnlyInMenuTooltip")}>
                 <div>
-                  Only mute when in Menu <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
+                  {t("audio.muteOnlyInMenu")}{" "}
+                  <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
                 </div>
               </Tooltip>
             </Group>
           </Stack>
           <Divider mt={"md"} />
           <Group gap="xs">
-            <Text fw={700}>Supporter features</Text>
-            <Tooltip
-              multiline
-              w={400}
-              label="Supporter features are available only in the Microsoft Store Edition of the app, because of the extensive API calls required. Click for more info on how to get it."
-            >
+            <Text fw={700}>{t("supporter.title")}</Text>
+            <Tooltip multiline w={400} label={t("supporter.tooltip")}>
               <Anchor component={Link} to={Routes.ABOUT} c="dimmed" display={"flex"}>
                 <IconInfoCircle size={20} />
               </Anchor>
@@ -376,9 +347,9 @@ export const Settings: React.FC = () => {
               {config.MS_STORE_EDITION ? (
                 <Switch
                   data-testid="game-overlay-toggle"
-                  aria-label="In-Game Matchup Overlay"
-                  onLabel="ON"
-                  offLabel="OFF"
+                  aria-label={t("gameOverlay.title")}
+                  onLabel={t("on")}
+                  offLabel={t("off")}
                   size="md"
                   checked={gameOverlayEnabled === undefined ? false : gameOverlayEnabled}
                   onChange={(event) => {
@@ -390,98 +361,81 @@ export const Settings: React.FC = () => {
                   }}
                 />
               ) : (
-                <Tooltip
-                  multiline
-                  w={300}
-                  label="The In-Game Matchup Overlay is available only in Microsoft Store Edition due to extensive API calls required."
-                >
+                <Tooltip multiline w={300} label={t("gameOverlay.msStoreOnly")}>
                   <div>
                     <Switch
                       data-testid="game-overlay-toggle"
-                      aria-label="In-Game Matchup Overlay"
+                      aria-label={t("gameOverlay.title")}
                       disabled
-                      onLabel="ON"
-                      offLabel="OFF"
+                      onLabel={t("on")}
+                      offLabel={t("off")}
                       size="md"
                       checked={false}
                     />
                   </div>
                 </Tooltip>
               )}
-              <Text fw={500}>In-Game Matchup Overlay</Text>
+              <Text fw={500}>{t("gameOverlay.title")}</Text>
               <Button
                 variant="default"
                 size="compact-xs"
                 onClick={() => setGameOverlayModalOpened(true)}
               >
-                Learn More
+                {t("learnMore")}
               </Button>
             </Group>
             <Text size="sm" c="dimmed">
-              Shows both teams over the game's loading screen. Requires CoH3 in Borderless or
-              Windowed display mode. Exclusive Fullscreen is not supported.
+              {t("gameOverlay.description")}
             </Text>
 
             <Group>
-              <Tooltip
-                label={
-                  "Friends Groups Detection is available only in Microsoft Store Edition due to extensive API calls required."
-                }
-              >
+              <Tooltip label={t("friendsGroups.msStoreOnly")}>
                 <div>
                   <Switch
                     data-testid="friends-group-detection-toggle"
-                    aria-label="Friends Groups Detection"
+                    aria-label={t("friendsGroups.title")}
                     disabled
-                    onLabel="ON"
-                    offLabel="OFF"
+                    onLabel={t("on")}
+                    offLabel={t("off")}
                     size="md"
                     checked={config.MS_STORE_EDITION}
                   />
                 </div>
               </Tooltip>
-              <Text fw={500}>Friends Groups Detection</Text>
+              <Text fw={500}>{t("friendsGroups.title")}</Text>
               <Button
                 variant="default"
                 size="compact-xs"
                 onClick={() => setFriendsGroupModalOpened(true)}
               >
-                Learn More
+                {t("learnMore")}
               </Button>
             </Group>
             <Text size="sm" c="dimmed">
-              Detects partial arranged teams and possible friends groups across teams, beyond the
-              default arranged team detection.
+              {t("friendsGroups.description")}
             </Text>
           </Stack>
 
           <Modal
             opened={friendsGroupModalOpened}
             onClose={() => setFriendsGroupModalOpened(false)}
-            title="Friends Groups Detection"
+            title={t("friendsGroups.title")}
             size="xl"
             centered
           >
             <Stack gap="sm">
-              <Text size="sm">
-                The default arranged team detection works only when all players from the group
-                played together as team. However the Friends Group Detection can show partial
-                teams (for example 3 man team + 1 random), it can also combine players across
-                various teams, detecting possible new groups which never played together before
-                but they are friends.
-              </Text>
+              <Text size="sm">{t("friendsGroups.modalText")}</Text>
               <Text size="sm" fw={700}>
-                Friends Group detection is available only in Microsoft Store Edition due to
-                extensive API calls required.{" "}
+                {t("friendsGroups.msStoreOnly")}
               </Text>
               <Text size="sm" fw={700}>
                 <Anchor component={Link} to={Routes.ABOUT}>
-                  Learn more about MS Store Edition
+                  {t("supporter.learnMoreMsStore")}
                 </Anchor>
               </Text>
               <Image
                 src="/friends-group-detection.png"
-                alt="Friends Groups Detection Example"
+                alt={t("friendsGroups.imageAlt")}
                 style={{ borderRadius: 7 }}
               />
             </Stack>
@@ -490,38 +444,31 @@ export const Settings: React.FC = () => {
           <Modal
             opened={gameOverlayModalOpened}
             onClose={() => setGameOverlayModalOpened(false)}
-            title="In-Game Matchup Overlay"
+            title={t("gameOverlay.title")}
             size="95%"
             styles={{ content: { maxWidth: 1920 } }}
             centered
           >
             <Stack gap="sm">
-              <Text size="sm">
-                When a match starts loading, the overlay is drawn on top of the game with both
-                teams: faction, country, rank, ELO, win / loss record, and the arranged team or
-                friends group detection. It disappears as soon as the match starts, and it never
-                takes focus or swallows your clicks.
-              </Text>
+              <Text size="sm">{t("gameOverlay.modalText")}</Text>
               <Text size="sm" fw={700}>
-                Requires CoH3 to run in Borderless or Windowed display mode. Exclusive Fullscreen
-                is not supported.
+                {t("gameOverlay.modalRequirements")}
               </Text>
               {!config.MS_STORE_EDITION && (
                 <>
                   <Text size="sm" fw={700}>
-                    The In-Game Matchup Overlay is available only in Microsoft Store Edition due
-                    to extensive API calls required.
+                    {t("gameOverlay.msStoreOnly")}
                   </Text>
                   <Text size="sm" fw={700}>
                     <Anchor component={Link} to={Routes.ABOUT}>
-                      Learn more about MS Store Edition
+                      {t("supporter.learnMoreMsStore")}
                     </Anchor>
                   </Text>
                 </>
               )}
               <Image
                 src="/overlay-example.webp"
-                alt="In-Game Matchup Overlay Example"
+                alt={t("gameOverlay.imageAlt")}
                 style={{ borderRadius: 7 }}
               />
             </Stack>
@@ -539,13 +486,9 @@ export const Settings: React.FC = () => {
                 setShowExtendedPlayerInfo(event.currentTarget.checked);
               }}
             />
-            <Tooltip
-              multiline
-              w={600}
-              label="Shows best rank and mode for a given faction. Total WinRate for the given faction across all modes. And overall winrate in all games."
-            >
+            <Tooltip multiline w={600} label={t("extendedPlayerInfo.tooltip")}>
               <div>
-                Show extended player info{" "}
+                {t("extendedPlayerInfo.label")}{" "}
                 <IconInfoCircle size={20} style={{ marginBottom: -4 }} />{" "}
               </div>
             </Tooltip>
@@ -554,7 +497,7 @@ export const Settings: React.FC = () => {
               <Group>
                 <img
                   src={`example-extended-player-${showExtendedPlayerInfo ? "" : "no"}info.webp`}
-                  alt="MapExample"
+                  alt={t("extendedPlayerInfo.imageAlt")}
                   // width={250}
                   height={70}
                   style={{
@@ -567,15 +510,15 @@ export const Settings: React.FC = () => {
           </Group>
           <Group>
             <Select
-              label={<Text>Select map view markings</Text>}
+              label={<Text>{t("mapView.label")}</Text>}
               allowDeselect={false}
               withCheckIcon={false}
               value={mapViewSettings}
               data={[
-                { value: "default", label: "Default" },
-                { value: "tm", label: "TM" },
-                { value: "colored", label: "Colored" },
-                { value: "none", label: "None" },
+                { value: "default", label: t("mapView.default") },
+                { value: "tm", label: t("mapView.tm") },
+                { value: "colored", label: t("mapView.colored") },
+                { value: "none", label: t("mapView.none") },
               ]}
               onChange={(value) => {
                 events.settings_changed("mapViewSettings", `${value}`);
@@ -586,7 +529,7 @@ export const Settings: React.FC = () => {
               src={
                 getMapsUrlOnCDN("catania_crossing_6p", mapViewSettings as MapViewSettings) || ""
               }
-              alt="MapExample"
+              alt={t("mapView.imageAlt")}
               width={250}
               height={50}
               style={{
@@ -599,10 +542,37 @@ export const Settings: React.FC = () => {
             <div data-testid="color-scheme-toggle">
               <ColorSchemeToggle />
             </div>
-            <div>Color Theme</div>
+            <div>{t("colorTheme")}</div>
           </Group>
           <Group>
-            <div>Font Scale:</div>
+            <Select
+              data-testid="language-select"
+              label={t("language")}
+              allowDeselect={false}
+              w={260}
+              data={SUPPORTED_LANGUAGES.map((l) => ({ value: l.code, label: l.label }))}
+              leftSection={
+                language ? (
+                  <Image src={getLanguageFlagUrl(language)} alt="" w={20} h={15} />
+                ) : undefined
+              }
+              renderOption={({ option }) => (
+                <Group gap="xs" wrap="nowrap">
+                  <Image src={getLanguageFlagUrl(option.value)} alt="" w={20} h={15} />
+                  <span>{option.label}</span>
+                </Group>
+              )}
+              value={language ?? null}
+              onChange={(value) => {
+                if (value && isSupportedLanguage(value)) {
+                  events.settings_changed("language", value);
+                  setLanguage(value);
+                }
+              }}
+            />
+          </Group>
+          <Group>
+            <div>{t("fontScale")}</div>
             <Group gap="md">
               <Slider
                 min={0.7}
@@ -628,11 +598,11 @@ export const Settings: React.FC = () => {
           </Group>
           <Divider mt={"md"} />
           <Group>
-            <Text fw={700}>OBS Streamer Overlay</Text>
+            <Text fw={700}>{t("obs.title")}</Text>
             <Switch
               data-testid="obs-overlay-toggle"
-              onLabel="ON"
-              offLabel="OFF"
+              onLabel={t("on")}
+              offLabel={t("off")}
               size="md"
               checked={streamerOverlayEnabled === undefined ? false : streamerOverlayEnabled}
               onChange={(event) => {
@@ -649,7 +619,9 @@ export const Settings: React.FC = () => {
             <div>
               {restartRequired ? (
                 <Group>
-                  <Text c="red">Restart required to enable / disable streamer overlay</Text>
+                  <Text c="red" data-testid="obs-restart-required">
+                    {t("obs.restartRequired")}
+                  </Text>
                   <Button
                     data-testid="obs-restart-button"
                     variant="outline"
@@ -660,7 +632,7 @@ export const Settings: React.FC = () => {
                       await relaunch();
                     }}
                   >
-                    Restart
+                    {t("obs.restart")}
                   </Button>
                 </Group>
               ) : null}
@@ -681,7 +653,7 @@ export const Settings: React.FC = () => {
                 }}
               />
             </div>
-            <div>Only show stats when loading / ingame</div>
+            <div>{t("obs.onlyShowIngame")}</div>
           </Group>
           <Group>
             <div>
@@ -698,42 +670,47 @@ export const Settings: React.FC = () => {
                 }}
               />
             </div>
-            <div>Show flags</div>
+            <div>{t("obs.showFlags")}</div>
           </Group>
           <div>
             <Text fw={700}>
-              Follow the{" "}
-              <Anchor
-                inherit
-                onClick={() =>
-                  openLink(
-                    "https://github.com/cohstats/coh3-stats-desktop-app#setup-obs-streamer-overlay",
-                  )
-                }
-              >
-                Setup instructions
-              </Anchor>{" "}
-              &{" "}
-              <Anchor
-                onClick={() =>
-                  openLink(
-                    "https://github.com/cohstats/coh3-stats-desktop-app#custom-css-for-the-overlay",
-                  )
-                }
-              >
-                Custom CSS instructions
-              </Anchor>
+              <Trans
+                t={t}
+                i18nKey="obs.instructions"
+                components={{
+                  setup: (
+                    <Anchor
+                      inherit
+                      onClick={() =>
+                        openLink(
+                          "https://github.com/cohstats/coh3-stats-desktop-app#setup-obs-streamer-overlay",
+                        )
+                      }
+                    />
+                  ),
+                  css: (
+                    <Anchor
+                      inherit
+                      onClick={() =>
+                        openLink(
+                          "https://github.com/cohstats/coh3-stats-desktop-app#custom-css-for-the-overlay",
+                        )
+                      }
+                    />
+                  ),
+                }}
+              />
             </Text>
           </div>
           <Group>
-            <Text>Streamer overlay avaliable at:</Text>
+            <Text>{t("obs.availableAt")}</Text>
             <Input
               value={"http://localhost:47824"}
               style={{ width: 250 }}
               readOnly
               disabled={streamerOverlayEnabled === undefined ? false : !streamerOverlayEnabled}
             />
-            <Tooltip label="Copy">
+            <Tooltip label={t("copy")}>
               <ActionIcon
                 disabled={streamerOverlayEnabled === undefined ? false : !streamerOverlayEnabled}
                 onClick={() => {
@@ -746,16 +723,13 @@ export const Settings: React.FC = () => {
           </Group>
           <Spoiler
             maxHeight={0}
-            showLabel="Deprecated - local file streamerOverlay.html"
-            hideLabel="Hide"
+            showLabel={t("obs.deprecatedLocalFile")}
+            hideLabel={t("obs.hide")}
           >
             <div style={{ paddingLeft: 10 }}>
-              <Text>
-                Local file has issue with refresh flicker, we recommend local web server to avoid
-                this issue.
-              </Text>
+              <Text>{t("obs.localFileIssue")}</Text>
               <Group>
-                <Text>Path to streamerOverlay.html:</Text>
+                <Text>{t("obs.localFilePath")}</Text>
                 <Input
                   value={appDataPath}
                   style={{ width: 500 }}
@@ -764,7 +738,7 @@ export const Settings: React.FC = () => {
                     streamerOverlayEnabled === undefined ? false : !streamerOverlayEnabled
                   }
                 />
-                <Tooltip label="Copy">
+                <Tooltip label={t("copy")}>
                   <ActionIcon
                     disabled={
                       streamerOverlayEnabled === undefined ? false : !streamerOverlayEnabled

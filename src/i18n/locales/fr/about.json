@@ -1,0 +1,35 @@
+{
+  "title": "À propos - {{appName}}",
+  "version": {
+    "label": "Version",
+    "msStoreEdition": "Édition Microsoft Store - Les mises à jour sont gérées par le Microsoft Store",
+    "outdated": "La dernière version stable signalée est la {{latestVersion}}.",
+    "installUpdate": "Installer la mise à jour",
+    "checkForUpdates": "Rechercher des mises à jour",
+    "downloadManually": "ou <anchor>télécharger manuellement</anchor>",
+    "newerThanStable": "Votre version actuelle ({{appVersion}}) est plus récente que la dernière version stable signalée ({{latestVersion}}). En cas de problème, vous pouvez télécharger la dernière version stable sur <anchor>coh3stats.com/desktop-app</anchor>."
+  },
+  "links": {
+    "website": "Visitez notre site <anchor>coh3stats.com</anchor>.",
+    "help": "Envie d'aider ? <bugLink>Signalez un bug</bugLink>, <donateLink>faites un don</donateLink> ou <discordLink>rejoignez notre Discord et participez !</discordLink>"
+  },
+  "logoAlt": "Logo COH3 Stats",
+  "getOnMsStore": "Obtenir l'application sur le Microsoft Store",
+  "arrangedTeams": {
+    "title": "Équipes organisées",
+    "description": "<anchor>En savoir plus sur les équipes organisées</anchor> et leur fonctionnement dans Company of Heroes 3."
+  },
+  "reportingBug": {
+    "title": "Signaler un bug",
+    "description": "En cas de problème, merci de le signaler sur Discord, dans la section bugs-and-questions, avec un maximum de détails, y compris le fichier warnings.log.",
+    "appLogs": "Vous pouvez aussi fournir les journaux de l'application {{appName}}, qui se trouvent ici :"
+  },
+  "donate": {
+    "title": "Faire un don",
+    "button": "Faire un don",
+    "kofiAlt": "Dons Ko-fi",
+    "paragraph1": "COH3 Stats propose des analyses complètes et un traitement des données en temps réel pour la communauté de Company of Heroes 3. Faire tourner ces services demande d'importantes ressources serveur et beaucoup de bande passante, ce qui entraîne des coûts permanents.",
+    "paragraph2": "Vos dons aident à couvrir les frais de serveur et à améliorer la plateforme. Chaque contribution soutient directement l'infrastructure qui permet à COH3 Stats de fonctionner sans accroc.",
+    "paragraph3": "Nous remercions tous ceux qui nous ont soutenus. Votre générosité nous permet d'offrir ces services gratuitement à toute la communauté COH3. Merci !"
+  }
+}

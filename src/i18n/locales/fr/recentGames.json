@@ -1,0 +1,97 @@
+{
+  "title": "Parties récentes",
+  "refresh": "Actualiser",
+  "clickRowHint": "Cliquez sur une ligne pour plus de détails",
+  "showPlayerFlags": "Afficher les drapeaux des joueurs",
+  "onlyAutomatchShown": "Seules les parties rapides sont affichées<br/>Consultez la <anchor>fiche joueur en ligne</anchor> pour plus de parties",
+  "alerts": {
+    "playerDetectedTitle": "Joueur détecté",
+    "playerDetected": "Chargement automatique des parties récentes du joueur actuel (ID : {{id}})",
+    "waitingForPlayerTitle": "En attente du joueur",
+    "waitingForPlayer": "Lancez ou rejoignez une partie pour charger automatiquement votre historique de parties.",
+    "waitingForLogFileTitle": "En attente du fichier journal",
+    "waitingForLogFile": "En attente de la détection du fichier journal du jeu..."
+  },
+  "errors": {
+    "renderTitle": "Erreur lors de l'affichage des parties récentes",
+    "missingData": "Données de partie ou ID de profil du joueur manquants",
+    "noProfileId": "Aucun ID de profil de joueur disponible",
+    "loadFailed": "Impossible de charger l'historique des parties",
+    "notificationTitle": "Erreur"
+  },
+  "table": {
+    "columns": {
+      "played": "Jouée",
+      "result": "Résultat",
+      "axisPlayers": "Joueurs de l'Axe",
+      "alliesPlayers": "Joueurs Alliés",
+      "map": "Carte",
+      "mode": "Mode"
+    },
+    "details": "Détails"
+  },
+  "results": {
+    "victory": "VICTOIRE",
+    "defeat": "DÉFAITE",
+    "victoryShort": "V",
+    "defeatShort": "D",
+    "desync": "DÉSYNC",
+    "error": "ERREUR"
+  },
+  "matchTypes": {
+    "custom": "Personnalisée",
+    "versus": "{{size}} vs {{size}}",
+    "versusAi": "{{size}}v{{size}} IA {{difficulty}}",
+    "unknown": "Inconnu",
+    "difficulty": {
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "expert": "Expert"
+    }
+  },
+  "players": {
+    "notAvailable": "N/D",
+    "fallbackName": "Joueur {{id}}",
+    "unrankedTooltip": "Le joueur n'est pas classé dans ce mode.\nMoins de 10 parties jouées.",
+    "customEloTooltip": "L'ELO affiché dans les parties personnalisées n'est pas fiable. Les parties personnalisées n'affectent pas l'ELO."
+  },
+  "drawer": {
+    "openInBrowser": "Ouvrir dans le navigateur",
+    "urlCopied": "URL copiée dans le presse-papiers",
+    "title": "Détails de la partie - {{matchType}} - {{map}}",
+    "playedOn": "Jouée le {{date}}",
+    "duration": "Durée : {{duration}}"
+  },
+  "details": {
+    "groups": {
+      "units": "Unités",
+      "squads": "Escouades",
+      "vehicles": "Véhicules",
+      "strategyPoints": "Points stratégiques",
+      "abilitiesUsed": "Capacités utilisées"
+    },
+    "columns": {
+      "factionEloAlias": "Faction / ELO / Pseudo",
+      "damageDealt": "Dégâts infligés",
+      "kd": "K / D",
+      "killed": "Tués",
+      "lost": "Perdus",
+      "madeLost": "Produits / Perdus",
+      "capturedLost": "Capturés / Perdus",
+      "recaptured": "Recapturés",
+      "unitAbilities": "Unité",
+      "battlegroupAbilities": "GT",
+      "apm": "APM",
+      "gameTime": "Durée de jeu"
+    },
+    "tooltips": {
+      "apm": "Actions par minute",
+      "averageApm": "Moyenne d'actions par minute",
+      "legend": "<strong>Points stratégiques recapturés</strong> - Lorsqu'un joueur neutralise un point, cela compte comme une recapture.<br/><strong>Durée de jeu</strong> - Temps passé dans la partie. Si un joueur a moins de temps que le reste de son équipe, il a quitté la partie avant la fin.<br/><strong>APM</strong> - Actions par minute.<br/><strong>GT</strong> - Groupement tactique"
+    },
+    "imageAlt": {
+      "infantry": "Infanterie"
+    }
+  }
+}

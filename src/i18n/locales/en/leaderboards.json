@@ -1,0 +1,33 @@
+{
+  "filters": {
+    "region": "Region",
+    "platform": "Platform",
+    "faction": "Faction",
+    "type": "Type"
+  },
+  "regions": {
+    "global": "Global",
+    "europe": "Europe",
+    "na": "North America",
+    "me": "Middle East",
+    "asia": "Asia",
+    "sa": "South America",
+    "oceania": "Oceania",
+    "africa": "Africa",
+    "unkown": "Unknown"
+  },
+  "columns": {
+    "rank": "Rank",
+    "tier": "Tier",
+    "alias": "Alias",
+    "streak": "Streak",
+    "wins": "Wins",
+    "losses": "Losses",
+    "ratio": "Ratio",
+    "total": "Total"
+  },
+  "error": {
+    "title": "Error loading leaderboards",
+    "fallback": "Failed to load leaderboard data"
+  }
+}

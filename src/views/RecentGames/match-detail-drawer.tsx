@@ -17,10 +17,11 @@ import React, { useContext } from "react";
 import { IconCopy, IconCalendar, IconStopwatch, IconSwords } from "@tabler/icons-react";
 import { open as openLink } from "@tauri-apps/plugin-shell";
 import { coh3statsMatchDetail } from "../../utils/external-routes";
+import { useTranslation } from "react-i18next";
 import {
   getMatchDuration,
   getMatchPlayersByFaction,
-  matchTypesAsObject,
+  getMatchTypeName,
 } from "../../utils/match-helpers";
 import { processPlayerReports } from "../../utils/match-detail-helpers";
 import MatchDetailsDataTable from "./match-details-data-table";
@@ -36,6 +37,7 @@ const MatchDetailDrawer = ({
   opened: boolean;
   onClose: () => void;
 }) => {
+  const { t, i18n } = useTranslation("recentGames");
   const { data } = useContext(MapStatsContext);
 
   if (!selectedMatchRecord) {
@@ -48,11 +50,7 @@ const MatchDetailDrawer = ({
   );
 
   // Get match type information
-  const matchtype_id = selectedMatchRecord.matchtype_id;
-  const matchType =
-    matchTypesAsObject[matchtype_id as number]?.localizedName ||
-    matchTypesAsObject[matchtype_id as number]?.name ||
-    "unknown";
+  const matchType = getMatchTypeName(selectedMatchRecord.matchtype_id as number);
 
   // Get translated map name
   const mapDisplayName = getMapName(selectedMatchRecord.mapname, data);
@@ -77,13 +75,15 @@ const MatchDetailDrawer = ({
       <Container size="xl" pl={0} pr={0}>
         <Group justify="space-between">
           <Group>
-            <Button onClick={() => openLink(fullRouteWithBase)}>Open In Browser</Button>
+            <Button onClick={() => openLink(fullRouteWithBase)}>
+              {t("drawer.openInBrowser")}
+            </Button>
             <CopyButton value={fullRouteWithBase}>
               {({ copied, copy }) => (
                 <>
                   {copied ? (
                     <Button color="green" w={250}>
-                      URL Copied to Clipboard
+                      {t("drawer.urlCopied")}
                     </Button>
                   ) : (
                     <TextInput
@@ -106,20 +106,23 @@ const MatchDetailDrawer = ({
 
         {/* Match Header */}
         <Flex justify="space-between" wrap="wrap" mb="md">
-          <Title order={2}>
-            Match Detail - {matchType} - {mapDisplayName}
-          </Title>
+          <Title order={2}>{t("drawer.title", { matchType, map: mapDisplayName })}</Title>
           <Stack gap="0">
             <Text size="sm" span>
-              Played on {new Date(selectedMatchRecord.startgametime * 1000).toLocaleString()}{" "}
+              {t("drawer.playedOn", {
+                date: new Date(selectedMatchRecord.startgametime * 1000).toLocaleString(
+                  i18n.language,
+                ),
+              })}{" "}
               <IconCalendar size={20} style={{ marginBottom: -3 }} />
             </Text>
             <Text size="sm" span ta="right">
-              For{" "}
-              {getMatchDuration(
-                selectedMatchRecord.startgametime,
-                selectedMatchRecord.completiontime,
-              )}{" "}
+              {t("drawer.duration", {
+                duration: getMatchDuration(
+                  selectedMatchRecord.startgametime,
+                  selectedMatchRecord.completiontime,
+                ),
+              })}{" "}
               <IconStopwatch size={20} style={{ marginBottom: -3 }} />
             </Text>
           </Stack>

@@ -1,26 +1,23 @@
 import React from "react";
 import { Badge, Group, Loader, Image, Tooltip } from "@mantine/core";
 import { useGameData } from "../game-data-provider/GameDataProvider";
+import { useTranslation } from "react-i18next";
 
 interface GameStateProps {
   compact?: boolean;
 }
 
 export const GameState: React.FC<GameStateProps> = ({ compact = false }) => {
+  const { t } = useTranslation("game");
   const gameData = useGameData();
 
   return (
-    <Tooltip
-      label="Current game state - shows whether you are in menu, loading, or in-game"
-      multiline
-      w={250}
-      withArrow
-    >
+    <Tooltip label={t("gameState.tooltip")} multiline w={250} withArrow>
       <div>
         <Group gap={"xs"}>
           <Image
             src="/icons/coh3-icon.webp"
-            alt="Game State"
+            alt={t("gameState.iconAlt")}
             w={compact ? 18 : 24}
             h={compact ? 18 : 24}
             radius={"md"}
@@ -33,8 +30,11 @@ export const GameState: React.FC<GameStateProps> = ({ compact = false }) => {
                 minWidth: 60,
                 marginBottom: compact ? 0 : -1,
               }}
+              data-testid="game-state-badge"
             >
-              {gameData.gameData.state}
+              {t(`gameState.states.${gameData.gameData.state}`, {
+                defaultValue: gameData.gameData.state,
+              })}
             </Badge>
           ) : (
             <Loader type="dots" size="md" style={{ minWidth: 60 }} />

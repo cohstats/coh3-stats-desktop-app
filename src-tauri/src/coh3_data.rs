@@ -45,7 +45,7 @@ pub const COH3_DATA_READY_EVENT: &str = "coh3-data-ready";
 pub const DATA_FILES: &[&str] = &["ingame-tips.json", "mp-maps.json"];
 
 /// Locales whose locstring files are downloaded (`data/locales/{locale}-locstring.json`).
-pub const LOCALES: &[&str] = &["en", "zh-hans", "de", "ko"];
+pub const LOCALES: &[&str] = &["en", "zh-hans", "de", "ko", "fr", "ru"];
 
 /// Where we are with the data tag.
 #[derive(Debug, Clone, PartialEq, Eq)]

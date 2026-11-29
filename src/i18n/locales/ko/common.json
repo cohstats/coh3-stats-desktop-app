@@ -1,0 +1,65 @@
+{
+  "mainMenu": {
+    "game": "게임",
+    "recentGames": "최근 게임",
+    "leaderboards": "순위표",
+    "settings": "설정",
+    "replays": "리플레이",
+    "about": "정보",
+    "debug": "디버그"
+  },
+  "window": {
+    "minimize": "창 최소화",
+    "maximize": "창 최대화",
+    "close": "창 닫기"
+  },
+  "colorScheme": {
+    "lightMode": "라이트 모드",
+    "darkMode": "다크 모드"
+  },
+  "discord": {
+    "tooltip": "Discord 채널",
+    "linkTitle": "Discord 채널 바로가기"
+  },
+  "errors": {
+    "title": "앗! 문제가 발생했습니다.",
+    "defaultMessage": "이 구성 요소를 표시하는 중 오류가 발생했습니다.",
+    "reportOnDiscord": "가능한 한 자세한 내용과 함께 Discord에서 이 문제를 신고해 주세요.",
+    "warningsLogHint": "다음 위치에 있는 warnings.log 파일을 함께 보내 주세요:",
+    "appLogsHint": "다음 위치에 있는 COH3 Stats Desktop 앱 로그도 함께 보내 주시면 좋습니다:",
+    "views": {
+      "game": "게임 화면에서 오류가 발생했습니다. 새로 고침해 보세요.",
+      "settings": "설정 화면에서 오류가 발생했습니다. 나중에 다시 시도해 주세요.",
+      "replays": "리플레이를 불러오는 중 오류가 발생했습니다. 인터넷 연결을 확인해 주세요.",
+      "about": "정보 페이지를 불러오는 중 오류가 발생했습니다. 다시 시도해 주세요.",
+      "recentGames": "최근 게임을 불러오는 중 오류가 발생했습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
+      "leaderboards": "순위표를 불러오는 중 오류가 발생했습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요."
+    }
+  },
+  "updater": {
+    "modalTitle": "업데이트 가능",
+    "newVersionAvailable": "새 버전 <strong>{{version}}</strong>을(를) 사용할 수 있습니다.",
+    "releaseNotes": "릴리스 노트:",
+    "downloading": "업데이트 다운로드 중... {{progress}}%",
+    "installLater": "나중에 설치",
+    "installNow": "지금 설치",
+    "noUpdates": {
+      "title": "업데이트 없음",
+      "message": "최신 버전을 사용 중입니다."
+    },
+    "installed": {
+      "title": "업데이트 설치 완료",
+      "message": "업데이트를 완료하기 위해 앱을 다시 시작합니다."
+    },
+    "failed": {
+      "title": "업데이트 실패",
+      "message": "업데이트를 다운로드하거나 설치하지 못했습니다. 나중에 다시 시도해 주세요."
+    }
+  },
+  "factions": {
+    "american": "미군",
+    "german": "국방군",
+    "dak": "독일 아프리카 군단",
+    "british": "영국군"
+  }
+}

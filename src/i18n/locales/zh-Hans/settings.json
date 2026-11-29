@@ -1,0 +1,89 @@
+{
+  "language": "语言",
+  "on": "开",
+  "off": "关",
+  "select": "选择",
+  "learnMore": "了解更多",
+  "copy": "复制",
+  "logFile": {
+    "required": "应用需要正确的 CoH3 warnings.log 文件路径才能正常工作。",
+    "requiredTooltip": "如果应用一直卡在加载中，很可能是路径错误。安装了 OneDrive、Dropbox 或类似服务时经常会出现这种情况。请找到正确的 warnings.log 文件。默认路径为：C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\warnings.log",
+    "pathLabel": "warnings.log 路径：",
+    "found": "已找到日志文件",
+    "notFound": "找不到日志文件",
+    "dialogTitle": "选择 CoH3 的 warnings.log 文件",
+    "dialogFilterName": "日志文件"
+  },
+  "playback": {
+    "title": "录像（playback）文件夹路径。",
+    "tooltip": "这是游戏保存录像文件的文件夹路径。默认路径为：C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\playback。安装了 OneDrive、Dropbox 或类似服务时，此路径可能不同。",
+    "pathLabel": "playback 路径：",
+    "found": "已找到录像文件夹",
+    "notFound": "找不到录像文件夹",
+    "dialogTitle": "选择 CoH3 录像文件夹"
+  },
+  "gameFound": {
+    "title": "找到游戏时",
+    "playSound": "播放提示音",
+    "volume": "音量",
+    "switchToGameTab": "切换到游戏页",
+    "switchToGameTabTooltip": "找到游戏后，COH3 Desktop App 会自动切换到游戏页。",
+    "bringToFront": "将应用置于前台",
+    "bringToFrontTooltip": "在 Windows 中将应用置于前台（显示在其他窗口之上）。"
+  },
+  "audio": {
+    "title": "游戏音频控制",
+    "autoMute": "游戏不在前台时自动静音",
+    "autoMuteTooltip": "当游戏窗口失去焦点时自动将 Company of Heroes 3 静音",
+    "muteOnlyInMenu": "仅在菜单中静音",
+    "muteOnlyInMenuTooltip": "启用后，游戏只会在菜单中静音，加载和对局进行中不会静音。注意！游戏 / 菜单检测并非 100% 准确。"
+  },
+  "supporter": {
+    "title": "支持者功能",
+    "tooltip": "由于需要大量 API 调用，支持者功能仅在 Microsoft Store 版应用中提供。点击了解如何获取。",
+    "learnMoreMsStore": "了解 MS Store 版"
+  },
+  "gameOverlay": {
+    "title": "游戏内对阵叠加层",
+    "msStoreOnly": "由于需要大量 API 调用，游戏内对阵叠加层仅在 Microsoft Store 版中提供。",
+    "description": "在游戏加载画面上显示双方队伍。需要 CoH3 使用无边框窗口或窗口化显示模式，不支持独占全屏。",
+    "modalText": "对局开始加载时，叠加层会显示在游戏画面上，包含双方队伍的阵营、国家、段位、ELO、胜 / 负记录，以及预组队伍或好友组检测结果。对局开始后它会立即消失，且绝不会抢占焦点或拦截你的点击。",
+    "modalRequirements": "需要 CoH3 以无边框窗口或窗口化显示模式运行，不支持独占全屏。",
+    "imageAlt": "游戏内对阵叠加层示例"
+  },
+  "friendsGroups": {
+    "title": "好友组检测",
+    "msStoreOnly": "由于需要大量 API 调用，好友组检测仅在 Microsoft Store 版中提供。",
+    "description": "在默认预组队伍检测之外，还能检测部分预组队伍以及跨队伍的可能好友组。",
+    "modalText": "默认的预组队伍检测仅在组内所有玩家曾作为一队一起游戏时才有效。而好友组检测可以显示部分队伍（例如 3 人组队 + 1 名路人），还能跨队伍组合玩家，检测出从未一起玩过但互为好友的可能新组合。",
+    "imageAlt": "好友组检测示例"
+  },
+  "extendedPlayerInfo": {
+    "label": "显示扩展玩家信息",
+    "tooltip": "显示该阵营的最高段位及对应模式、该阵营在所有模式中的总胜率，以及所有对局的总体胜率。",
+    "imageAlt": "扩展玩家信息示例"
+  },
+  "mapView": {
+    "label": "选择地图标记样式",
+    "default": "默认",
+    "tm": "TM",
+    "colored": "彩色",
+    "none": "无",
+    "imageAlt": "地图示例"
+  },
+  "colorTheme": "颜色主题",
+  "fontScale": "字体缩放：",
+  "obs": {
+    "title": "OBS 主播叠加层",
+    "restartRequired": "需要重启才能启用 / 停用主播叠加层",
+    "restart": "重启",
+    "onlyShowIngame": "仅在加载 / 游戏中显示数据",
+    "showFlags": "显示国旗",
+    "instructions": "请参阅<setup>设置说明</setup>和<css>自定义 CSS 说明</css>",
+    "availableAt": "主播叠加层地址：",
+    "deprecatedLocalFile": "已弃用 - 本地文件 streamerOverlay.html",
+    "hide": "隐藏",
+    "localFileIssue": "本地文件在刷新时会闪烁，建议使用本地 Web 服务器来避免此问题。",
+    "localFilePath": "streamerOverlay.html 路径："
+  }
+}

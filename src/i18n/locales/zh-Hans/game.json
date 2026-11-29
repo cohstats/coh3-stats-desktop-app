@@ -1,0 +1,58 @@
+{
+  "waitingForGame": "等待对局",
+  "waitingForLogfile": "等待日志文件",
+  "playerCard": {
+    "you": "（你）",
+    "factionBestRank": "{{mode}} 最高 #<b>{{rank}}</b> -",
+    "factionWinRate_other": "胜率 <b>{{winRate}}%</b>（<b>{{count}}</b> 场）|",
+    "totalWinRate_other": "总胜率 <b>{{winRate}}%</b>（<b>{{count}}</b> 场）"
+  },
+  "playerStats": {
+    "rank": "排名",
+    "elo": "ELO",
+    "streak": "连胜/连败",
+    "winRatio": "胜率",
+    "wins": "胜场",
+    "losses": "负场",
+    "winsShort": "{{value}}胜",
+    "lossesShort": "{{value}}负"
+  },
+  "mapCard": {
+    "title": "地图 - {{name}}"
+  },
+  "summary": {
+    "totalElo": "总 ELO",
+    "averageElo": "平均 ELO",
+    "averageWinRate": "平均胜率",
+    "mapWinRate": "地图阵营组合胜率",
+    "basedOnComposition": "基于阵营组合 {{composition}}。",
+    "analysisFromPatch": "地图对局分析所用版本",
+    "mapStatsError": "获取地图统计数据失败，请在 Discord 上反馈。"
+  },
+  "arrangedTeam": {
+    "checking": "正在检查预组队伍...",
+    "playerFallback": "玩家 {{id}}",
+    "knownFriends": "已知好友：{{names}}",
+    "friendsGroup": "好友组",
+    "friendsGroupInfo": "这些玩家曾在多支队伍中一起游戏，很可能正在组队。",
+    "randomTeam": "随机队伍",
+    "randomTeamInfo": "该队伍可能尚未被 coh3stats 收录。前往“关于”页面了解更多预组队伍信息。",
+    "arrangedTeam": "预组队伍",
+    "eloRating": "ELO 分数"
+  },
+  "gameState": {
+    "tooltip": "当前游戏状态 - 显示你是在菜单、加载中还是对局中",
+    "iconAlt": "游戏状态",
+    "states": {
+      "Closed": "已关闭",
+      "Menu": "菜单",
+      "Loading": "加载中",
+      "InGame": "对局中"
+    }
+  },
+  "onlinePlayers": {
+    "tooltip": "Company of Heroes 3 的 Steam 在线玩家数（截至 {{date}}）",
+    "playersInGame": "在线玩家",
+    "notAvailable": "无数据"
+  }
+}

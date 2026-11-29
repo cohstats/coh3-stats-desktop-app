@@ -13,6 +13,7 @@ import {
   Center,
 } from "@mantine/core";
 import { DataTable } from "mantine-datatable";
+import { useTranslation } from "react-i18next";
 import { open as openLink } from "@tauri-apps/plugin-shell";
 import { getLeaderBoardData } from "../../utils/coh3-leaderboards-api";
 import {
@@ -21,16 +22,12 @@ import {
   raceType,
   LaddersDataArrayObject,
 } from "../../coh3-types";
-import {
-  leaderboardRegions,
-  LeaderboardRegionTypes,
-  localizedGameTypes,
-  localizedNames,
-} from "../../coh3-data";
+import { leaderboardRegions, LeaderboardRegionTypes, localizedGameTypes } from "../../coh3-data";
 import RankIcon from "../../components/other/rank-icon";
 import { coh3statsPlayerProfile } from "../../utils/external-routes";
 import ErrorCard from "../../components/ErrorCard";
 import events from "../../mixpanel/mixpanel";
+import { getFactionName } from "../../utils/renameLabels";
 
 const RECORD_PER_PAGE = 100;
 
@@ -43,8 +40,11 @@ const calculatePositionNumber = (page: number, recordsPerPage: number): number =
 };
 
 export const Leaderboards: React.FC = () => {
+  const { t, i18n } = useTranslation("leaderboards");
+  const formatNumber = (value: number | undefined) => value?.toLocaleString(i18n.language) ?? "";
   const [leaderBoardData, setLeaderBoardData] = useState<LaddersDataArrayObject[] | null>(null);
   const [loading, setLoading] = useState(true);
+  // null = no error, "" = error without a message (a translated fallback is shown)
   const [error, setError] = useState<string | null>(null);
   const [totalRecords, setTotalRecords] = useState(0);
 
@@ -90,9 +90,7 @@ export const Leaderboards: React.FC = () => {
         setLeaderBoardData(processedData);
         setTotalRecords(data.rankTotal || 0);
       } catch (err) {
-        const errorMessage =
-          err instanceof Error ? err.message : "Failed to load leaderboard data";
-        setError(errorMessage);
+        setError(err instanceof Error ? err.message : "");
         console.error("Error fetching leaderboard data:", err);
       } finally {
         setLoading(false);
@@ -148,7 +146,7 @@ export const Leaderboards: React.FC = () => {
     );
   }
 
-  const localizedRace = localizedNames[race];
+  const localizedRace = getFactionName(race);
   const localizedType = localizedGameTypes[type];
 
   return (
@@ -157,28 +155,28 @@ export const Leaderboards: React.FC = () => {
         <Container fluid pl={0} pr={0}>
           <Group justify="space-between">
             <Group gap={"sm"}>
-              <Image src={`/factions/${race}.webp`} alt={race} w={40} h={40} />
+              <Image src={`/factions/${race}.webp`} alt={localizedRace} w={40} h={40} />
               <Title order={2}>
                 {localizedRace} - {localizedType}
               </Title>
             </Group>
             <Group justify="right">
               <Select
-                label="Region"
+                label={t("filters.region")}
                 style={{ width: 140 }}
                 value={region || "global"}
                 data={[
-                  { value: "global", label: "Global" },
-                  ...Object.entries(leaderboardRegions).map(([key, regionData]) => ({
+                  { value: "global", label: t("regions.global") },
+                  ...Object.keys(leaderboardRegions).map((key) => ({
                     value: key,
-                    label: regionData.name,
+                    label: t(`regions.${key as LeaderboardRegionTypes}`),
                   })),
                 ]}
                 allowDeselect={false}
                 onChange={handleRegionChange}
               />
               <Select
-                label="Platform"
+                label={t("filters.platform")}
                 style={{ width: 90 }}
                 value={platform}
                 allowDeselect={false}
@@ -190,20 +188,20 @@ export const Leaderboards: React.FC = () => {
                 onChange={handlePlatformChange}
               />
               <Select
-                label="Faction"
+                label={t("filters.faction")}
                 style={{ width: 190 }}
                 value={race}
                 allowDeselect={false}
                 data={[
-                  { value: "american", label: "US Forces" },
-                  { value: "german", label: "Wehrmacht" },
-                  { value: "dak", label: "Deutsches Afrikakorps" },
-                  { value: "british", label: "British Forces" },
+                  { value: "american", label: getFactionName("american") },
+                  { value: "german", label: getFactionName("german") },
+                  { value: "dak", label: getFactionName("dak") },
+                  { value: "british", label: getFactionName("british") },
                 ]}
                 onChange={handleRaceChange}
               />
               <Select
-                label="Type"
+                label={t("filters.type")}
                 style={{ width: 90 }}
                 value={type}
                 allowDeselect={false}
@@ -219,8 +217,8 @@ export const Leaderboards: React.FC = () => {
           </Group>
         </Container>
         <Space h="md" />
-        {error ? (
-          <ErrorCard title="Error loading leaderboards" body={error} />
+        {error !== null ? (
+          <ErrorCard title={t("error.title")} body={t("error.fallback")} />
         ) : (
           <DataTable
             withTableBorder={true}
@@ -240,20 +238,21 @@ export const Leaderboards: React.FC = () => {
             columns={[
               {
                 accessor: "rank",
-                title: "Rank",
+                title: t("columns.rank"),
                 textAlign: "center",
                 render: ({ rank, regionrank }) => {
-                  return region ? `${regionrank}` : `${rank}`;
+                  return formatNumber(region ? regionrank : rank);
                 },
               },
               {
                 accessor: "rating",
                 title: "ELO",
                 textAlign: "center",
+                render: ({ rating }) => formatNumber(rating),
               },
               {
                 accessor: "tier",
-                title: "Tier",
+                title: t("columns.tier"),
                 textAlign: "center",
                 render: ({ rank, rating, regionrank }) => {
                   return <RankIcon size={28} rank={region ? regionrank : rank} rating={rating} />;
@@ -261,7 +260,7 @@ export const Leaderboards: React.FC = () => {
               },
               {
                 accessor: "alias",
-                title: "Alias",
+                title: t("columns.alias"),
                 width: "100%",
                 render: ({ members }) => {
                   return members.map((member: any) => {
@@ -290,40 +289,45 @@ export const Leaderboards: React.FC = () => {
               },
               {
                 accessor: "streak",
-                title: "Streak",
+                title: t("columns.streak"),
                 textAlign: "center",
                 render: ({ streak }) => {
                   return streak > 0 ? (
-                    <Text c="green">+{streak}</Text>
+                    <Text c="green">+{formatNumber(streak)}</Text>
                   ) : (
-                    <Text c="red">{streak}</Text>
+                    <Text c="red">{formatNumber(streak)}</Text>
                   );
                 },
               },
               {
                 accessor: "wins",
-                title: "Wins",
+                title: t("columns.wins"),
                 textAlign: "center",
+                render: ({ wins }) => formatNumber(wins),
               },
               {
                 accessor: "losses",
-                title: "Losses",
+                title: t("columns.losses"),
                 textAlign: "center",
+                render: ({ losses }) => formatNumber(losses),
               },
               {
                 accessor: "ratio",
-                title: "Ratio",
+                title: t("columns.ratio"),
                 textAlign: "center",
                 render: ({ wins, losses }) => {
-                  return `${Math.round((wins / (wins + losses)) * 100)}%`;
+                  return (wins / (wins + losses)).toLocaleString(i18n.language, {
+                    style: "percent",
+                    maximumFractionDigits: 0,
+                  });
                 },
               },
               {
                 accessor: "total",
-                title: "Total",
+                title: t("columns.total"),
                 textAlign: "center",
                 render: ({ wins, losses }) => {
-                  return `${wins + losses}`;
+                  return formatNumber(wins + losses);
                 },
               },
             ]}

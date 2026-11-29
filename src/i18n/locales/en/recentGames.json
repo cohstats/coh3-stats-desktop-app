@@ -1,0 +1,97 @@
+{
+  "title": "Recent Games",
+  "refresh": "Refresh",
+  "clickRowHint": "Click on the row for more details",
+  "showPlayerFlags": "Show Player Flags",
+  "onlyAutomatchShown": "Only automatch games are shown<br/>See <anchor>online player card</anchor> for more games",
+  "alerts": {
+    "playerDetectedTitle": "Player Detected",
+    "playerDetected": "Automatically loading recent matches for current player (ID: {{id}})",
+    "waitingForPlayerTitle": "Waiting for Player",
+    "waitingForPlayer": "Start or join a game to automatically load your recent match history.",
+    "waitingForLogFileTitle": "Waiting for Log File",
+    "waitingForLogFile": "Waiting for game log file to be detected..."
+  },
+  "errors": {
+    "renderTitle": "Error rendering recent matches",
+    "missingData": "Missing match data or player profile ID",
+    "noProfileId": "No player profile ID available",
+    "loadFailed": "Failed to load match history",
+    "notificationTitle": "Error"
+  },
+  "table": {
+    "columns": {
+      "played": "Played",
+      "result": "Result",
+      "axisPlayers": "Axis Players",
+      "alliesPlayers": "Allies Players",
+      "map": "Map",
+      "mode": "Mode"
+    },
+    "details": "Details"
+  },
+  "results": {
+    "victory": "VICTORY",
+    "defeat": "DEFEAT",
+    "victoryShort": "V",
+    "defeatShort": "D",
+    "desync": "DE-SYNC",
+    "error": "ERROR"
+  },
+  "matchTypes": {
+    "custom": "Custom",
+    "versus": "{{size}} vs {{size}}",
+    "versusAi": "{{size}}v{{size}} AI {{difficulty}}",
+    "unknown": "Unknown",
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "expert": "Expert"
+    }
+  },
+  "players": {
+    "notAvailable": "N/A",
+    "fallbackName": "Player {{id}}",
+    "unrankedTooltip": "Player is unranked in this mode.\nPlayed fewer than 10 games.",
+    "customEloTooltip": "ELO displayed in custom games is not accurate. Custom games don't affect ELO."
+  },
+  "drawer": {
+    "openInBrowser": "Open In Browser",
+    "urlCopied": "URL Copied to Clipboard",
+    "title": "Match Detail - {{matchType}} - {{map}}",
+    "playedOn": "Played on {{date}}",
+    "duration": "For {{duration}}"
+  },
+  "details": {
+    "groups": {
+      "units": "Units",
+      "squads": "Squads",
+      "vehicles": "Vehicles",
+      "strategyPoints": "Strategy points",
+      "abilitiesUsed": "Abilities Used"
+    },
+    "columns": {
+      "factionEloAlias": "Faction / ELO / Alias",
+      "damageDealt": "Damage Dealt",
+      "kd": "K / D",
+      "killed": "Killed",
+      "lost": "Lost",
+      "madeLost": "Made / Lost",
+      "capturedLost": "Captured / Lost",
+      "recaptured": "Recaptured",
+      "unitAbilities": "Unit",
+      "battlegroupAbilities": "BG",
+      "apm": "APM",
+      "gameTime": "Game Time"
+    },
+    "tooltips": {
+      "apm": "Actions Per Minute",
+      "averageApm": "Average Actions Per Minute",
+      "legend": "<strong>Recaptured Strategy Points</strong> - When a player neutralizes a point, it's counted as a recapture.<br/><strong>Game Time</strong> - Time spent in the game. If someone has less than the rest of the team, they left the game before the end.<br/><strong>APM</strong> - Actions Per Minute.<br/><strong>BG</strong> - Battlegroup"
+    },
+    "imageAlt": {
+      "infantry": "Infantry"
+    }
+  }
+}

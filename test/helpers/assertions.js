@@ -2,6 +2,7 @@
  * Custom assertion helpers for e2e tests
  * These provide domain-specific assertions for the COH3 Stats Desktop App
  */
+import NavigationPage from "./pages/NavigationPage.js";
 
 /**
  * Assert that a player card is displayed with expected data
@@ -113,7 +114,7 @@ async function assertValidVersion(expectedVersion) {
  */
 async function assertNavigationLinksPresent(expectedLinks) {
   for (const linkName of expectedLinks) {
-    const link = await $(`a*=${linkName}`);
+    const link = await NavigationPage.getNavigationLink(linkName);
     expect(await link.isDisplayed()).toBe(true);
   }
 }

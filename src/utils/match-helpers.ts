@@ -1,5 +1,6 @@
 import { ProcessedMatch } from "./data-types";
 import { raceID, raceType } from "../coh3-types";
+import i18n from "../i18n";
 
 // Match type mapping
 export const matchTypesAsObject: Record<
@@ -111,6 +112,40 @@ export const matchTypesAsObject: Record<
     name: "4V4_Unranked",
     localizedName: "4 vs 4",
   },
+};
+
+const aiDifficulties = ["easy", "medium", "hard", "expert"] as const;
+
+/**
+ * Get the translated display name of a match type (e.g. "1 vs 1", "2v2 AI Hard", "Custom").
+ * Reads the current i18n language on every call, so call it at render time.
+ */
+export const getMatchTypeName = (matchTypeId: number): string => {
+  const matchType = matchTypesAsObject[matchTypeId];
+  if (!matchType) {
+    return i18n.t("matchTypes.unknown", { ns: "recentGames" });
+  }
+  if (matchType.id === 0) {
+    return i18n.t("matchTypes.custom", { ns: "recentGames" });
+  }
+
+  // Names look like "1V1_Ranked", "2V2_Unranked" or "2V2_Ai_Hard"
+  const [teams, kind, difficulty] = matchType.name.split("_");
+  const size = teams.split("V")[0];
+  const difficultyKey = difficulty?.toLowerCase() as (typeof aiDifficulties)[number] | undefined;
+
+  if (kind === "Ai" && difficultyKey && aiDifficulties.includes(difficultyKey)) {
+    return i18n.t("matchTypes.versusAi", {
+      ns: "recentGames",
+      size,
+      difficulty: i18n.t(`matchTypes.difficulty.${difficultyKey}`, { ns: "recentGames" }),
+    });
+  }
+  if (kind === "Ranked" || kind === "Unranked") {
+    return i18n.t("matchTypes.versus", { ns: "recentGames", size });
+  }
+
+  return matchType.localizedName || matchType.name;
 };
 
 // Race ID mapping

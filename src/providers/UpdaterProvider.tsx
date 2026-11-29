@@ -5,6 +5,8 @@ import { info, error as logError, warn } from "@tauri-apps/plugin-log";
 import { showNotification } from "../utils/notifications";
 import { Button, Group, Modal, Progress, Stack, Text } from "@mantine/core";
 import { getVersion } from "@tauri-apps/api/app";
+import { Trans, useTranslation } from "react-i18next";
+import i18n from "../i18n";
 
 interface UpdaterContextType {
   checkForUpdates: () => Promise<void>;
@@ -33,6 +35,7 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
+  const { t } = useTranslation();
 
   // Check if updater is disabled via environment variable
   const isUpdaterDisabled = import.meta.env.VITE_DISABLE_UPDATER === "true";
@@ -75,8 +78,8 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
         // Only show notification if manually triggered (not on startup)
         if (isChecking) {
           showNotification({
-            title: "No Updates",
-            message: "You're running the latest version.",
+            title: i18n.t("updater.noUpdates.title"),
+            message: i18n.t("updater.noUpdates.message"),
             type: "success",
             autoCloseInMs: 3000,
           });
@@ -147,8 +150,8 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
       console.log(`[Updater] Update installed, relaunching app...`);
 
       showNotification({
-        title: "Update Installed",
-        message: "The application will now restart to complete the update.",
+        title: i18n.t("updater.installed.title"),
+        message: i18n.t("updater.installed.message"),
         type: "success",
         autoCloseInMs: 3000,
       });
@@ -172,8 +175,8 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
       setDownloadProgress(0);
 
       showNotification({
-        title: "Update Failed",
-        message: "Failed to download or install the update. Please try again later.",
+        title: i18n.t("updater.failed.title"),
+        message: i18n.t("updater.failed.message"),
         type: "error",
         autoCloseInMs: 5000,
       });
@@ -210,7 +213,7 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
       <Modal
         opened={isModalOpen}
         onClose={handleInstallLater}
-        title="Update Available"
+        title={t("updater.modalTitle")}
         centered
         closeOnClickOutside={!isDownloading}
         closeOnEscape={!isDownloading}
@@ -220,13 +223,17 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
           {updateAvailable && (
             <>
               <Text size="sm">
-                A new version <strong>{updateAvailable.version}</strong> is available.
+                <Trans
+                  i18nKey="updater.newVersionAvailable"
+                  values={{ version: updateAvailable.version }}
+                  components={{ strong: <strong /> }}
+                />
               </Text>
 
               {updateAvailable.body && (
                 <div>
                   <Text size="sm" fw={600} mb="xs">
-                    Release Notes:
+                    {t("updater.releaseNotes")}
                   </Text>
                   <Text size="xs" style={{ whiteSpace: "pre-wrap" }}>
                     {updateAvailable.body}
@@ -237,7 +244,7 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
               {isDownloading && (
                 <div>
                   <Text size="sm" mb="xs">
-                    Downloading update... {downloadProgress.toFixed(1)}%
+                    {t("updater.downloading", { progress: downloadProgress.toFixed(1) })}
                   </Text>
                   <Progress value={downloadProgress} animated />
                 </div>
@@ -245,10 +252,10 @@ export const UpdaterProvider: React.FC<UpdaterProviderProps> = ({ children }) =>
 
               <Group justify="flex-end" gap="sm">
                 <Button variant="subtle" onClick={handleInstallLater} disabled={isDownloading}>
-                  Install Later
+                  {t("updater.installLater")}
                 </Button>
                 <Button onClick={handleInstallNow} loading={isDownloading}>
-                  Install Now
+                  {t("updater.installNow")}
                 </Button>
               </Group>
             </>

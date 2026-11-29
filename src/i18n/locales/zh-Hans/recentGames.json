@@ -1,0 +1,97 @@
+{
+  "title": "最近对局",
+  "refresh": "刷新",
+  "clickRowHint": "点击行查看详细信息",
+  "showPlayerFlags": "显示玩家国旗",
+  "onlyAutomatchShown": "仅显示自动匹配对局<br/>更多对局请查看<anchor>在线玩家资料卡</anchor>",
+  "alerts": {
+    "playerDetectedTitle": "已检测到玩家",
+    "playerDetected": "正在自动加载当前玩家的最近对局（ID：{{id}}）",
+    "waitingForPlayerTitle": "等待玩家",
+    "waitingForPlayer": "开始或加入一局游戏即可自动加载你的最近对局记录。",
+    "waitingForLogFileTitle": "等待日志文件",
+    "waitingForLogFile": "正在等待检测游戏日志文件..."
+  },
+  "errors": {
+    "renderTitle": "显示最近对局时出错",
+    "missingData": "缺少对局数据或玩家资料 ID",
+    "noProfileId": "没有可用的玩家资料 ID",
+    "loadFailed": "无法加载对局记录",
+    "notificationTitle": "错误"
+  },
+  "table": {
+    "columns": {
+      "played": "时间",
+      "result": "结果",
+      "axisPlayers": "轴心国玩家",
+      "alliesPlayers": "同盟国玩家",
+      "map": "地图",
+      "mode": "模式"
+    },
+    "details": "详情"
+  },
+  "results": {
+    "victory": "胜利",
+    "defeat": "失败",
+    "victoryShort": "胜",
+    "defeatShort": "负",
+    "desync": "不同步",
+    "error": "错误"
+  },
+  "matchTypes": {
+    "custom": "自定义",
+    "versus": "{{size}}v{{size}}",
+    "versusAi": "{{size}}v{{size}} 人机 {{difficulty}}",
+    "unknown": "未知",
+    "difficulty": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难",
+      "expert": "专家"
+    }
+  },
+  "players": {
+    "notAvailable": "无",
+    "fallbackName": "玩家 {{id}}",
+    "unrankedTooltip": "该玩家在此模式中尚无排名。\n对局数少于 10 场。",
+    "customEloTooltip": "自定义对局中显示的 ELO 不准确。自定义对局不影响 ELO。"
+  },
+  "drawer": {
+    "openInBrowser": "在浏览器中打开",
+    "urlCopied": "链接已复制到剪贴板",
+    "title": "对局详情 - {{matchType}} - {{map}}",
+    "playedOn": "开始于 {{date}}",
+    "duration": "时长 {{duration}}"
+  },
+  "details": {
+    "groups": {
+      "units": "单位",
+      "squads": "小队",
+      "vehicles": "载具",
+      "strategyPoints": "战略点",
+      "abilitiesUsed": "使用的技能"
+    },
+    "columns": {
+      "factionEloAlias": "阵营 / ELO / 名称",
+      "damageDealt": "造成伤害",
+      "kd": "K / D",
+      "killed": "击杀",
+      "lost": "损失",
+      "madeLost": "生产 / 损失",
+      "capturedLost": "占领 / 失去",
+      "recaptured": "夺回",
+      "unitAbilities": "单位",
+      "battlegroupAbilities": "战斗群",
+      "apm": "APM",
+      "gameTime": "游戏时间"
+    },
+    "tooltips": {
+      "apm": "每分钟操作数",
+      "averageApm": "平均每分钟操作数",
+      "legend": "<strong>夺回战略点</strong> - 玩家中立化一个据点时，计为一次夺回。<br/><strong>游戏时间</strong> - 在游戏中停留的时间。如果某人的时间少于队友，说明他在游戏结束前离开了。<br/><strong>APM</strong> - 每分钟操作数。<br/><strong>战斗群</strong> - 战斗群技能使用次数"
+    },
+    "imageAlt": {
+      "infantry": "步兵"
+    }
+  }
+}

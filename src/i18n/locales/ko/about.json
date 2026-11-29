@@ -1,0 +1,35 @@
+{
+  "title": "{{appName}} 정보",
+  "version": {
+    "label": "버전",
+    "msStoreEdition": "Microsoft Store 에디션 - 업데이트는 Microsoft Store에서 관리됩니다",
+    "outdated": "최신 정식 버전은 {{latestVersion}}입니다.",
+    "installUpdate": "업데이트 설치",
+    "checkForUpdates": "업데이트 확인",
+    "downloadManually": "또는 <anchor>직접 다운로드</anchor>",
+    "newerThanStable": "현재 버전({{appVersion}})이 마지막으로 확인된 안정 버전({{latestVersion}})보다 최신입니다. 문제가 발생하면 <anchor>coh3stats.com/desktop-app</anchor>에서 최신 안정 버전을 다운로드할 수 있습니다."
+  },
+  "links": {
+    "website": "웹사이트 <anchor>coh3stats.com</anchor>도 방문해 보세요.",
+    "help": "도움을 주고 싶으신가요? <bugLink>버그 신고</bugLink>, <donateLink>후원하기</donateLink> 또는 <discordLink>Discord에 참여해 함께해 주세요!</discordLink>"
+  },
+  "logoAlt": "COH3 Stats 로고",
+  "getOnMsStore": "Microsoft Store에서 앱 받기",
+  "arrangedTeams": {
+    "title": "고정 팀",
+    "description": "<anchor>고정 팀에 대해 자세히 알아보고</anchor> Company of Heroes 3에서 어떻게 작동하는지 확인하세요."
+  },
+  "reportingBug": {
+    "title": "버그 신고",
+    "description": "문제가 발생하면 Discord의 bugs-and-questions 채널에 최대한 자세히 신고해 주세요. warnings.log 파일도 함께 보내 주세요:",
+    "appLogs": "{{appName}} 앱의 로그도 함께 보내 주실 수 있습니다. 로그 위치:"
+  },
+  "donate": {
+    "title": "후원",
+    "button": "후원하기",
+    "kofiAlt": "Ko-fi 후원",
+    "paragraph1": "COH3 Stats는 Company of Heroes 3 커뮤니티를 위해 종합적인 분석과 실시간 데이터 처리를 제공합니다. 이 서비스를 운영하려면 상당한 서버 자원과 대역폭이 필요하며, 그에 따른 비용이 꾸준히 발생합니다.",
+    "paragraph2": "여러분의 후원은 서버 비용과 플랫폼 개선에 사용됩니다. 모든 후원은 COH3 Stats가 원활하게 운영되도록 하는 인프라를 직접 지원합니다.",
+    "paragraph3": "지금까지 후원해 주신 모든 분께 감사드립니다. 여러분의 너그러운 지원 덕분에 모든 COH3 커뮤니티에 이 서비스를 무료로 제공할 수 있습니다. 감사합니다!"
+  }
+}

@@ -28,7 +28,9 @@ fn test_normalize_locale() {
     assert_eq!(normalize_locale("zh-Hans"), Some("zh-hans"));
     assert_eq!(normalize_locale(" DE "), Some("de"));
     assert_eq!(normalize_locale("ko"), Some("ko"));
-    assert_eq!(normalize_locale("fr"), None);
+    assert_eq!(normalize_locale("FR"), Some("fr"));
+    assert_eq!(normalize_locale("ru"), Some("ru"));
+    assert_eq!(normalize_locale("ja"), None);
     assert_eq!(normalize_locale("../en"), None);
 }
 
@@ -43,6 +45,8 @@ fn test_all_files() {
             "locales/zh-hans-locstring.json",
             "locales/de-locstring.json",
             "locales/ko-locstring.json",
+            "locales/fr-locstring.json",
+            "locales/ru-locstring.json",
         ]
     );
 }

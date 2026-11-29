@@ -1,0 +1,89 @@
+{
+  "language": "Sprache",
+  "on": "AN",
+  "off": "AUS",
+  "select": "Auswählen",
+  "learnMore": "Mehr erfahren",
+  "copy": "Kopieren",
+  "logFile": {
+    "required": "Damit die App funktioniert, wird der korrekte Pfad zur warnings.log-Datei von CoH3 benötigt.",
+    "requiredTooltip": "Wenn die App beim Laden hängen bleibt, ist der Pfad wahrscheinlich falsch. Das passiert oft, wenn OneDrive, Dropbox oder ähnliche Dienste installiert sind. Bitte wähle die richtige warnings.log-Datei aus. Der Standardpfad ist: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\warnings.log",
+    "pathLabel": "Pfad zur warnings.log:",
+    "found": "Logdatei gefunden",
+    "notFound": "Logdatei nicht gefunden",
+    "dialogTitle": "CoH3-Datei warnings.log auswählen",
+    "dialogFilterName": "Logdatei"
+  },
+  "playback": {
+    "title": "Pfad zum Playback-Ordner.",
+    "tooltip": "Das ist der Pfad zum Ordner, in dem das Spiel die Wiederholungen speichert. Der Standardpfad ist: C:\\Users\\Username\\Documents\\My Games\\Company of Heroes 3\\playback. Wenn OneDrive, Dropbox oder ähnliche Dienste installiert sind, kann dieser Pfad abweichen.",
+    "pathLabel": "Pfad zum Playback-Ordner:",
+    "found": "Playback-Ordner gefunden",
+    "notFound": "Playback-Ordner nicht gefunden",
+    "dialogTitle": "CoH3-Playback-Ordner auswählen"
+  },
+  "gameFound": {
+    "title": "Wenn ein Spiel gefunden wird",
+    "playSound": "Ton abspielen",
+    "volume": "Lautstärke",
+    "switchToGameTab": "Zum Spiel-Tab wechseln",
+    "switchToGameTabTooltip": "Sobald ein Spiel gefunden wird, wechselt die COH3 Desktop App automatisch zum Spiel-Tab.",
+    "bringToFront": "App in den Vordergrund holen",
+    "bringToFrontTooltip": "Holt die App unter Windows in den Vordergrund (über alle anderen Fenster)."
+  },
+  "audio": {
+    "title": "Spielton-Steuerung",
+    "autoMute": "Spiel im Hintergrund automatisch stummschalten",
+    "autoMuteTooltip": "Schaltet Company of Heroes 3 automatisch stumm, wenn das Spielfenster nicht im Fokus ist",
+    "muteOnlyInMenu": "Nur im Menü stummschalten",
+    "muteOnlyInMenuTooltip": "Wenn aktiviert, wird das Spiel nur im Menü stummgeschaltet, nicht beim Laden oder während des Spiels. ACHTUNG! Die Spiel-/Menüerkennung ist nicht 100 % zuverlässig."
+  },
+  "supporter": {
+    "title": "Supporter-Funktionen",
+    "tooltip": "Supporter-Funktionen gibt es wegen der vielen nötigen API-Aufrufe nur in der Microsoft Store Edition der App. Klicke für mehr Infos, wie du sie bekommst.",
+    "learnMoreMsStore": "Mehr über die MS Store Edition"
+  },
+  "gameOverlay": {
+    "title": "In-Game-Matchup-Overlay",
+    "msStoreOnly": "Das In-Game-Matchup-Overlay ist wegen der vielen nötigen API-Aufrufe nur in der Microsoft Store Edition verfügbar.",
+    "description": "Zeigt beide Teams über dem Ladebildschirm des Spiels an. CoH3 muss im Anzeigemodus „Randloses Fenster“ oder „Fenster“ laufen. Exklusiver Vollbildmodus wird nicht unterstützt.",
+    "modalText": "Sobald ein Match lädt, wird das Overlay mit beiden Teams über dem Spiel angezeigt: Fraktion, Land, Rang, ELO, Siege / Niederlagen sowie die Erkennung fester Teams und Freundesgruppen. Es verschwindet, sobald das Match beginnt, und stiehlt weder den Fokus noch deine Klicks.",
+    "modalRequirements": "CoH3 muss im Anzeigemodus „Randloses Fenster“ oder „Fenster“ laufen. Exklusiver Vollbildmodus wird nicht unterstützt.",
+    "imageAlt": "Beispiel für das In-Game-Matchup-Overlay"
+  },
+  "friendsGroups": {
+    "title": "Erkennung von Freundesgruppen",
+    "msStoreOnly": "Die Erkennung von Freundesgruppen ist wegen der vielen nötigen API-Aufrufe nur in der Microsoft Store Edition verfügbar.",
+    "description": "Erkennt teilweise feste Teams und mögliche Freundesgruppen über Teams hinweg, zusätzlich zur normalen Erkennung fester Teams.",
+    "modalText": "Die normale Erkennung fester Teams funktioniert nur, wenn alle Spieler der Gruppe zusammen als Team gespielt haben. Die Erkennung von Freundesgruppen kann dagegen auch Teilteams anzeigen (z. B. 3er-Team + 1 Random) und Spieler aus verschiedenen Teams verbinden. So werden mögliche neue Gruppen erkannt, die noch nie zusammen gespielt haben, aber befreundet sind.",
+    "imageAlt": "Beispiel für die Erkennung von Freundesgruppen"
+  },
+  "extendedPlayerInfo": {
+    "label": "Erweiterte Spielerinfos anzeigen",
+    "tooltip": "Zeigt den besten Rang und Modus für die jeweilige Fraktion, die Gesamt-Siegquote der Fraktion über alle Modi sowie die Siegquote über alle Spiele.",
+    "imageAlt": "Beispiel für erweiterte Spielerinfos"
+  },
+  "mapView": {
+    "label": "Kartenmarkierungen auswählen",
+    "default": "Standard",
+    "tm": "TM",
+    "colored": "Farbig",
+    "none": "Keine",
+    "imageAlt": "Kartenbeispiel"
+  },
+  "colorTheme": "Farbschema",
+  "fontScale": "Schriftgröße:",
+  "obs": {
+    "title": "OBS-Streamer-Overlay",
+    "restartRequired": "Neustart erforderlich, um das Streamer-Overlay zu aktivieren / deaktivieren",
+    "restart": "Neu starten",
+    "onlyShowIngame": "Statistiken nur beim Laden / im Spiel anzeigen",
+    "showFlags": "Flaggen anzeigen",
+    "instructions": "Siehe <setup>Einrichtungsanleitung</setup> & <css>Anleitung für eigenes CSS</css>",
+    "availableAt": "Streamer-Overlay verfügbar unter:",
+    "deprecatedLocalFile": "Veraltet – lokale Datei streamerOverlay.html",
+    "hide": "Ausblenden",
+    "localFileIssue": "Die lokale Datei flackert beim Aktualisieren. Wir empfehlen den lokalen Webserver, um das zu vermeiden.",
+    "localFilePath": "Pfad zu streamerOverlay.html:"
+  }
+}

@@ -1,5 +1,6 @@
 import { Anchor, Group, Paper, Stack, Title, Image, Tooltip, Grid, Text } from "@mantine/core";
 import React from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { FullPlayerData } from "../../../game-data-provider/GameData-types";
 import { PlayerELO } from "./PlayerELO";
 import { PlayerLosses } from "./PlayerLosses";
@@ -39,6 +40,12 @@ export const PlayerCard: React.FC<PlayerCardProps> = ({
   const factionName = getFactionName(faction);
   const countryName = country ? getCountryName(country) : "";
   const [showExtendedPlayerInfo, setShowExtendedPlayerInfo] = useShowExtendedPlayerInfo();
+  const { t } = useTranslation("game");
+
+  const factionWins = factionStats?.factionWins || 0;
+  const factionGames = factionWins + (factionStats?.factionLosses || 0);
+  const totalWins = totalGames?.totalWins || 0;
+  const totalGamesCount = totalWins + (totalGames?.totalLosses || 0);
 
   const extendedInfo =
     showExtendedPlayerInfo && !ai ? (
@@ -51,35 +58,36 @@ export const PlayerCard: React.FC<PlayerCardProps> = ({
                 <span>
                   {factionStats?.bestRank && (
                     <>
-                      R #<b>{factionStats?.bestRank}</b> in {factionStats?.inMode} -{" "}
+                      <Trans
+                        t={t}
+                        i18nKey="playerCard.factionBestRank"
+                        values={{ rank: factionStats?.bestRank, mode: factionStats?.inMode }}
+                        components={{ b: <b /> }}
+                      />{" "}
                     </>
                   )}
-                  WR{" "}
-                  <b>
-                    {(
-                      ((factionStats?.factionWins || 0) /
-                        ((factionStats?.factionWins || 0) + (factionStats?.factionLosses || 0))) *
-                      100
-                    ).toFixed(0)}
-                    %
-                  </b>{" "}
-                  in{" "}
-                  <b>{(factionStats?.factionWins || 0) + (factionStats?.factionLosses || 0)}</b>{" "}
-                  games |{" "}
+                  <Trans
+                    t={t}
+                    i18nKey="playerCard.factionWinRate"
+                    count={factionGames}
+                    values={{
+                      winRate: ((factionWins / factionGames) * 100).toFixed(0),
+                    }}
+                    components={{ b: <b /> }}
+                  />{" "}
                 </span>
               </Group>
             </Tooltip>
             <span style={{ whiteSpace: "nowrap" }}>
-              Total WR{" "}
-              <b>
-                {(
-                  ((totalGames?.totalWins || 0) /
-                    ((totalGames?.totalWins || 0) + (totalGames?.totalLosses || 0))) *
-                  100
-                ).toFixed(0)}
-                %
-              </b>{" "}
-              in <b>{(totalGames?.totalWins || 0) + (totalGames?.totalLosses || 0)}</b> games
+              <Trans
+                t={t}
+                i18nKey="playerCard.totalWinRate"
+                count={totalGamesCount}
+                values={{
+                  winRate: ((totalWins / totalGamesCount) * 100).toFixed(0),
+                }}
+                components={{ b: <b /> }}
+              />
             </span>
           </Group>
         </Text>
@@ -132,7 +140,7 @@ export const PlayerCard: React.FC<PlayerCardProps> = ({
                       </Anchor>
                     </Title>
                     <Text size="xl" c="dimmed" style={{ flexShrink: 0 }}>
-                      {self ? <> ( You )</> : null}
+                      {self ? <> {t("playerCard.you")}</> : null}
                     </Text>
                   </Group>
                 </Group>

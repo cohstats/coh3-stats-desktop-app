@@ -1,0 +1,97 @@
+{
+  "title": "Недавние игры",
+  "refresh": "Обновить",
+  "clickRowHint": "Нажмите на строку для подробностей",
+  "showPlayerFlags": "Показать флаги игроков",
+  "onlyAutomatchShown": "Показаны только игры автоподбора<br/>Остальные игры - в <anchor>карточке игрока на сайте</anchor>",
+  "alerts": {
+    "playerDetectedTitle": "Игрок определён",
+    "playerDetected": "Недавние игры текущего игрока загружаются автоматически (ID: {{id}})",
+    "waitingForPlayerTitle": "Ожидание игрока",
+    "waitingForPlayer": "Начните игру или присоединитесь к ней, чтобы автоматически загрузить историю матчей.",
+    "waitingForLogFileTitle": "Ожидание лог-файла",
+    "waitingForLogFile": "Ожидание обнаружения лог-файла игры..."
+  },
+  "errors": {
+    "renderTitle": "Ошибка отображения недавних игр",
+    "missingData": "Нет данных матча или ID профиля игрока",
+    "noProfileId": "ID профиля игрока недоступен",
+    "loadFailed": "Не удалось загрузить историю матчей",
+    "notificationTitle": "Ошибка"
+  },
+  "table": {
+    "columns": {
+      "played": "Сыграно",
+      "result": "Результат",
+      "axisPlayers": "Игроки Оси",
+      "alliesPlayers": "Игроки Союзников",
+      "map": "Карта",
+      "mode": "Режим"
+    },
+    "details": "Детали"
+  },
+  "results": {
+    "victory": "ПОБЕДА",
+    "defeat": "ПОРАЖЕНИЕ",
+    "victoryShort": "В",
+    "defeatShort": "П",
+    "desync": "РАССИНХРОН",
+    "error": "ОШИБКА"
+  },
+  "matchTypes": {
+    "custom": "Польз.",
+    "versus": "{{size}} на {{size}}",
+    "versusAi": "{{size}}v{{size}} ИИ {{difficulty}}",
+    "unknown": "Неизвестно",
+    "difficulty": {
+      "easy": "Лёгкий",
+      "medium": "Средний",
+      "hard": "Сложный",
+      "expert": "Эксперт"
+    }
+  },
+  "players": {
+    "notAvailable": "Н/Д",
+    "fallbackName": "Игрок {{id}}",
+    "unrankedTooltip": "У игрока нет рейтинга в этом режиме.\nСыграно меньше 10 игр.",
+    "customEloTooltip": "ELO в пользовательских играх отображается неточно. Пользовательские игры не влияют на ELO."
+  },
+  "drawer": {
+    "openInBrowser": "Открыть в браузере",
+    "urlCopied": "Ссылка скопирована в буфер обмена",
+    "title": "Детали матча - {{matchType}} - {{map}}",
+    "playedOn": "Сыграно {{date}}",
+    "duration": "Длительность: {{duration}}"
+  },
+  "details": {
+    "groups": {
+      "units": "Юниты",
+      "squads": "Отряды",
+      "vehicles": "Техника",
+      "strategyPoints": "Стратегические точки",
+      "abilitiesUsed": "Использовано способностей"
+    },
+    "columns": {
+      "factionEloAlias": "Фракция / ELO / Игрок",
+      "damageDealt": "Нанесено урона",
+      "kd": "K / D",
+      "killed": "Убито",
+      "lost": "Потеряно",
+      "madeLost": "Произв. / Потеряно",
+      "capturedLost": "Захвачено / Потеряно",
+      "recaptured": "Отбито",
+      "unitAbilities": "Юниты",
+      "battlegroupAbilities": "БГ",
+      "apm": "APM",
+      "gameTime": "Время игры"
+    },
+    "tooltips": {
+      "apm": "Действий в минуту",
+      "averageApm": "Среднее число действий в минуту",
+      "legend": "<strong>Отбитые стратегические точки</strong> - если игрок нейтрализует точку, это засчитывается как отбитая точка.<br/><strong>Время игры</strong> - время, проведённое в игре. Если у кого-то оно меньше, чем у остальной команды, значит, он покинул игру до конца.<br/><strong>APM</strong> - действий в минуту.<br/><strong>БГ</strong> - боевая группа"
+    },
+    "imageAlt": {
+      "infantry": "Пехота"
+    }
+  }
+}

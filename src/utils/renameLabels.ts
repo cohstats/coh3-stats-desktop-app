@@ -1,17 +1,26 @@
-// Helper function to get the faction name from the faction code
-export const getFactionName = (factionCode: string): string => {
-  const countryMapping: { [code: string]: string } = {
-    dak: "Deutsches Afrikakorps",
-    german: "Wehrmacht",
-    american: "US Forces",
-    british: "British Forces",
-  };
+import i18n from "../i18n";
 
-  return countryMapping[factionCode] || factionCode;
+const FACTION_CODES = ["american", "german", "dak", "british"] as const;
+
+// Faction name in the current UI language (common:factions.*)
+export const getFactionName = (factionCode: string): string => {
+  const code = FACTION_CODES.find((c) => c === factionCode);
+  return code ? i18n.t(`factions.${code}`, { ns: "common" }) : factionCode;
 };
 
-// Helper function to get the country name from the country code
+// Country name in the current UI language (Intl), falling back to the English list below.
 export const getCountryName = (countryCode: string): string => {
+  if (i18n.language && i18n.language !== "en" && /^[a-z]{2}$/i.test(countryCode)) {
+    try {
+      const name = new Intl.DisplayNames([i18n.language], { type: "region" }).of(
+        countryCode.toUpperCase(),
+      );
+      if (name && name.toUpperCase() !== countryCode.toUpperCase()) return name;
+    } catch {
+      // Unknown region / no Intl support, use the English list
+    }
+  }
+
   const countryMapping: { [code: string]: string } = {
     ac: "Ascension Island",
     ad: "Andorra",

@@ -8,6 +8,7 @@ import React, { useCallback } from "react";
 import { saveWindowState, StateFlags } from "@tauri-apps/plugin-window-state";
 import { OnlinePlayers } from "./components/Online-players";
 import { GameState } from "./components/GameState";
+import { useTranslation } from "react-i18next";
 
 export interface WindowTitleBarProps {
   children?: React.ReactNode;
@@ -15,6 +16,7 @@ export interface WindowTitleBarProps {
 
 export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
   const location = useLocation();
+  const { t } = useTranslation();
   const appWindow = getCurrentWebviewWindow();
 
   const handleMinimize = useCallback(async () => {
@@ -51,60 +53,67 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
             <img src={logo} width={20} className={classes.logo} />
             <Link
               to={Routes.GAME}
+              data-testid="nav-game"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.GAME ? classes.selectedLink : ""
               }`}
             >
-              Game
+              {t("mainMenu.game")}
             </Link>
             <Link
               to={Routes.RECENT_GAMES}
+              data-testid="nav-recent-games"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.RECENT_GAMES ? classes.selectedLink : ""
               }`}
             >
-              Recent Games
+              {t("mainMenu.recentGames")}
             </Link>
             <Link
               to={Routes.LEADERBOARDS}
+              data-testid="nav-leaderboards"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.LEADERBOARDS ? classes.selectedLink : ""
               }`}
             >
-              Leaderboards
+              {t("mainMenu.leaderboards")}
             </Link>
             <Link
               to={Routes.SETTINGS}
+              data-testid="nav-settings"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.SETTINGS ? classes.selectedLink : ""
               }`}
             >
-              Settings
+              {t("mainMenu.settings")}
             </Link>
             <Link
               to={Routes.REPLAYS}
+              data-testid="nav-replays"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.REPLAYS ? classes.selectedLink : ""
               }`}
             >
-              Replays
+              {t("mainMenu.replays")}
             </Link>
             <Link
               to={Routes.ABOUT}
+              data-testid="nav-about"
               className={`${classes.link} ${classes.navLink} ${
                 location.pathname === Routes.ABOUT ? classes.selectedLink : ""
               }`}
             >
-              About
+              {t("mainMenu.about")}
             </Link>
             {import.meta.env.DEV && (
               <Link
                 to={Routes.DEBUG}
+                data-testid="nav-debug"
                 className={`${classes.link} ${classes.navLink} ${
                   location.pathname === Routes.DEBUG ? classes.selectedLink : ""
                 }`}
               >
-                Debug
+                {t("mainMenu.debug")}
               </Link>
             )}
           </Group>
@@ -117,7 +126,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
               onClick={handleMinimize}
               className={`${classes.link} ${classes.windowButton}`}
               type="button"
-              aria-label="Minimize window"
+              aria-label={t("window.minimize")}
             >
               ─
             </button>
@@ -125,7 +134,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
               onClick={handleToggleMaximize}
               className={`${classes.link} ${classes.windowButton}`}
               type="button"
-              aria-label="Maximize window"
+              aria-label={t("window.maximize")}
             >
               ☐
             </button>
@@ -133,7 +142,7 @@ export const WindowTitleBar: React.FC<WindowTitleBarProps> = ({ children }) => {
               onClick={handleClose}
               className={`${classes.link} ${classes.closeButton} ${classes.windowButton}`}
               type="button"
-              aria-label="Close window"
+              aria-label={t("window.close")}
             >
               X
             </button>

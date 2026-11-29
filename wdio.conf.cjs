@@ -1,3 +1,4 @@
+const fs = require('fs')
 const os = require('os')
 const path = require('path')
 const { spawn, spawnSync } = require('child_process')
@@ -6,6 +7,22 @@ const { resolveEdgeDriver } = require('./test/setup-edgedriver.cjs')
 
 // keep track of the `tauri-driver` child process
 let tauriDriver
+
+// The app starts in the system language when no language is saved. The tests look for
+// English text, so save English before every app start (test/specs/i18n.e2e.js covers the
+// other languages). Keeps the rest of the config, the file is the tauri store JSON.
+const pinEnglishLanguage = () => {
+  const configDir = path.join(os.homedir(), 'AppData', 'Roaming', 'com.coh3stats.desktop')
+  const configPath = path.join(configDir, 'config.dat')
+  let config = {}
+  try {
+    config = JSON.parse(fs.readFileSync(configPath, 'utf8'))
+  } catch {
+    // missing or unreadable config - start from an empty one
+  }
+  fs.mkdirSync(configDir, { recursive: true })
+  fs.writeFileSync(configPath, JSON.stringify({ ...config, language: 'en' }, null, 2))
+}
 
 exports.config = {
   specs: ['./test/specs/*.js'],
@@ -35,13 +52,15 @@ exports.config = {
     }),
 
   // ensure we are running `tauri-driver` before the session starts so that we can proxy the webdriver requests
-  beforeSession: () =>
-    (tauriDriver = spawn(
+  beforeSession: () => {
+    pinEnglishLanguage()
+    tauriDriver = spawn(
       path.resolve(os.homedir(), '.cargo', 'bin', 'tauri-driver'),
       // the driver has to match the locally installed WebView2 runtime, see test/setup-edgedriver.cjs
       ['--native-driver', resolveEdgeDriver()],
       { stdio: [null, process.stdout, process.stderr] }
-    )),
+    )
+  },
 
   // The app opens a second, hidden webview for the in-game overlay and the driver picks
   // whichever of the two it sees first, so the session can start attached to the overlay -

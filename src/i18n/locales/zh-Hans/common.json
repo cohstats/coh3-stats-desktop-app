@@ -1,0 +1,65 @@
+{
+  "mainMenu": {
+    "game": "游戏",
+    "recentGames": "最近游戏",
+    "leaderboards": "排行榜",
+    "settings": "设置",
+    "replays": "录像",
+    "about": "关于",
+    "debug": "调试"
+  },
+  "window": {
+    "minimize": "最小化窗口",
+    "maximize": "最大化窗口",
+    "close": "关闭窗口"
+  },
+  "colorScheme": {
+    "lightMode": "浅色模式",
+    "darkMode": "深色模式"
+  },
+  "discord": {
+    "tooltip": "Discord 频道",
+    "linkTitle": "前往我们的 Discord 频道"
+  },
+  "errors": {
+    "title": "糟糕！出了点问题。",
+    "defaultMessage": "渲染此组件时出错。",
+    "reportOnDiscord": "请在我们的 Discord 中反馈此问题，并尽可能提供详细信息。",
+    "warningsLogHint": "请尽量附上 warnings.log 文件，位置如下：",
+    "appLogsHint": "你也可以附上 COH3 Stats Desktop 应用的日志，位置如下：",
+    "views": {
+      "game": "游戏页面出错，请尝试刷新。",
+      "settings": "设置页面出错，请稍后重试。",
+      "replays": "加载回放时出错，请检查网络连接。",
+      "about": "加载关于页面时出错，请重试。",
+      "recentGames": "加载最近游戏时出错，请检查网络连接后重试。",
+      "leaderboards": "加载排行榜时出错，请检查网络连接后重试。"
+    }
+  },
+  "updater": {
+    "modalTitle": "有可用更新",
+    "newVersionAvailable": "新版本 <strong>{{version}}</strong> 已发布。",
+    "releaseNotes": "更新说明：",
+    "downloading": "正在下载更新… {{progress}}%",
+    "installLater": "稍后安装",
+    "installNow": "立即安装",
+    "noUpdates": {
+      "title": "暂无更新",
+      "message": "你使用的已是最新版本。"
+    },
+    "installed": {
+      "title": "更新已安装",
+      "message": "应用即将重启以完成更新。"
+    },
+    "failed": {
+      "title": "更新失败",
+      "message": "无法下载或安装更新，请稍后重试。"
+    }
+  },
+  "factions": {
+    "american": "美军",
+    "german": "德国国防军",
+    "dak": "德意志非洲军",
+    "british": "英军"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "title": "关于 {{appName}}",
+  "version": {
+    "label": "版本",
+    "msStoreEdition": "Microsoft Store 版 - 更新由 Microsoft Store 管理",
+    "outdated": "最新正式版本为 {{latestVersion}}。",
+    "installUpdate": "安装更新",
+    "checkForUpdates": "检查更新",
+    "downloadManually": "或<anchor>手动下载</anchor>",
+    "newerThanStable": "您当前的版本（{{appVersion}}）比最新发布的稳定版本（{{latestVersion}}）更新。如果遇到问题，可以从 <anchor>coh3stats.com/desktop-app</anchor> 下载最新的稳定版本。"
+  },
+  "links": {
+    "website": "访问我们的网站 <anchor>coh3stats.com</anchor>。",
+    "help": "想帮忙吗？<bugLink>报告错误</bugLink>、<donateLink>捐助我们</donateLink>，或<discordLink>加入我们的 Discord 一起参与！</discordLink>"
+  },
+  "logoAlt": "COH3 Stats 标志",
+  "getOnMsStore": "从 Microsoft Store 获取应用",
+  "arrangedTeams": {
+    "title": "预组队伍",
+    "description": "<anchor>了解更多关于预组队伍的信息</anchor>，以及它们在 Company of Heroes 3 中的运作方式。"
+  },
+  "reportingBug": {
+    "title": "报告错误",
+    "description": "如遇问题，请在 Discord 的 bugs-and-questions 频道中尽可能详细地报告，并附上 warnings.log：",
+    "appLogs": "您也可以提供 {{appName}} 应用的日志，位于："
+  },
+  "donate": {
+    "title": "捐助",
+    "button": "捐助",
+    "kofiAlt": "Ko-fi 捐助",
+    "paragraph1": "COH3 Stats 为 Company of Heroes 3 社区提供全面的数据分析和实时数据处理。运行这些服务需要大量服务器资源和带宽，并会产生持续的费用。",
+    "paragraph2": "您的捐助将用于支付服务器费用和改进平台。每一份支持都直接帮助 COH3 Stats 稳定运行。",
+    "paragraph3": "感谢所有支持过我们的人。正是您的慷慨，让我们能够为整个 COH3 社区免费提供这些服务。谢谢！"
+  }
+}

@@ -1,5 +1,6 @@
 import { Text, Tooltip } from "@mantine/core";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export interface PlayerWinRatioProps {
   wins: unknown;
@@ -7,6 +8,7 @@ export interface PlayerWinRatioProps {
 }
 
 export const PlayerWinRatio: React.FC<PlayerWinRatioProps> = ({ wins, losses }) => {
+  const { t } = useTranslation("game");
   let content = "-";
   if (wins !== undefined && wins !== null && losses !== undefined && losses !== null) {
     const winsNumber = Number(wins);
@@ -23,7 +25,7 @@ export const PlayerWinRatio: React.FC<PlayerWinRatioProps> = ({ wins, losses }) 
   }
   return (
     <>
-      <Tooltip label="Win Ratio">
+      <Tooltip label={t("playerStats.winRatio")}>
         <Text>{content}</Text>
       </Tooltip>
     </>

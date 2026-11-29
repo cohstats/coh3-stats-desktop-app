@@ -10,6 +10,7 @@ import { ArrangedTeamCard } from "./components/arranged-team-card";
 import React, { memo, useState } from "react";
 import { GameDataTypes } from "../../game-data-provider/GameData-types";
 import { KnownFriendsGroup } from "../../utils/team-grouping";
+import { useTranslation } from "react-i18next";
 
 const GameContent = memo(
   ({
@@ -19,6 +20,7 @@ const GameContent = memo(
     gameData: GameDataTypes;
     logFilePath: string | undefined | any;
   }) => {
+    const { t } = useTranslation("game");
     const [leftTeamGroups, setLeftTeamGroups] = useState<KnownFriendsGroup[]>([]);
     const [rightTeamGroups, setRightTeamGroups] = useState<KnownFriendsGroup[]>([]);
 
@@ -84,16 +86,16 @@ const GameContent = memo(
               </>
             ) : (
               <Stack mt={50} align="center" justify="center" gap={"xl"}>
-                <Title>Waiting for a game</Title>
+                <Title data-testid="waiting-for-game">{t("waitingForGame")}</Title>
                 <Loader mr="md" />
               </Stack>
             )}
           </>
         ) : (
           <Group justify="center" mt={50}>
-            <Title>
+            <Title data-testid="waiting-for-logfile">
               <Loader mr="md" />
-              Waiting for logfile
+              {t("waitingForLogfile")}
             </Title>
           </Group>
         )}

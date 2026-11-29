@@ -1,16 +1,18 @@
 import config from "../../config";
 import React from "react";
 import { ActionIcon, Tooltip } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 
 export const DiscordIcon: React.FC = () => {
+  const { t } = useTranslation();
   return (
     <a
       href={config.DISCORD_JOIN_LINK}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      title={"Link to our discord channel"}
+      title={t("discord.linkTitle")}
     >
-      <Tooltip label="Discord channel">
+      <Tooltip label={t("discord.tooltip")}>
         <ActionIcon
           variant="filled"
           style={{

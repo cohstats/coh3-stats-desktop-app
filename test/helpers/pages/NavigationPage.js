@@ -4,14 +4,34 @@ import BasePage from "./BasePage.js";
  * Navigation Page Object
  * Handles navigation between different screens in the app
  */
+// Menu links have a data-testid, so navigation works in every UI language
+const SCREEN_TEST_IDS = {
+  Game: "nav-game",
+  "Recent Games": "nav-recent-games",
+  Leaderboards: "nav-leaderboards",
+  Settings: "nav-settings",
+  Replays: "nav-replays",
+  About: "nav-about",
+};
+
 class NavigationPage extends BasePage {
+  /**
+   * Get the menu link of a screen
+   * @param {string} screenName - Name of the screen in English (e.g., "Settings", "Recent Games")
+   * @returns {Promise<WebdriverIO.Element>}
+   */
+  async getNavigationLink(screenName) {
+    const testId = SCREEN_TEST_IDS[screenName];
+    return testId ? await this.getByTestId(testId) : await $(`a*=${screenName}`);
+  }
+
   /**
    * Navigate to a specific screen in the app
    * @param {string} screenName - Name of the screen (e.g., "Settings", "Replays", "About", "Recent Games", "Game")
    * @param {number} pauseAfter - Milliseconds to pause after navigation
    */
   async navigateToScreen(screenName, pauseAfter = 500) {
-    const link = await $(`a*=${screenName}`);
+    const link = await this.getNavigationLink(screenName);
     await link.click();
     await this.pause(pauseAfter);
   }
@@ -66,7 +86,7 @@ class NavigationPage extends BasePage {
    */
   async isNavigationLinkPresent(linkName) {
     try {
-      const link = await $(`a*=${linkName}`);
+      const link = await this.getNavigationLink(linkName);
       return await link.isDisplayed();
     } catch (error) {
       return false;
