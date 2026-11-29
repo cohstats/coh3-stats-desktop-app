@@ -131,11 +131,18 @@ pub fn init_battlegroup_info<R: Runtime>(handle: AppHandle<R>) {
                 *lock_state_data(&state) = Some(data);
             }
             Err(e) => {
-                error!("Failed to fetch battlegroup info from API: {}", e);
-                sentry::capture_message(
-                    &format!("Battlegroup info API fetch error: {}", e),
-                    sentry::Level::Error,
-                );
+                // Connection problems / timeouts are on the user's side (offline, firewall, ...),
+                // so they are only logged locally and not sent to Sentry.
+                let network_error = crate::map_stats::is_network_error(&e);
+                if network_error {
+                    warn!("Failed to fetch battlegroup info from API (network): {}", e);
+                } else {
+                    error!("Failed to fetch battlegroup info from API: {}", e);
+                    sentry::capture_message(
+                        &format!("Battlegroup info API fetch error: {}", e),
+                        sentry::Level::Error,
+                    );
+                }
 
                 // Try to load from cache (even if stale, better than nothing)
                 if let Some(cached_data) = load_from_cache(&handle) {
@@ -143,10 +150,12 @@ pub fn init_battlegroup_info<R: Runtime>(handle: AppHandle<R>) {
                     *lock_state_data(&state) = Some(cached_data);
                 } else {
                     error!("Failed to load battlegroup info from cache");
-                    sentry::capture_message(
-                        "Battlegroup info cache load failed after API failure",
-                        sentry::Level::Error,
-                    );
+                    if !network_error {
+                        sentry::capture_message(
+                            "Battlegroup info cache load failed after API failure",
+                            sentry::Level::Error,
+                        );
+                    }
                 }
             }
         }

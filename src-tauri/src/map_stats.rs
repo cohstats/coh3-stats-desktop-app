@@ -32,6 +32,12 @@ pub async fn fetch_map_stats() -> Result<Value, reqwest::Error> {
     response.json::<Value>().await
 }
 
+/// True for errors caused by the connection (offline, DNS, firewall, timeout, dropped body),
+/// as opposed to errors on the API side (bad status, invalid JSON).
+pub fn is_network_error(e: &reqwest::Error) -> bool {
+    e.is_connect() || e.is_timeout() || e.is_request() || e.is_body()
+}
+
 /// Gets the cache file path
 pub fn get_cache_path<R: Runtime>(handle: &AppHandle<R>) -> Option<std::path::PathBuf> {
     handle.path().app_data_dir().ok().map(|mut p| {
@@ -137,11 +143,18 @@ async fn load_map_stats<R: Runtime>(handle: &AppHandle<R>) -> Option<Value> {
             Some(data)
         }
         Err(e) => {
-            error!("Failed to fetch map stats from API: {}", e);
-            sentry::capture_message(
-                &format!("Map stats API fetch error: {}", e),
-                sentry::Level::Error,
-            );
+            // Connection problems / timeouts are on the user's side (offline, firewall, ...),
+            // so they are only logged locally and not sent to Sentry.
+            let network_error = is_network_error(&e);
+            if network_error {
+                warn!("Failed to fetch map stats from API (network): {}", e);
+            } else {
+                error!("Failed to fetch map stats from API: {}", e);
+                sentry::capture_message(
+                    &format!("Map stats API fetch error: {}", e),
+                    sentry::Level::Error,
+                );
+            }
 
             // Try to load from cache (even if stale, better than nothing)
             let cached_data = load_from_cache(handle);
@@ -149,10 +162,12 @@ async fn load_map_stats<R: Runtime>(handle: &AppHandle<R>) -> Option<Value> {
                 info!("Loaded map stats from stale cache after API failure");
             } else {
                 error!("Failed to load map stats from cache");
-                sentry::capture_message(
-                    "Map stats cache load failed after API failure",
-                    sentry::Level::Error,
-                );
+                if !network_error {
+                    sentry::capture_message(
+                        "Map stats cache load failed after API failure",
+                        sentry::Level::Error,
+                    );
+                }
             }
             cached_data
         }
