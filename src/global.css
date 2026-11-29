@@ -1,0 +1,10 @@
+/*
+ * Pointer cursor on everything clickable. Mantine keeps the default arrow on buttons on purpose
+ * (`cursorType` in the theme only covers checkboxes, switches, radios and the like), and links
+ * opened from code (`<Anchor onClick>` without `href`) don't get the pointer from the browser.
+ */
+button:not(:disabled),
+a,
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}

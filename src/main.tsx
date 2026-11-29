@@ -12,6 +12,7 @@ import * as Sentry from "@sentry/react";
 import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import "mantine-datatable/styles.layer.css";
+import "./global.css";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { mountGameOverlay } from "./views/GameOverlay/mountGameOverlay";
 import { GAME_OVERLAY_WINDOW_LABEL } from "./views/GameOverlay/types";

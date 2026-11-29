@@ -34,6 +34,7 @@ export const Providers: React.FC<ProvidersProps> = ({ children }) => {
         colorSchemeManager={colorSchemeManager}
         cssVariablesResolver={v8CssVariablesResolver}
         theme={{
+          cursorType: "pointer",
           defaultRadius: "sm",
           fontSizes: {
             xs: `calc(0.75rem * ${fontScale ?? 1})`,
