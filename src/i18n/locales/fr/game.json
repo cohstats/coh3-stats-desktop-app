@@ -1,6 +1,11 @@
 {
   "waitingForGame": "En attente d'une partie",
   "waitingForLogfile": "En attente du fichier journal",
+  "tips": {
+    "title": "Astuce de jeu",
+    "next": "Astuce suivante",
+    "allTips": "Toutes les astuces"
+  },
   "playerCard": {
     "you": "(Vous)",
     "factionBestRank": "R #<b>{{rank}}</b> en {{mode}} -",

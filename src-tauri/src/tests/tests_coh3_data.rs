@@ -246,6 +246,61 @@ fn test_undeletable_corrupted_file_blocks_completion() {
     fs::remove_dir_all(&dir).unwrap();
 }
 
+#[test]
+fn test_parse_ingame_tips() {
+    let tips = r#"{"tips": [
+        {"id": "tipcover1", "path": "load_tips/tipcover1", "pbgid": 1, "locstring": "100",
+         "category": "cover", "topic": "combat", "gameMode": null},
+        {"id": "hoff_tipperks1", "path": "load_tips/hoff/hoff_tipperks1", "pbgid": 2,
+         "locstring": "101", "category": "perks", "topic": "final_stand", "gameMode": "hoff"},
+        {"id": "tipnull", "locstring": "102", "gameMode": null},
+        {"id": "tipmissing", "locstring": "999", "gameMode": null},
+        {"id": "tipempty", "locstring": "103", "gameMode": null},
+        {"id": "tipcover1", "locstring": "104", "gameMode": null},
+        {"id": "tipbreaks", "locstring": "105"},
+        {"id": "tipescapedblank", "locstring": "106", "gameMode": null}
+    ]}"#;
+    let locstring = r#"{
+        "100": " Use cover. ",
+        "101": "Final Stand perk",
+        "102": null,
+        "103": "   ",
+        "104": "Duplicate",
+        "105": "Line one\\nLine two\\r\\nLine three\\n",
+        "106": "\\n\\t\\r\\n"
+    }"#;
+
+    let parsed = parse_ingame_tips(tips, locstring).unwrap();
+    assert_eq!(
+        parsed,
+        vec![
+            IngameTip {
+                id: "tipcover1".into(),
+                text: "Use cover.".into()
+            },
+            IngameTip {
+                id: "tipbreaks".into(),
+                text: "Line one\nLine two\nLine three".into()
+            },
+        ]
+    );
+}
+
+#[test]
+fn test_parse_ingame_tips_only_final_stand() {
+    // No generic tips - better the Final Stand ones than none
+    let tips = r#"{"tips": [{"id": "hoff1", "locstring": "1", "gameMode": "hoff"}]}"#;
+    let parsed = parse_ingame_tips(tips, r#"{"1": "Perk"}"#).unwrap();
+    assert_eq!(parsed.len(), 1);
+}
+
+#[test]
+fn test_parse_ingame_tips_invalid() {
+    assert!(parse_ingame_tips("null", "{}").is_err());
+    assert!(parse_ingame_tips(r#"{"tips": []}"#, "[]").is_err());
+    assert_eq!(parse_ingame_tips("{}", "{}").unwrap(), vec![]);
+}
+
 /// Hits data.coh3stats.com - run with `cargo test coh3_data -- --ignored`
 #[test]
 #[ignore]

@@ -11,6 +11,7 @@ import React, { memo, useState } from "react";
 import { GameDataTypes } from "../../game-data-provider/GameData-types";
 import { KnownFriendsGroup } from "../../utils/team-grouping";
 import { useTranslation } from "react-i18next";
+import { IngameTipCard } from "./components/ingame-tip-card";
 
 const GameContent = memo(
   ({
@@ -85,9 +86,10 @@ const GameContent = memo(
                 </Grid>
               </>
             ) : (
-              <Stack mt={50} align="center" justify="center" gap={"xl"}>
+              <Stack mt={50} px="md" align="center" justify="center" gap={"xl"}>
                 <Title data-testid="waiting-for-game">{t("waitingForGame")}</Title>
                 <Loader mr="md" />
+                <IngameTipCard />
               </Stack>
             )}
           </>

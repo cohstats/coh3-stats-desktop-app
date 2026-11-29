@@ -145,6 +145,7 @@ pub fn run() {
             coh3_data::get_coh3_data_tag,
             coh3_data::get_coh3_data_file,
             coh3_data::get_coh3_locstring,
+            coh3_data::get_coh3_ingame_tips,
             game_overlay::game_overlay_show,
             game_overlay::game_overlay_hide
         ])

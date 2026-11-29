@@ -1,6 +1,11 @@
 {
   "waitingForGame": "等待对局",
   "waitingForLogfile": "等待日志文件",
+  "tips": {
+    "title": "游戏提示",
+    "next": "下一条提示",
+    "allTips": "全部提示"
+  },
   "playerCard": {
     "you": "（你）",
     "factionBestRank": "{{mode}} 最高 #<b>{{rank}}</b> -",

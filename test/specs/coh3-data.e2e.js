@@ -36,6 +36,7 @@ const invoke = (command, args = {}) =>
           tipsCount: Array.isArray(value.tips) ? value.tips.length : null,
           firstTip: Array.isArray(value.tips) ? value.tips[0] : null,
           value300: typeof value["300"] === "string" ? value["300"] : null,
+          first: Array.isArray(value) ? (value[0] ?? null) : null,
         };
       };
       window.__TAURI_INTERNALS__
@@ -125,6 +126,30 @@ describe("coh3-data download and cache", function () {
         expect(result.summary.value300).not.toBe("Error");
       });
     }
+
+    it("Should return the ingame tips with English texts", async () => {
+      const result = await invoke("get_coh3_ingame_tips", { locale: "en" });
+      expect(result.errorMessage).toBeUndefined();
+      expect(result.summary.keyCount).toBeGreaterThan(0);
+      // Only what the frontend renders
+      expect(Object.keys(result.summary.first).sort()).toEqual(["id", "text"]);
+      expect(result.summary.first.text.length).toBeGreaterThan(0);
+    });
+
+    it("Should return the ingame tips translated", async () => {
+      const en = await invoke("get_coh3_ingame_tips", { locale: "en" });
+      const de = await invoke("get_coh3_ingame_tips", { locale: "de" });
+      expect(de.errorMessage).toBeUndefined();
+      expect(de.summary.first.id).toBe(en.summary.first.id);
+      expect(de.summary.first.text).not.toBe(en.summary.first.text);
+    });
+
+    it("Should fall back to English tips for an unsupported locale", async () => {
+      const en = await invoke("get_coh3_ingame_tips", { locale: "en" });
+      const ja = await invoke("get_coh3_ingame_tips", { locale: "ja" });
+      expect(ja.errorMessage).toBeUndefined();
+      expect(ja.summary.first).toEqual(en.summary.first);
+    });
 
     it("Should reject an unknown data file", async () => {
       const result = await invoke("get_coh3_data_file", { file: "../../secrets.json" });

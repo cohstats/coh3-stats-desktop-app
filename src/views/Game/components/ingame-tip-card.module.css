@@ -1,0 +1,18 @@
+.progress {
+  height: 3px;
+  background-color: var(--mantine-color-blue-6);
+  transform-origin: left;
+  animation-name: countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* Shrinks from the right to the left */
+@keyframes countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
