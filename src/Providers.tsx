@@ -6,6 +6,7 @@ import {
 import { GameDataProvider } from "./game-data-provider/GameDataProvider";
 import { Notifications } from "@mantine/notifications";
 import { MapStatsProvider } from "./providers/MapStatsProvider";
+import { MpMapsProvider } from "./providers/MpMapsProvider";
 import { SteamOnlinePlayersProvider } from "./providers/SteamOnlinePlayersProvider";
 import { useFontScale } from "./config-store/fontScaleConfig";
 import { FontScaleInjector } from "./providers/FontScaleInjector";
@@ -33,6 +34,7 @@ export const Providers: React.FC<ProvidersProps> = ({ children }) => {
         colorSchemeManager={colorSchemeManager}
         cssVariablesResolver={v8CssVariablesResolver}
         theme={{
+          cursorType: "pointer",
           defaultRadius: "sm",
           fontSizes: {
             xs: `calc(0.75rem * ${fontScale ?? 1})`,
@@ -116,7 +118,9 @@ export const Providers: React.FC<ProvidersProps> = ({ children }) => {
         <UpdaterProvider>
           <SteamOnlinePlayersProvider>
             <MapStatsProvider>
-              <GameDataProvider>{children}</GameDataProvider>
+              <MpMapsProvider>
+                <GameDataProvider>{children}</GameDataProvider>
+              </MpMapsProvider>
             </MapStatsProvider>
           </SteamOnlinePlayersProvider>
         </UpdaterProvider>

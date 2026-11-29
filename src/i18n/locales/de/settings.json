@@ -71,6 +71,10 @@
     "none": "Keine",
     "imageAlt": "Kartenbeispiel"
   },
+  "mapSectors": {
+    "label": "Kartensektoren anzeigen",
+    "tooltip": "Zeichnet die Gebietssektoren auf die Karte des aktuellen Spiels. Ein Punkt ist nur mit deiner Basis verbunden, wenn du die Kette der Sektoren dorthin kontrollierst."
+  },
   "colorTheme": "Farbschema",
   "fontScale": "Schriftgröße:",
   "obs": {

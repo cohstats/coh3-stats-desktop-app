@@ -209,6 +209,29 @@ class SettingsPage extends BasePage {
     }
   }
 
+  /**
+   * Check if "Show map sectors" is enabled
+   * @returns {Promise<boolean>}
+   */
+  async isShowMapSectorsEnabled() {
+    const input = await this.getByTestId("show-map-sectors-checkbox");
+    return await input.isSelected();
+  }
+
+  /**
+   * Toggle the "Show map sectors" checkbox
+   */
+  async toggleShowMapSectors() {
+    const input = await this.getByTestId("show-map-sectors-checkbox");
+    await input.scrollIntoView();
+    await this.pause(300);
+    // The data-testid is on the input, the clickable element is its parent
+    const checkbox = await input.$("..");
+    await checkbox.waitForClickable({ timeout: 5000 });
+    await checkbox.click();
+    await this.pause(500);
+  }
+
   // ==================== OBS Overlay Methods ====================
 
   /**

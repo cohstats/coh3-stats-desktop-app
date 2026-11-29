@@ -1,0 +1,50 @@
+/* The minimap with the sector outlines on top. The aspect ratio comes from the map size. */
+.minimap {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* `fill` on purpose: the image covers exactly the map size, cropping would shift the sectors. */
+  object-fit: fill;
+}
+
+.sectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sectors path {
+  fill: none;
+  stroke: #fff;
+  /* Without this the width would be in viewBox units and scale with the map size. */
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  /* A dark halo keeps the borders readable over bright terrain. */
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85));
+  opacity: 0.8;
+}
+
+/* Never squeezed, the level badges must stay readable - the map shrinks instead. */
+.resources {
+  flex-shrink: 0;
+}
+
+/* Focusable so keyboard users can open the tooltips with the resource details. */
+.tooltipTarget {
+  border-radius: var(--mantine-radius-sm);
+}
+
+.tooltipTarget:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}

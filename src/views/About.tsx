@@ -290,7 +290,7 @@ export const About: React.FC = () => {
 
       <Space h={"lg"} />
       <Text component="p" size="sm">
-        © 2023 - 2025 COH Stats
+        © 2023 - 2026 COH Stats
       </Text>
     </Box>
   );

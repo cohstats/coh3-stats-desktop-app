@@ -50,6 +50,25 @@ describe("COH3 Stats Desktop App - E2E Tests", () => {
       // Map card should be visible with map name
       expect(await GamePage.hasMapInformation()).toBe(true);
     });
+
+    it("Should draw the map sectors by default", async () => {
+      await GamePage.waitForMapSectors(true);
+      expect(await GamePage.hasMapSectors()).toBe(true);
+    });
+
+    it("Should link the map name to the coh3stats map explorer", async () => {
+      const link = await GamePage.getByTestId("map-card-link");
+      await link.waitForExist({ timeout: 20000 });
+      expect(await link.getText()).toBe("Winter Line");
+    });
+
+    it("Should show fuel, munition and manpower levels next to the map", async () => {
+      const levels = await GamePage.getMapResourceLevels();
+      expect(Object.keys(levels).sort()).toEqual(["fuel", "manpower", "munition"]);
+      for (const level of Object.values(levels)) {
+        expect(["veryHigh", "high", "medium", "low", "veryLow"]).toContain(level);
+      }
+    });
   });
 
   describe("Settings Screen", () => {
@@ -99,6 +118,30 @@ describe("COH3 Stats Desktop App - E2E Tests", () => {
         expect(await SettingsPage.isGameOverlayToggleDisabled()).toBe(true);
         expect(await SettingsPage.isGameOverlayEnabled()).toBe(false);
       }
+    });
+
+    it("Can toggle Show map sectors setting", async () => {
+      await NavigationPage.navigateToSettings();
+      await SettingsPage.waitForPageLoad();
+
+      // On by default
+      expect(await SettingsPage.isShowMapSectorsEnabled()).toBe(true);
+      await SettingsPage.toggleShowMapSectors();
+      expect(await SettingsPage.isShowMapSectorsEnabled()).toBe(false);
+
+      await NavigationPage.navigateToGame();
+      await GamePage.waitForGameDataToLoad(20000);
+      await GamePage.pause(1000);
+      expect(await GamePage.hasMapSectors()).toBe(false);
+
+      await NavigationPage.navigateToSettings();
+      await SettingsPage.waitForPageLoad();
+      await SettingsPage.toggleShowMapSectors();
+      expect(await SettingsPage.isShowMapSectorsEnabled()).toBe(true);
+
+      await NavigationPage.navigateToGame();
+      await GamePage.waitForGameDataToLoad(20000);
+      await GamePage.waitForMapSectors(true);
     });
 
     it("Can toggle Show Extended Player Info setting", async () => {
