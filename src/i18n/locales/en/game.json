@@ -20,7 +20,23 @@
     "lossesShort": "{{value}}L"
   },
   "mapCard": {
-    "title": "Map - {{name}}"
+    "title": "Map - <anchor>{{name}}</anchor>",
+    "resources": {
+      "fuel": "Fuel",
+      "munition": "Munitions",
+      "manpower": "Manpower",
+      "incomePerMinute": "{{value}}/min",
+      "pointsTooltip": "Points: {{count}} · {{income}}/min in total",
+      "perSideTooltip": "Per side: {{income}}/min",
+      "medianTooltip": "Typical {{layout}} map (median): {{median}}/min ({{difference}})",
+      "comparedTo": "vs. {{layout}} maps",
+      "comparedToTooltip": "Compared with the {{count}} {{layout}} maps in the lobby. High / Low = at least 10% more / less than the typical (median) {{layout}} map."
+    },
+    "levels": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    }
   },
   "summary": {
     "totalElo": "Total ELO",

@@ -180,6 +180,43 @@ class GamePage extends BasePage {
       },
     );
   }
+
+  /**
+   * Check if the territory sectors are drawn on top of the map
+   * @returns {Promise<boolean>}
+   */
+  async hasMapSectors() {
+    const paths = await this.getElements("[data-testid='map-sectors'] path");
+    return paths.length > 0;
+  }
+
+  /**
+   * Wait for the map sectors to appear or disappear. The map data file is loaded by the
+   * backend, it can take a moment after the game data.
+   * @param {boolean} shouldBeVisible - Whether the sectors should be visible
+   * @param {number} timeout - Maximum time to wait
+   */
+  async waitForMapSectors(shouldBeVisible, timeout = 20000) {
+    await browser.waitUntil(async () => (await this.hasMapSectors()) === shouldBeVisible, {
+      timeout,
+      timeoutMsg: `Map sectors did not ${shouldBeVisible ? "appear" : "disappear"} within ${timeout}ms`,
+    });
+  }
+
+  /**
+   * Levels (high / medium / low) of the fuel, munition and manpower tags next to the map
+   * @returns {Promise<Record<string, string>>}
+   */
+  async getMapResourceLevels() {
+    const levels = {};
+    for (const resource of ["fuel", "munition", "manpower"]) {
+      const badge = await this.getByTestId(`map-resource-${resource}-level`);
+      if (await badge.isExisting()) {
+        levels[resource] = await badge.getAttribute("data-level");
+      }
+    }
+    return levels;
+  }
 }
 
 export default new GamePage();

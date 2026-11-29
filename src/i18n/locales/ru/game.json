@@ -24,7 +24,23 @@
     "lossesShort": "{{value}}П"
   },
   "mapCard": {
-    "title": "Карта - {{name}}"
+    "title": "Карта - <anchor>{{name}}</anchor>",
+    "resources": {
+      "fuel": "Топливо",
+      "munition": "Боеприпасы",
+      "manpower": "Живая сила",
+      "incomePerMinute": "{{value}}/мин",
+      "pointsTooltip": "Точек: {{count}} · всего {{income}}/мин",
+      "perSideTooltip": "На сторону: {{income}}/мин",
+      "medianTooltip": "Типичная карта {{layout}} (медиана): {{median}}/мин ({{difference}})",
+      "comparedTo": "vs карты {{layout}}",
+      "comparedToTooltip": "Сравнение с {{count}} картами {{layout}} в лобби. Много / Мало = минимум на 10% больше / меньше, чем у типичной (медианной) карты {{layout}}."
+    },
+    "levels": {
+      "high": "Много",
+      "medium": "Средне",
+      "low": "Мало"
+    }
   },
   "summary": {
     "totalElo": "Сумма ELO",

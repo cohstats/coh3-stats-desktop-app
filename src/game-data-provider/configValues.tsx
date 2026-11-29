@@ -51,6 +51,11 @@ const [getMapViewSettings, useMapViewSettings] = configValueFactory<string>(
   async () => "default",
 );
 
+const [getShowMapSectors, useShowMapSectors] = configValueFactory<boolean>(
+  "showMapSectors",
+  async () => true,
+);
+
 const [getShowExtendedPlayerInfo, useShowExtendedPlayerInfo] = configValueFactory<boolean>(
   "showExtendedPlayerInfo",
   async () => false,
@@ -67,6 +72,7 @@ export {
   getLogFilePath,
   useLogFilePath,
   useMapViewSettings,
+  useShowMapSectors,
   useShowExtendedPlayerInfo,
   usePlayerProfileID,
 };

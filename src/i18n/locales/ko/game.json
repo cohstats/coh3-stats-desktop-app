@@ -18,7 +18,23 @@
     "lossesShort": "{{value}}패"
   },
   "mapCard": {
-    "title": "맵 - {{name}}"
+    "title": "맵 - <anchor>{{name}}</anchor>",
+    "resources": {
+      "fuel": "연료",
+      "munition": "군수품",
+      "manpower": "인력",
+      "incomePerMinute": "{{value}}/분",
+      "pointsTooltip": "거점: {{count}}개 · 총 {{income}}/분",
+      "perSideTooltip": "진영당: {{income}}/분",
+      "medianTooltip": "일반적인 {{layout}} 맵 (중앙값): {{median}}/분 ({{difference}})",
+      "comparedTo": "{{layout}} 맵 대비",
+      "comparedToTooltip": "로비의 {{layout}} 맵 {{count}}개와 비교합니다. 높음 / 낮음 = 일반적인(중앙값) {{layout}} 맵보다 10% 이상 많음 / 적음."
+    },
+    "levels": {
+      "high": "높음",
+      "medium": "보통",
+      "low": "낮음"
+    }
   },
   "summary": {
     "totalElo": "총 ELO",

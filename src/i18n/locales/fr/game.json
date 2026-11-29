@@ -22,7 +22,23 @@
     "lossesShort": "{{value}}D"
   },
   "mapCard": {
-    "title": "Carte - {{name}}"
+    "title": "Carte - <anchor>{{name}}</anchor>",
+    "resources": {
+      "fuel": "Carburant",
+      "munition": "Munitions",
+      "manpower": "Effectifs",
+      "incomePerMinute": "{{value}}/min",
+      "pointsTooltip": "Points : {{count}} · {{income}}/min au total",
+      "perSideTooltip": "Par camp : {{income}}/min",
+      "medianTooltip": "Carte {{layout}} typique (médiane) : {{median}}/min ({{difference}})",
+      "comparedTo": "vs cartes {{layout}}",
+      "comparedToTooltip": "Comparé aux {{count}} cartes {{layout}} du lobby. Élevé / Faible = au moins 10 % de plus / de moins que la carte {{layout}} typique (médiane)."
+    },
+    "levels": {
+      "high": "Élevé",
+      "medium": "Moyen",
+      "low": "Faible"
+    }
   },
   "summary": {
     "totalElo": "ELO total",

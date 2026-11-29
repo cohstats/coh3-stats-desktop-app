@@ -26,6 +26,7 @@ import { open as openLink } from "@tauri-apps/plugin-shell";
 import {
   useLogFilePath,
   useMapViewSettings,
+  useShowMapSectors,
   useShowExtendedPlayerInfo,
   usePlaybackPath,
 } from "../game-data-provider/configValues";
@@ -69,6 +70,7 @@ export const Settings: React.FC = () => {
   const [showFlagsOverlay, setShowFlagsOverlay] = useShowFlagsOverlay();
   const [alwaysShowOverlay, setAlwaysShowOverlay] = useAlwaysShowOverlay();
   const [mapViewSettings, setMapViewSettings] = useMapViewSettings();
+  const [showMapSectors, setShowMapSectors] = useShowMapSectors();
   const [showExtendedPlayerInfo, setShowExtendedPlayerInfo] = useShowExtendedPlayerInfo();
   const [fontScale, setFontScale] = useFontScale();
   const [language, setLanguage] = useLanguage();
@@ -537,6 +539,21 @@ export const Settings: React.FC = () => {
                 borderRadius: 7,
               }}
             />
+          </Group>
+          <Group>
+            <Checkbox
+              data-testid="show-map-sectors-checkbox"
+              checked={showMapSectors === undefined ? true : showMapSectors}
+              onChange={(event) => {
+                events.settings_changed("show_map_sectors", `${event.currentTarget.checked}`);
+                setShowMapSectors(event.currentTarget.checked);
+              }}
+            />
+            <Tooltip multiline w={400} label={t("mapSectors.tooltip")}>
+              <div>
+                {t("mapSectors.label")} <IconInfoCircle size={20} style={{ marginBottom: -4 }} />
+              </div>
+            </Tooltip>
           </Group>
           <Group>
             <div data-testid="color-scheme-toggle">

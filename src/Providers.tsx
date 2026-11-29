@@ -6,6 +6,7 @@ import {
 import { GameDataProvider } from "./game-data-provider/GameDataProvider";
 import { Notifications } from "@mantine/notifications";
 import { MapStatsProvider } from "./providers/MapStatsProvider";
+import { MpMapsProvider } from "./providers/MpMapsProvider";
 import { SteamOnlinePlayersProvider } from "./providers/SteamOnlinePlayersProvider";
 import { useFontScale } from "./config-store/fontScaleConfig";
 import { FontScaleInjector } from "./providers/FontScaleInjector";
@@ -116,7 +117,9 @@ export const Providers: React.FC<ProvidersProps> = ({ children }) => {
         <UpdaterProvider>
           <SteamOnlinePlayersProvider>
             <MapStatsProvider>
-              <GameDataProvider>{children}</GameDataProvider>
+              <MpMapsProvider>
+                <GameDataProvider>{children}</GameDataProvider>
+              </MpMapsProvider>
             </MapStatsProvider>
           </SteamOnlinePlayersProvider>
         </UpdaterProvider>

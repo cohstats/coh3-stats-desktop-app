@@ -71,6 +71,10 @@
     "none": "无",
     "imageAlt": "地图示例"
   },
+  "mapSectors": {
+    "label": "显示地图区域",
+    "tooltip": "在当前对局的地图上绘制领土区域。只有控制了通往据点的区域链，该据点才会与你的基地相连。"
+  },
   "colorTheme": "颜色主题",
   "fontScale": "字体缩放：",
   "obs": {

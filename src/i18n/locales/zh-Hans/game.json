@@ -18,7 +18,23 @@
     "lossesShort": "{{value}}负"
   },
   "mapCard": {
-    "title": "地图 - {{name}}"
+    "title": "地图 - <anchor>{{name}}</anchor>",
+    "resources": {
+      "fuel": "油料",
+      "munition": "弹药",
+      "manpower": "人力",
+      "incomePerMinute": "{{value}}/分钟",
+      "pointsTooltip": "据点：{{count}} 个 · 共 {{income}}/分钟",
+      "perSideTooltip": "每方：{{income}}/分钟",
+      "medianTooltip": "典型 {{layout}} 地图（中位数）：{{median}}/分钟（{{difference}}）",
+      "comparedTo": "对比 {{layout}} 地图",
+      "comparedToTooltip": "与大厅中的 {{count}} 张 {{layout}} 地图相比。高 / 低 = 比典型（中位数）{{layout}} 地图多 / 少至少 10%。"
+    },
+    "levels": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    }
   },
   "summary": {
     "totalElo": "总 ELO",

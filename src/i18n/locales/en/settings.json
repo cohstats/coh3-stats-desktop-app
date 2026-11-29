@@ -71,6 +71,10 @@
     "none": "None",
     "imageAlt": "Map example"
   },
+  "mapSectors": {
+    "label": "Show map sectors",
+    "tooltip": "Draws the territory sectors on the map of the current game. A point is only connected to your base when you control the chain of sectors leading to it."
+  },
   "colorTheme": "Color Theme",
   "fontScale": "Font Scale:",
   "obs": {

@@ -71,6 +71,10 @@
     "none": "Aucun",
     "imageAlt": "Exemple de carte"
   },
+  "mapSectors": {
+    "label": "Afficher les secteurs de la carte",
+    "tooltip": "Dessine les secteurs de territoire sur la carte de la partie en cours. Un point n'est relié à votre base que si vous contrôlez la chaîne de secteurs qui y mène."
+  },
   "colorTheme": "Thème de couleurs",
   "fontScale": "Taille de police :",
   "obs": {
