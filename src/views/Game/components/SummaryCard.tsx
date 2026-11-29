@@ -51,10 +51,6 @@ const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
   const { t, i18n } = useTranslation("game");
   const { data, error, loading } = useContext(MapStatsContext);
 
-  if (!gameData) return null;
-  if (loading || error || !data) return null;
-  const latestPatchInfo = data.latestPatchInfo;
-
   const [mapTeamWinRate, setLeftRight] = React.useState<{
     left: number;
     right: number;
@@ -67,6 +63,8 @@ const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
 
   useEffect(() => {
     (async () => {
+      if (!gameData || loading || error || !data) return;
+
       const leftFactionString = gameData.gameData.left.players
         .reduce((acc, player) => acc + (factionShortcuts[player.faction] || ""), "")
         .split("")
@@ -103,7 +101,9 @@ const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
           factionMatrixString,
         });
       } else {
-        if (!data.mapStats.analysis[matchup][gameData.gameData.map]) {
+        // The analysis doesn't always contain every matchup (e.g. no 4v4 data yet for a patch)
+        const mapAnalysis = data.mapStats?.analysis?.[matchup]?.[gameData.gameData.map];
+        if (!mapAnalysis) {
           console.log(`Map stats not found for map ${gameData.gameData.map}`);
 
           events.map_stats(matchup, gameData.gameData.map, factionMatrixString, false);
@@ -111,14 +111,8 @@ const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
           return null;
         }
 
-        const wins =
-          data.mapStats.analysis[matchup][gameData.gameData.map]?.factionMatrix[
-            factionMatrixString
-          ]?.wins || 0;
-        const losses =
-          data.mapStats.analysis[matchup][gameData.gameData.map]?.factionMatrix[
-            factionMatrixString
-          ]?.losses || 0;
+        const wins = mapAnalysis.factionMatrix?.[factionMatrixString]?.wins || 0;
+        const losses = mapAnalysis.factionMatrix?.[factionMatrixString]?.losses || 0;
 
         if (gameData.gameData.left.side === "Axis") {
           setLeftRight({
@@ -138,6 +132,11 @@ const MapStatsGrid: React.FC<MapCardProps> = ({ gameData }) => {
       }
     })();
   }, [gameData, data, error, loading]);
+
+  // Early returns must come after all hooks, otherwise the hook order changes between renders
+  if (!gameData) return null;
+  if (loading || error || !data) return null;
+  const latestPatchInfo = data.latestPatchInfo;
 
   return (
     <>

@@ -1,23 +1,27 @@
 import { configValueFactory } from "../config-store/configValueFactory";
 import { invoke } from "@tauri-apps/api/core";
 
+/** Default game path from the backend, or undefined when the backend can't find it. */
+const resolveDefaultPath = async (command: string): Promise<string | undefined> => {
+  try {
+    return (await invoke(command)) as string;
+  } catch (e) {
+    console.warn(`${command} failed:`, e);
+    return undefined;
+  }
+};
+
+const pathExists = async (path: string | undefined): Promise<boolean> =>
+  !!path && ((await invoke("check_path_exists", { path })) as boolean);
+
 const [getLogFilePath, useLogFilePath] = configValueFactory<string | undefined>(
   "logFilePath",
-  async () => (await invoke("default_log_file_path")) as string,
+  async () => resolveDefaultPath("default_log_file_path"),
   async (value, store, defaultValue) => {
-    const logFileExists = (await invoke("check_path_exists", {
-      path: value,
-    })) as boolean;
-
-    if (logFileExists) {
+    if (await pathExists(value)) {
       return value;
     }
-
-    const defaultLogFileExists = (await invoke("check_path_exists", {
-      path: defaultValue,
-    })) as boolean;
-
-    if (defaultLogFileExists) {
+    if (await pathExists(defaultValue)) {
       return defaultValue;
     }
 
@@ -27,18 +31,14 @@ const [getLogFilePath, useLogFilePath] = configValueFactory<string | undefined>(
 
 const [getPlaybackPath, usePlaybackPath] = configValueFactory<string | undefined>(
   "playbackPath",
-  async () => (await invoke("default_playback_path")) as string,
+  // The command rejects when the folder doesn't exist (game not installed / never played
+  // a match) - that's an expected state, not an error.
+  async () => resolveDefaultPath("default_playback_path"),
   async (value, store, defaultValue) => {
-    const logFileExists = (await invoke("check_path_exists", {
-      path: value,
-    })) as boolean;
-    if (logFileExists) {
+    if (await pathExists(value)) {
       return value;
     }
-    const defaultPlaybackExists = (await invoke("check_path_exists", {
-      path: defaultValue,
-    })) as boolean;
-    if (defaultPlaybackExists) {
+    if (await pathExists(defaultValue)) {
       return defaultValue;
     }
 
