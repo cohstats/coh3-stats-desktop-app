@@ -24,6 +24,25 @@
     "description": "In case of issues please, please try to report them in Discord sections bugs-and-questions with as much details as possible. Including warnings.log",
     "appLogs": "You can also provide the logs from the {{appName}} app which are located here:"
   },
+  "feedback": {
+    "title": "Send feedback",
+    "description": "Have an idea, found a bug or just want to tell us something? Send us a message directly from the app.",
+    "button": "Send feedback",
+    "form": {
+      "title": "Send feedback",
+      "submit": "Send",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name or in-game alias",
+      "emailLabel": "Email",
+      "emailPlaceholder": "your.email@example.org",
+      "messageLabel": "Message",
+      "messagePlaceholder": "What's on your mind? For bugs, describe what happened and what you expected.",
+      "required": "(required)",
+      "success": "Thank you for your feedback!"
+    }
+  },
   "donate": {
     "title": "Donate",
     "button": "Donate",

@@ -24,6 +24,25 @@
     "description": "Bei Problemen melde sie bitte im Discord-Kanal bugs-and-questions mit möglichst vielen Details, einschließlich der warnings.log:",
     "appLogs": "Du kannst auch die Logs der App {{appName}} mitschicken. Sie befinden sich hier:"
   },
+  "feedback": {
+    "title": "Feedback senden",
+    "description": "Du hast eine Idee, einen Fehler gefunden oder möchtest uns einfach etwas mitteilen? Schick uns direkt aus der App eine Nachricht.",
+    "button": "Feedback senden",
+    "form": {
+      "title": "Feedback senden",
+      "submit": "Senden",
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen",
+      "nameLabel": "Name",
+      "namePlaceholder": "Dein Name oder Ingame-Name",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "deine.email@example.org",
+      "messageLabel": "Nachricht",
+      "messagePlaceholder": "Was möchtest du uns mitteilen? Beschreibe bei Fehlern, was passiert ist und was du erwartet hast.",
+      "required": "(erforderlich)",
+      "success": "Vielen Dank für dein Feedback!"
+    }
+  },
   "donate": {
     "title": "Spenden",
     "button": "Spenden",

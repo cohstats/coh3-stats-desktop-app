@@ -24,6 +24,25 @@
     "description": "En cas de problème, merci de le signaler sur Discord, dans la section bugs-and-questions, avec un maximum de détails, y compris le fichier warnings.log.",
     "appLogs": "Vous pouvez aussi fournir les journaux de l'application {{appName}}, qui se trouvent ici :"
   },
+  "feedback": {
+    "title": "Envoyer un avis",
+    "description": "Une idée, un bug ou simplement quelque chose à nous dire ? Envoyez-nous un message directement depuis l'application.",
+    "button": "Envoyer un avis",
+    "form": {
+      "title": "Envoyer un avis",
+      "submit": "Envoyer",
+      "cancel": "Annuler",
+      "confirm": "Confirmer",
+      "nameLabel": "Nom",
+      "namePlaceholder": "Votre nom ou pseudo en jeu",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "votre.email@example.org",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Qu'avez-vous en tête ? Pour un bug, décrivez ce qui s'est passé et ce que vous attendiez.",
+      "required": "(obligatoire)",
+      "success": "Merci pour votre avis !"
+    }
+  },
   "donate": {
     "title": "Faire un don",
     "button": "Faire un don",

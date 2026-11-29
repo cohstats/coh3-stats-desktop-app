@@ -24,6 +24,25 @@
     "description": "如遇问题，请在 Discord 的 bugs-and-questions 频道中尽可能详细地报告，并附上 warnings.log：",
     "appLogs": "您也可以提供 {{appName}} 应用的日志，位于："
   },
+  "feedback": {
+    "title": "发送反馈",
+    "description": "有想法、发现了错误，或者只是想告诉我们些什么？直接在应用内给我们发送消息。",
+    "button": "发送反馈",
+    "form": {
+      "title": "发送反馈",
+      "submit": "发送",
+      "cancel": "取消",
+      "confirm": "确认",
+      "nameLabel": "名字",
+      "namePlaceholder": "你的名字或游戏昵称",
+      "emailLabel": "电子邮箱",
+      "emailPlaceholder": "your.email@example.org",
+      "messageLabel": "消息",
+      "messagePlaceholder": "你想说什么？如果是错误，请描述发生了什么以及你的预期。",
+      "required": "（必填）",
+      "success": "感谢你的反馈！"
+    }
+  },
   "donate": {
     "title": "捐助",
     "button": "捐助",

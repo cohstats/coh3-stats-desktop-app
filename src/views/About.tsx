@@ -2,6 +2,7 @@ import { getVersion, getName } from "@tauri-apps/api/app";
 import { appLocalDataDir } from "@tauri-apps/api/path";
 import { open } from "@tauri-apps/plugin-shell";
 import { fetch } from "@tauri-apps/plugin-http";
+import * as Sentry from "@sentry/react";
 import React, { useState, useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import {
@@ -15,8 +16,9 @@ import {
   Grid,
   Space,
   Box,
+  useComputedColorScheme,
 } from "@mantine/core";
-import { IconDownload, IconBrandWindows } from "@tabler/icons-react";
+import { IconDownload, IconBrandWindows, IconMessageCircle } from "@tabler/icons-react";
 import logoBig from "../assets/logo/Square310x310Logo.png";
 import events from "../mixpanel/mixpanel";
 import config from "../config";
@@ -55,6 +57,47 @@ export const About: React.FC = () => {
   const [latestVersion, setLatestVersion] = useState<string>();
 
   const { checkForUpdates, updateAvailable, isChecking, showUpdateModal } = useUpdater();
+
+  const colorScheme = useComputedColorScheme("dark");
+  const [feedbackFormLoading, setFeedbackFormLoading] = useState(false);
+
+  const openFeedbackForm = async () => {
+    const feedback = Sentry.getFeedback();
+    if (!feedback) {
+      // Sentry is not initialised (shouldn't happen in the main window), fall back to GitHub
+      open("https://github.com/cohstats/coh3-stats-desktop-app/issues");
+      return;
+    }
+
+    setFeedbackFormLoading(true);
+    try {
+      const form = await feedback.createForm({
+        colorScheme,
+        tags: { source: "about-page" },
+        formTitle: t("feedback.form.title"),
+        submitButtonLabel: t("feedback.form.submit"),
+        cancelButtonLabel: t("feedback.form.cancel"),
+        confirmButtonLabel: t("feedback.form.confirm"),
+        nameLabel: t("feedback.form.nameLabel"),
+        namePlaceholder: t("feedback.form.namePlaceholder"),
+        emailLabel: t("feedback.form.emailLabel"),
+        emailPlaceholder: t("feedback.form.emailPlaceholder"),
+        messageLabel: t("feedback.form.messageLabel"),
+        messagePlaceholder: t("feedback.form.messagePlaceholder"),
+        isRequiredLabel: t("feedback.form.required"),
+        successMessageText: t("feedback.form.success"),
+        // Each open creates a fresh dialog, so drop it from the DOM once it's closed
+        onFormClose: () => form.removeFromDom(),
+        onFormSubmitted: () => form.removeFromDom(),
+      });
+      form.appendToDom();
+      form.open();
+    } catch (error) {
+      console.error("Failed to open the feedback form", error);
+    } finally {
+      setFeedbackFormLoading(false);
+    }
+  };
 
   useEffect(() => {
     (async () => {
@@ -261,6 +304,19 @@ export const About: React.FC = () => {
         <br />
         <Code>{pathToLogs}\logs</Code>
       </Text>
+
+      <Space h={"xs"} />
+      <Title order={4}>{t("feedback.title")}</Title>
+      <Text component="p" size="sm">
+        {t("feedback.description")}
+      </Text>
+      <Button
+        leftSection={<IconMessageCircle size={16} />}
+        onClick={openFeedbackForm}
+        loading={feedbackFormLoading}
+      >
+        {t("feedback.button")}
+      </Button>
 
       <Space h={"lg"} />
       <Title order={4}>{t("donate.title")}</Title>

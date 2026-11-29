@@ -29,7 +29,16 @@ if (getCurrentWebviewWindow().label === GAME_OVERLAY_WINDOW_LABEL) {
 
   Sentry.init({
     dsn: "https://88e8a309f91b8b5bb9a41dd14ff775b9@o4504995920543744.ingest.sentry.io/4506752563019776",
-    integrations: [Sentry.browserTracingIntegration()],
+    integrations: [
+      Sentry.browserTracingIntegration(),
+      // User feedback form, opened on demand from the About page (no floating button)
+      Sentry.feedbackIntegration({
+        autoInject: false,
+        showBranding: false,
+        // Screen capture is not reliable inside the Tauri webview
+        enableScreenshot: false,
+      }),
+    ],
     tracesSampleRate: 0.1,
     tracePropagationTargets: [],
     // Sentry v11 collects user IPs by default; keep the previous behaviour
