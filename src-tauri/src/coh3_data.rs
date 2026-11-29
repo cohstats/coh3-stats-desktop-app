@@ -18,6 +18,7 @@
 use crate::config::{COH3_DATA_BASE_URL, COH3_DATA_CACHE_DIR};
 use flate2::{read::GzDecoder, write::GzEncoder, Compression};
 use log::{error, info, warn};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -226,6 +227,68 @@ pub fn remove_other_tags(root: &Path, keep: &str) {
             }
         }
     }
+}
+
+/// A loading screen tip with its text in the requested language - all the frontend needs.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct IngameTip {
+    pub id: String,
+    pub text: String,
+}
+
+#[derive(Deserialize)]
+struct RawIngameTipsFile {
+    #[serde(default)]
+    tips: Vec<RawIngameTip>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawIngameTip {
+    id: String,
+    locstring: String,
+    /// `hoff` for the Final Stand tips, `null` for the generic ones.
+    #[serde(default)]
+    game_mode: Option<String>,
+}
+
+/// The game escapes line breaks in the locstrings.
+fn unescape_locstring_text(text: &str) -> String {
+    text.replace("\\r\\n", "\n")
+        .replace("\\r", "\n")
+        .replace("\\n", "\n")
+        .replace("\\t", "\t")
+}
+
+/// Resolves the texts of the tips in `ingame-tips.json` against a locstring file.
+///
+/// Only the generic tips are returned - the app is about multiplayer games and the Final Stand
+/// tips would only confuse (all tips when there are no generic ones). Tips without a text in the
+/// locstring are left out, as are duplicates.
+pub fn parse_ingame_tips(tips_json: &str, locstring_json: &str) -> Result<Vec<IngameTip>, String> {
+    let file: RawIngameTipsFile = serde_json::from_str(tips_json)
+        .map_err(|e| format!("Failed to parse ingame-tips.json: {}", e))?;
+    let locstring: HashMap<String, Option<String>> = serde_json::from_str(locstring_json)
+        .map_err(|e| format!("Failed to parse the locstring: {}", e))?;
+
+    let has_generic = file.tips.iter().any(|t| t.game_mode.is_none());
+    let mut seen = HashSet::new();
+
+    Ok(file
+        .tips
+        .into_iter()
+        .filter(|tip| !has_generic || tip.game_mode.is_none())
+        .filter_map(|tip| {
+            let text = locstring.get(&tip.locstring)?.as_deref()?.trim();
+            if text.is_empty() || !seen.insert(tip.id.clone()) {
+                return None;
+            }
+            Some(IngameTip {
+                id: tip.id,
+                text: unescape_locstring_text(text),
+            })
+        })
+        .collect())
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -501,9 +564,11 @@ async fn wait_for_tag(state: &Coh3DataState) -> Result<String, String> {
     }
 }
 
-/// Returns the content of the file as JSON (parsed on the JS side, Rust only passes the text
-/// through), or `null` when the data tag doesn't have the file.
-async fn read_file<R: Runtime>(handle: &AppHandle<R>, file: &str) -> Result<Response, String> {
+/// Returns the JSON text of the file, or `None` when the data tag doesn't have the file.
+async fn read_file_text<R: Runtime>(
+    handle: &AppHandle<R>,
+    file: &str,
+) -> Result<Option<String>, String> {
     let state = handle.state::<Coh3DataState>();
     let tag = wait_for_tag(&state).await?;
     let root = cache_root(handle)?;
@@ -513,12 +578,12 @@ async fn read_file<R: Runtime>(handle: &AppHandle<R>, file: &str) -> Result<Resp
     // This read may have downloaded the last file the prefetch failed on
     complete_tag_if_done(handle, &root, &tag);
     let Some(path) = cached else {
-        return Ok(Response::new("null".to_string()));
+        return Ok(None);
     };
 
     let read = || -> std::io::Result<String> { decompress_to_string(&fs::read(&path)?) };
     match read() {
-        Ok(json) => Ok(Response::new(json)),
+        Ok(json) => Ok(Some(json)),
         Err(e) => {
             // Corrupted cache file - delete it, the next call downloads it again
             error!("Corrupted coh3-data cache {:?}: {}", path, e);
@@ -526,6 +591,13 @@ async fn read_file<R: Runtime>(handle: &AppHandle<R>, file: &str) -> Result<Resp
             Err(format!("Failed to read cached {}: {}", file, e))
         }
     }
+}
+
+/// Returns the content of the file as JSON (parsed on the JS side, Rust only passes the text
+/// through), or `null` when the data tag doesn't have the file.
+async fn read_file<R: Runtime>(handle: &AppHandle<R>, file: &str) -> Result<Response, String> {
+    let json = read_file_text(handle, file).await?;
+    Ok(Response::new(json.unwrap_or_else(|| "null".to_string())))
 }
 
 /// Data tag of the coh3-data files in use, `null` while it's not known yet.
@@ -558,4 +630,31 @@ pub async fn get_coh3_locstring<R: Runtime>(
     let locale =
         normalize_locale(&locale).ok_or_else(|| format!("Unsupported locale {:?}", locale))?;
     read_file(&handle, &locstring_file(locale)).await
+}
+
+/// Loading screen tips with their texts in the given locale, eg.
+/// `invoke("get_coh3_ingame_tips", { locale: "de" })`. Falls back to English for a locale we
+/// don't download or whose locstring is missing. Empty when the data tag has no tips file.
+#[tauri::command]
+pub async fn get_coh3_ingame_tips<R: Runtime>(
+    handle: AppHandle<R>,
+    locale: String,
+) -> Result<Vec<IngameTip>, String> {
+    let Some(tips_json) = read_file_text(&handle, "ingame-tips.json").await? else {
+        return Ok(Vec::new());
+    };
+
+    let locale = normalize_locale(&locale).unwrap_or("en");
+    let mut locstring_json = read_file_text(&handle, &locstring_file(locale)).await?;
+    if locstring_json.is_none() && locale != "en" {
+        locstring_json = read_file_text(&handle, &locstring_file("en")).await?;
+    }
+    let Some(locstring_json) = locstring_json else {
+        return Ok(Vec::new());
+    };
+
+    // The locstring has megabytes, keep its parsing off the async runtime
+    tauri::async_runtime::spawn_blocking(move || parse_ingame_tips(&tips_json, &locstring_json))
+        .await
+        .map_err(|e| e.to_string())?
 }

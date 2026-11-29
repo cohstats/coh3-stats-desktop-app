@@ -1,6 +1,11 @@
 {
   "waitingForGame": "Ожидание игры",
   "waitingForLogfile": "Ожидание лог-файла",
+  "tips": {
+    "title": "Игровой совет",
+    "next": "Следующий совет",
+    "allTips": "Все советы"
+  },
   "playerCard": {
     "you": "(Вы)",
     "factionBestRank": "Место #<b>{{rank}}</b> в {{mode}} -",

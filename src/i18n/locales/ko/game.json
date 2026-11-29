@@ -1,6 +1,11 @@
 {
   "waitingForGame": "게임 대기 중",
   "waitingForLogfile": "로그 파일 대기 중",
+  "tips": {
+    "title": "게임 팁",
+    "next": "다음 팁",
+    "allTips": "모든 팁"
+  },
   "playerCard": {
     "you": "(나)",
     "factionBestRank": "{{mode}} 최고 #<b>{{rank}}</b> -",

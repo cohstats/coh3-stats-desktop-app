@@ -1,6 +1,11 @@
 {
   "waitingForGame": "Waiting for a game",
   "waitingForLogfile": "Waiting for logfile",
+  "tips": {
+    "title": "Game tip",
+    "next": "Next tip",
+    "allTips": "All tips"
+  },
   "playerCard": {
     "you": "(You)",
     "factionBestRank": "R #<b>{{rank}}</b> in {{mode}} -",
