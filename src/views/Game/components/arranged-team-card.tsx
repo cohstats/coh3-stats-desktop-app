@@ -145,7 +145,7 @@ export const ArrangedTeamCard: React.FC<ArrangedTeamCardProps> = ({
       <Group justify="center" align="center">
         {teamDetailsUrl ? (
           <Anchor onClick={() => open(teamDetailsUrl)}>
-            <Badge color="blue" variant="filled">
+            <Badge color="blue" variant="filled" style={{ cursor: "pointer" }}>
               {t("arrangedTeam.arrangedTeam")}
             </Badge>
           </Anchor>

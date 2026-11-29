@@ -127,7 +127,10 @@ const RenderPlayer = ({
                 fallbackSrc="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCAxNiAxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSIjY2NjIi8+Cjx0ZXh0IHg9IjgiIHk9IjgiIGZvbnQtc2l6ZT0iOCIgZmlsbD0iIzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Pz88L3RleHQ+Cjwvc3ZnPg=="
               />
             )}
-            <Anchor onClick={() => open(coh3statsPlayerProfile(playerInfo.profile_id))}>
+            <Anchor
+              onClick={() => open(coh3statsPlayerProfile(playerInfo.profile_id))}
+              style={{ cursor: "pointer" }}
+            >
               <Text truncate="end" size={"sm"} maw={120}>
                 {playerInfo.profile.alias}
               </Text>

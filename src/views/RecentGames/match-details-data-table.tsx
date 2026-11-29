@@ -91,7 +91,10 @@ const MatchDetailsDataTable = ({ data }: PlayerMatchesDataTableProps) => {
                   })()}
                 </div>
                 <div>
-                  <Anchor onClick={() => open(coh3statsPlayerProfile(record.profile_id))}>
+                  <Anchor
+                    onClick={() => open(coh3statsPlayerProfile(record.profile_id))}
+                    style={{ cursor: "pointer" }}
+                  >
                     {record.profile?.alias ||
                       t("players.fallbackName", { id: record.profile_id })}
                   </Anchor>

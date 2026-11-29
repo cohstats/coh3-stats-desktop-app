@@ -470,6 +470,7 @@ export const RecentGames: React.FC = () => {
                 anchor: (
                   <Anchor
                     onClick={() => openLink(coh3statsPlayerProfile(currentPlayerRelicId))}
+                    style={{ cursor: "pointer" }}
                   />
                 ),
               }}
