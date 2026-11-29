@@ -169,7 +169,14 @@ const MapCard: React.FC<MapCardProps> = ({ gameData }) => {
   const mapId = gameData?.gameData.map;
   const mpMap = mapId ? mpMaps[mapId] : undefined;
 
-  const sectors = useMemo(() => (mpMap ? getMpMapSectorPaths(mpMap) : []), [mpMap]);
+  // Final Stand maps keep the plain map image, only the regular multiplayer maps get the sectors.
+  const sectors = useMemo(
+    () => (mpMap?.category === "mp" ? getMpMapSectorPaths(mpMap) : []),
+    [mpMap],
+  );
+  const explorerUrl = mpMap
+    ? `${config.COH3STATS_BASE_ULR}/explorer/maps/${encodeURIComponent(mpMap.id)}`
+    : undefined;
   const resourceSummary = useMemo(
     () => (mapId ? getMpMapResourceSummary(mapId, mpMaps) : null),
     [mapId, mpMaps],
@@ -195,15 +202,16 @@ const MapCard: React.FC<MapCardProps> = ({ gameData }) => {
           values={{ name: getMapName(gameData.gameData.map, data) }}
           components={{
             // The coh3stats map explorer has a page for every map of the data file.
-            anchor: mpMap ? (
+            anchor: explorerUrl ? (
               <Anchor
                 inherit
+                href={explorerUrl}
                 data-testid="map-card-link"
-                onClick={() =>
-                  openLink(
-                    `${config.COH3STATS_BASE_ULR}/explorer/maps/${encodeURIComponent(mpMap.id)}`,
-                  )
-                }
+                onClick={(event) => {
+                  // Open it in the browser, not in the app window.
+                  event.preventDefault();
+                  openLink(explorerUrl);
+                }}
               />
             ) : (
               <span />

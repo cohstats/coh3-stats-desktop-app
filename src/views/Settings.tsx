@@ -543,6 +543,7 @@ export const Settings: React.FC = () => {
           <Group>
             <Checkbox
               data-testid="show-map-sectors-checkbox"
+              aria-label={t("mapSectors.label")}
               checked={showMapSectors === undefined ? true : showMapSectors}
               onChange={(event) => {
                 events.settings_changed("show_map_sectors", `${event.currentTarget.checked}`);

@@ -43,12 +43,21 @@ type MpMap = {
 /** The data file - `__meta` plus one entry per map, keyed by the map id (eg. `across_the_rhine_6p`). */
 type MpMapsFile = Record<string, MpMap | unknown>;
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+/**
+ * Whether an entry of the data file has the fields the app reads. Only the top level is checked
+ * here, malformed sectors are skipped one by one when they are drawn - see `getMpMapSectorPaths`.
+ */
 const isMpMap = (value: unknown): value is MpMap =>
-  typeof value === "object" &&
-  value !== null &&
-  typeof (value as MpMap).id === "string" &&
-  typeof (value as MpMap).mapSize === "object" &&
-  typeof (value as MpMap).resources === "object";
+  isObject(value) &&
+  typeof value.id === "string" &&
+  isObject(value.mapSize) &&
+  isObject(value.resources) &&
+  isObject(value.resources.counts) &&
+  isObject(value.resources.incomePerMinute) &&
+  (value.sectors === undefined || Array.isArray(value.sectors));
 
 /** Maps of the data file keyed by their id, the `__meta` entry and anything malformed left out. */
 const parseMpMapsFile = (file: MpMapsFile | null): Record<string, MpMap> => {
@@ -72,6 +81,16 @@ type MpMapSectorPath = {
   d: string;
 };
 
+const isPoint = (value: unknown): value is [number, number] =>
+  Array.isArray(value) &&
+  value.length >= 2 &&
+  Number.isFinite(value[0]) &&
+  Number.isFinite(value[1]);
+
+/** A ring which can be drawn - an array of points, at least three of them so it has an area. */
+const isDrawableRing = (ring: unknown): ring is Array<[number, number]> =>
+  Array.isArray(ring) && ring.length > 2 && ring.every(isPoint);
+
 /**
  * Outlines of the territory sectors in the coordinate system of the minimap image, ie. a viewBox of
  * `0 0 mapSize.width mapSize.height`.
@@ -83,19 +102,22 @@ const getMpMapSectorPaths = (map: Pick<MpMap, "mapSize" | "sectors">): MpMapSect
   const { width, height } = map.mapSize;
   if (!width || !height) return [];
 
-  return (map.sectors ?? [])
-    .map((sector) => ({
-      id: sector.id,
-      isBase: sector.isBase,
-      d: (sector.rings ?? [])
-        // Anything with less than three vertices has no area to outline.
-        .filter((ring) => ring.length > 2)
-        .map(
-          (ring) => `M${ring.map(([x, y]) => `${x + width / 2} ${height / 2 - y}`).join("L")}Z`,
-        )
-        .join(""),
-    }))
-    .filter(({ d }) => d.length > 0);
+  return (
+    (map.sectors ?? [])
+      // A malformed sector is left out on its own, the rest of the map is still drawn.
+      .filter((sector) => isObject(sector) && Array.isArray(sector.rings))
+      .map((sector) => ({
+        id: sector.id,
+        isBase: sector.isBase,
+        d: sector.rings
+          .filter(isDrawableRing)
+          .map(
+            (ring) => `M${ring.map(([x, y]) => `${x + width / 2} ${height / 2 - y}`).join("L")}Z`,
+          )
+          .join(""),
+      }))
+      .filter(({ d }) => d.length > 0)
+  );
 };
 
 /* -------------------------------------------------------------------------- */
