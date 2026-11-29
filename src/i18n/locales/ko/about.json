@@ -24,6 +24,25 @@
     "description": "문제가 발생하면 Discord의 bugs-and-questions 채널에 최대한 자세히 신고해 주세요. warnings.log 파일도 함께 보내 주세요:",
     "appLogs": "{{appName}} 앱의 로그도 함께 보내 주실 수 있습니다. 로그 위치:"
   },
+  "feedback": {
+    "title": "피드백 보내기",
+    "description": "아이디어가 있거나 버그를 발견했거나 하고 싶은 말이 있으신가요? 앱에서 바로 메시지를 보내주세요.",
+    "button": "피드백 보내기",
+    "form": {
+      "title": "피드백 보내기",
+      "submit": "보내기",
+      "cancel": "취소",
+      "confirm": "확인",
+      "nameLabel": "이름",
+      "namePlaceholder": "이름 또는 게임 닉네임",
+      "emailLabel": "이메일",
+      "emailPlaceholder": "your.email@example.org",
+      "messageLabel": "메시지",
+      "messagePlaceholder": "어떤 내용인가요? 버그라면 무슨 일이 있었고 무엇을 기대했는지 설명해 주세요.",
+      "required": "(필수)",
+      "success": "피드백을 보내주셔서 감사합니다!"
+    }
+  },
   "donate": {
     "title": "후원",
     "button": "후원하기",
