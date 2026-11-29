@@ -279,13 +279,15 @@ pub fn parse_ingame_tips(tips_json: &str, locstring_json: &str) -> Result<Vec<In
         .into_iter()
         .filter(|tip| !has_generic || tip.game_mode.is_none())
         .filter_map(|tip| {
-            let text = locstring.get(&tip.locstring)?.as_deref()?.trim();
+            // Unescape first - a text of only `\n`s would otherwise pass as not empty
+            let text = unescape_locstring_text(locstring.get(&tip.locstring)?.as_deref()?);
+            let text = text.trim();
             if text.is_empty() || !seen.insert(tip.id.clone()) {
                 return None;
             }
             Some(IngameTip {
                 id: tip.id,
-                text: unescape_locstring_text(text),
+                text: text.to_string(),
             })
         })
         .collect())

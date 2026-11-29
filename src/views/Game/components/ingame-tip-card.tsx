@@ -19,21 +19,24 @@ import classes from "./ingame-tip-card.module.css";
 export const IngameTipCard = () => {
   const { t, i18n } = useTranslation("game");
   const language = i18n.language;
-  const [tips, setTips] = useState<IngameTip[]>([]);
+  // The language is stored with the tips, so the old language's tips aren't shown while the
+  // new ones load
+  const [loaded, setLoaded] = useState<{ language: string; tips: IngameTip[] }>();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    getIngameTips(language).then((loaded) => {
+    getIngameTips(language).then((tips) => {
       if (cancelled) return;
-      setTips(loaded);
-      setIndex(Math.floor(Math.random() * Math.max(loaded.length, 1)));
+      setLoaded({ language, tips });
+      setIndex(Math.floor(Math.random() * Math.max(tips.length, 1)));
     });
     return () => {
       cancelled = true;
     };
   }, [language]);
 
+  const tips = loaded?.language === language ? loaded.tips : [];
   if (tips.length === 0) return null;
 
   const tip = tips[index % tips.length];

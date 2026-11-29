@@ -257,7 +257,8 @@ fn test_parse_ingame_tips() {
         {"id": "tipmissing", "locstring": "999", "gameMode": null},
         {"id": "tipempty", "locstring": "103", "gameMode": null},
         {"id": "tipcover1", "locstring": "104", "gameMode": null},
-        {"id": "tipbreaks", "locstring": "105"}
+        {"id": "tipbreaks", "locstring": "105"},
+        {"id": "tipescapedblank", "locstring": "106", "gameMode": null}
     ]}"#;
     let locstring = r#"{
         "100": " Use cover. ",
@@ -265,7 +266,8 @@ fn test_parse_ingame_tips() {
         "102": null,
         "103": "   ",
         "104": "Duplicate",
-        "105": "Line one\\nLine two\\r\\nLine three"
+        "105": "Line one\\nLine two\\r\\nLine three\\n",
+        "106": "\\n\\t\\r\\n"
     }"#;
 
     let parsed = parse_ingame_tips(tips, locstring).unwrap();
