@@ -52,6 +52,9 @@ const LEVEL_COLORS: Record<MpMapResourceLevel, string> = {
   veryLow: "red",
 };
 
+/** The resource details only live in the tooltips, so they open on keyboard focus too. */
+const TOOLTIP_EVENTS = { hover: true, focus: true, touch: false };
+
 interface MapCardProps {
   gameData: GameDataTypes;
 }
@@ -69,6 +72,7 @@ const ResourceRow: React.FC<{ entry: MpMapResourceComparison; teamLayout: string
       withArrow
       multiline
       w={260}
+      events={TOOLTIP_EVENTS}
       position="left"
       label={
         <Stack gap={2}>
@@ -96,7 +100,13 @@ const ResourceRow: React.FC<{ entry: MpMapResourceComparison; teamLayout: string
         </Stack>
       }
     >
-      <Group gap={8} wrap="nowrap" data-testid={`map-resource-${entry.resource}`}>
+      <Group
+        gap={8}
+        wrap="nowrap"
+        tabIndex={0}
+        className={classes.tooltipTarget}
+        data-testid={`map-resource-${entry.resource}`}
+      >
         <Image
           src={RESOURCE_ICONS[entry.resource]}
           w={RESOURCE_ICON_SIZE}
@@ -139,13 +149,14 @@ const ResourcePanel: React.FC<{ summary: MpMapResourceSummary }> = ({ summary })
         withArrow
         multiline
         w={280}
+        events={TOOLTIP_EVENTS}
         position="left"
         label={t("mapCard.resources.comparedToTooltip", {
           count: summary.comparedMapCount,
           layout: summary.teamLayout,
         })}
       >
-        <Group gap={4} wrap="nowrap" c="dimmed">
+        <Group gap={4} wrap="nowrap" c="dimmed" tabIndex={0} className={classes.tooltipTarget}>
           <Text size="sm" c="dimmed" data-testid="map-resources-compared-to">
             {t("mapCard.resources.comparedTo", { layout: summary.teamLayout })}
           </Text>

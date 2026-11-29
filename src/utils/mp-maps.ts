@@ -46,17 +46,29 @@ type MpMapsFile = Record<string, MpMap | unknown>;
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
+const isPositiveNumber = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0;
+
+/** An object of numbers, eg. the income per resource - absent keys are fine, other values are not. */
+const isNumberRecord = (value: unknown): value is Record<string, number> =>
+  isObject(value) &&
+  Object.values(value).every((entry) => typeof entry === "number" && Number.isFinite(entry));
+
 /**
  * Whether an entry of the data file has the fields the app reads. Only the top level is checked
  * here, malformed sectors are skipped one by one when they are drawn - see `getMpMapSectorPaths`.
+ * The map size sets the layout of the minimap and the incomes feed the comparison with the other
+ * maps, a bad value in either would break the map card or skew the levels of the other maps.
  */
 const isMpMap = (value: unknown): value is MpMap =>
   isObject(value) &&
   typeof value.id === "string" &&
   isObject(value.mapSize) &&
+  isPositiveNumber(value.mapSize.width) &&
+  isPositiveNumber(value.mapSize.height) &&
   isObject(value.resources) &&
-  isObject(value.resources.counts) &&
-  isObject(value.resources.incomePerMinute) &&
+  isNumberRecord(value.resources.counts) &&
+  isNumberRecord(value.resources.incomePerMinute) &&
   (value.sectors === undefined || Array.isArray(value.sectors));
 
 /** Maps of the data file keyed by their id, the `__meta` entry and anything malformed left out. */
