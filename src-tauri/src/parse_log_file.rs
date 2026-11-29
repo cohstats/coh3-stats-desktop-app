@@ -2,6 +2,10 @@ use log::{error, info, warn};
 use rev_lines::RawRevLines;
 use serde::{Deserialize, Serialize};
 use std::fs::File;
+use std::sync::atomic::{AtomicBool, Ordering};
+
+/// Set once a log file open error has been sent to Sentry, so the polling doesn't spam it.
+static LOG_OPEN_ERROR_REPORTED: AtomicBool = AtomicBool::new(false);
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub enum GameState {
@@ -83,10 +87,17 @@ pub fn parse_log_file_reverse(path: String) -> LogFileData {
         Ok(file) => file,
         Err(e) => {
             error!("Failed to open log file at '{}': {}", path, e);
-            sentry::capture_message(
-                &format!("Log file open error: {} - {}", path, e),
-                sentry::Level::Error,
-            );
+            // This function is polled every few seconds, so report to Sentry at most once per
+            // app run. A missing file/path (game not installed, wrong path set, ...) is a user
+            // setup issue, not a bug, so it is not reported at all.
+            if e.kind() != std::io::ErrorKind::NotFound
+                && !LOG_OPEN_ERROR_REPORTED.swap(true, Ordering::Relaxed)
+            {
+                sentry::capture_message(
+                    &format!("Log file open error: {} - {}", path, e),
+                    sentry::Level::Error,
+                );
+            }
             // Return empty/default data if file can't be opened
             return LogFileData {
                 game_state: GameState::Closed,
