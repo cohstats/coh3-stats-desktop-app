@@ -63,7 +63,7 @@
     "mixpanel-browser": "2.86.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-i18next": "17.1.9",
+    "react-i18next": "17.1.13",
     "react-router": "8.5.3",
     "tauri-plugin-fs-watch-api": "https://github.com/tauri-apps/tauri-plugin-fs-watch"
   },
