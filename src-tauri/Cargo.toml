@@ -20,7 +20,7 @@ tauri-build = { version = "=2.7.6", features = [] }
 [dependencies]
 dirs = "5.0.1"
 # gzip of the coh3-data disk cache
-flate2 = "=1.1.9"
+flate2 = "=1.1.11"
 log = "=0.4.29"
 machine-uid = "=0.5.4"
 nom = "=7.1.3"
