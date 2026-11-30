@@ -22,7 +22,7 @@ dirs = "5.0.1"
 # gzip of the coh3-data disk cache
 flate2 = "=1.1.9"
 log = "=0.4.29"
-machine-uid = "=0.5.4"
+machine-uid = "=0.6.0"
 nom = "=7.1.3"
 notify = "=6.1.1"
 regex = "=1.12.3"
