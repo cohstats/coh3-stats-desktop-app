@@ -29,7 +29,7 @@ regex = "=1.12.3"
 # Reqwest
 reqwest = { version = "=0.12.28", features = ["json", "multipart", "brotli", "gzip", "blocking"] }
 rev_lines = "=0.3.0"
-serde_json = "=1.0.149"
+serde_json = "=1.0.154"
 thiserror = "=1.0.69"
 tokio = { version = "=1.49.0", features = ["time", "sync"] }
 serde = { version = "=1.0.228", features = ["derive"] }
