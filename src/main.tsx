@@ -29,6 +29,8 @@ if (getCurrentWebviewWindow().label === GAME_OVERLAY_WINDOW_LABEL) {
 
   Sentry.init({
     dsn: "https://88e8a309f91b8b5bb9a41dd14ff775b9@o4504995920543744.ingest.sentry.io/4506752563019776",
+    // Attached to every event, user feedback included
+    release: `coh3-stats-desktop-app@${__APP_VERSION__}`,
     integrations: [
       Sentry.browserTracingIntegration(),
       // User feedback form, opened on demand from the About page (no floating button)
