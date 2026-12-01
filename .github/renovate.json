@@ -1,30 +1,35 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base"],
+  "extends": ["config:recommended"],
   "rangeStrategy": "pin",
   "prHourlyLimit": 10,
   "minimumReleaseAge": "5 days",
   "labels": ["renovate"],
   "packageRules": [
     {
-      "packageNames": ["@types/node"],
+      "matchPackageNames": ["@types/node"],
       "enabled": false
     },
     {
-      "packageNames": ["node"],
+      "matchDepNames": ["node"],
       "enabled": false
     },
     {
-      "packagePatterns": ["@wdio\/.+"],
-      "groupName": "wdio",      
+      "matchPackageNames": ["/^@wdio\//"],
+      "groupName": "wdio",
       "groupSlug": "wdio-updates",
       "enabled": false
     },
     {
-      "datasources": ["github-actions"],
-      "packagePatterns": ["^actions/"],
+      "matchDatasources": ["github-actions"],
+      "matchPackageNames": ["/^actions\//"],
       "groupName": "github-actions",
       "groupSlug": "actions-updates"
+    },
+    {
+      "matchManagers": ["github-actions", "cargo"],
+      "matchUpdateTypes": ["pin"],
+      "enabled": false
     }
   ],
   "schedule": ["* 1 * * 1"]

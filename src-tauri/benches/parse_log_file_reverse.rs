@@ -1,4 +1,4 @@
-use coh3_stats_desktop_app::parse_log_file::parse_log_file_reverse;
+use coh3_stats_lib::parse_log_file::parse_log_file_reverse;
 use criterion::{criterion_group, criterion_main, Criterion};
 
 fn criterion_benchmark(c: &mut Criterion) {

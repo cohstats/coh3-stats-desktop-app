@@ -13,7 +13,7 @@ mod dp_utils;
 mod game_overlay;
 mod map_stats;
 mod overlay_server;
-mod parse_log_file;
+pub mod parse_log_file;
 mod plugins;
 mod process_watcher;
 #[cfg(test)]
@@ -108,10 +108,8 @@ pub fn webview_browser_args() -> String {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     // Add monitoring using sentry
-    let _guard = sentry::init(("https://5a9a5418c06b995fe1c6221c83451612@o4504995920543744.ingest.sentry.io/4506676182646784", sentry::ClientOptions {
-      release: sentry::release_name!(),
-      ..Default::default()
-    }));
+    let _guard = sentry::init(("https://5a9a5418c06b995fe1c6221c83451612@o4504995920543744.ingest.sentry.io/4506676182646784",
+      sentry::ClientOptions::new().maybe_release(sentry::release_name!())));
 
     let builder = tauri::Builder::default()
         .manage(audio_manager::AudioManagerState::default())
