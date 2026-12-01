@@ -8,14 +8,14 @@ jobs:
     publish-tauri:
         runs-on: windows-latest
         steps:
-            - uses: actions/checkout@v6
+            - uses: actions/checkout@v7
             - name: Setup node
-              uses: actions/setup-node@v6
+              uses: actions/setup-node@v7
               with:
-                  node-version: 22
+                  node-version: 24
 
             - name: Cache node modules
-              uses: actions/cache@v4
+              uses: actions/cache@v6
               env:
                 cache-name: cache-node-modules-v1
               with:
@@ -37,7 +37,7 @@ jobs:
               run: yarn --prefer-offline --frozen-lockfile --network-timeout 1000000 install
 
             - name: "Build and release the app"
-              uses: tauri-apps/tauri-action@v0
+              uses: tauri-apps/tauri-action@v1
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   TAURI_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
@@ -62,7 +62,7 @@ jobs:
 #                mv ./src-tauri/full-bundle-tauri.conf.json ./src-tauri/tauri.conf.json
 
 #            - name: "Build and release the app"
-#              uses: tauri-apps/tauri-action@v0
+#              uses: tauri-apps/tauri-action@v1
 #              env:
 #                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 #                TAURI_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
@@ -73,4 +73,4 @@ jobs:
 #                releaseBody: "See the assets to download this version and install."
 #                releaseDraft: true
 #                prerelease: false
-#                includeUpdaterJson: false
+#                uploadUpdaterJson: false
