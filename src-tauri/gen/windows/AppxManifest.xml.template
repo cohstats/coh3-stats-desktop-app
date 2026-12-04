@@ -26,7 +26,15 @@
   </Dependencies>
 
   <Resources>
+    <!-- Languages the app UI is translated into (src/i18n/languages.ts).
+         The Store reads these to list the app's supported languages.
+         The first one is the default language. -->
     <Resource Language="en-us" />
+    <Resource Language="de-de" />
+    <Resource Language="fr-fr" />
+    <Resource Language="ko-kr" />
+    <Resource Language="ru-ru" />
+    <Resource Language="zh-hans" />
   </Resources>
 
   <Applications>

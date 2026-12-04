@@ -1,6 +1,8 @@
 // Languages the app UI is translated into. Keep in sync with the locstring files the
 // backend downloads (`LOCALES` in src-tauri/src/coh3_data.rs), so game data (unit names,
 // maps, ...) is available in the same languages as the UI.
+// Also keep `<Resources>` in src-tauri/gen/windows/AppxManifest.xml.template in sync, so the
+// Microsoft Store lists the language as supported.
 // Codes match the folder names used on coh3stats.com (public/locales/<code>).
 // `flag` is a country code of an SVG in public/flags/4x3/.
 export const SUPPORTED_LANGUAGES = [
