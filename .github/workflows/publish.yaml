@@ -48,7 +48,10 @@ jobs:
                   tagName: __VERSION__ # the action automatically replaces \_\_VERSION\_\_ with the app version
                   releaseName: "__VERSION__"
                   releaseBody: "See the assets to download this version and install."
-                  releaseDraft: true
+                  # The release is published from the Release Drafter draft first (which creates the tag).
+                  # tauri-action v1 only reuses a draft when releaseDraft is true, so keep this false
+                  # to upload the assets to that already-published release instead of making a new draft.
+                  releaseDraft: false
                   prerelease: false
 
             - name: Download WebView2 Runtime
