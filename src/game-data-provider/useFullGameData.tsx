@@ -91,7 +91,10 @@ export const useFullGameData = () => {
         name: player.name,
         position: player.position,
         color: left ? PLAYER_COLOR_OBJECT.left[index] : PLAYER_COLOR_OBJECT.right[index],
-        self: player.name === rawGameData.player_name,
+        self:
+          !player.ai &&
+          !!rawGameData.player_profile_id &&
+          player.relic_id === rawGameData.player_profile_id,
       }));
 
       mergedResponses.forEach((response) => {
