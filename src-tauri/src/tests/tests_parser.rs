@@ -951,3 +951,58 @@ fn test_determine_game_type_custom_same_side() {
         GameType::Custom
     );
 }
+
+/// Test for parsing warnings-patch3-0-6.log, a log from game version 3.0.6.53199.
+/// The log holds a finished 3v3 on Gothic Line, with the game still open in the menu.
+/// Patch 3.0.6 changed the log:
+/// - the language line lost its "[Company of Heroes 3] " prefix
+/// - the "Current Steam name is [...]" line is gone, so the player name comes from the
+///   match player whose relic ID is the local profile ID
+#[test]
+fn test_parse_log_file_patch_3_0_6() {
+    let result = parse_log_file_reverse("./test_assets/warnings-patch3-0-6.log".to_string());
+
+    // Basic game information
+    assert_eq!(result.game_state, GameState::Menu);
+    assert_eq!(result.game_type, GameType::Classic);
+    assert_eq!(result.duration, 2175);
+    assert_eq!(result.map, "gothic_line_8p");
+    assert_eq!(result.win_condition, "VictoryPoint");
+
+    // Player information
+    assert_eq!(result.player_name, "pagep");
+    assert_eq!(result.player_steam_id, "76561198034318060");
+    assert_eq!(result.player_profile_id, "228");
+    assert_eq!(result.language_code, "en");
+
+    // pagep is on log team index 0, which the game shows on the left
+    assert_eq!(result.left.side, TeamSide::Allies);
+    assert_eq!(result.right.side, TeamSide::Axis);
+
+    let player = |relic_id: &str, name: &str, faction: &str, position: u8| PlayerData {
+        ai: false,
+        faction: faction.to_string(),
+        relic_id: relic_id.to_string(),
+        name: name.to_string(),
+        position,
+        steam_id: "".to_string(),
+        rank: -1,
+    };
+
+    assert_eq!(
+        result.left.players,
+        vec![
+            player("910186", "FAN", "british_africa", 0),
+            player("228", "pagep", "british_africa", 2),
+            player("1408524", "GIRTH PRO MAX", "british_africa", 4),
+        ]
+    );
+    assert_eq!(
+        result.right.players,
+        vec![
+            player("144748", "NARKOPIK!!", "afrika_korps", 1),
+            player("46098", "rrrr4201", "germans", 3),
+            player("855982", "JustiniantheSuperUltraHyperGreat", "germans", 5),
+        ]
+    );
+}

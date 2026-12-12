@@ -44,7 +44,9 @@ const GameContent = memo(
             {gameData && gameData.gameData.map.length > 0 ? (
               <>
                 <Grid gap={0} p={"md"} pt={0}>
-                  <Grid.Col span="auto" pt={10}>
+                  {/* miw={0} lets both "auto" columns shrink below their content width,
+                      so the two teams always split the space 50/50 */}
+                  <Grid.Col span="auto" pt={10} miw={0}>
                     {gameData.gameData.left.players.map((player, index) => (
                       <PlayerCard
                         key={player.relicID + " " + index}
@@ -61,7 +63,7 @@ const GameContent = memo(
                   <Grid.Col span="content" mx={"sm"} pt={30}>
                     <IconSwords size={55} />
                   </Grid.Col>
-                  <Grid.Col span="auto" pt={10}>
+                  <Grid.Col span="auto" pt={10} miw={0}>
                     {gameData.gameData.right.players.map((player, index) => (
                       <PlayerCard
                         key={player.relicID + " " + index}

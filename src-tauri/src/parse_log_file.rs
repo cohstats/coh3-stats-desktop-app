@@ -312,6 +312,19 @@ pub fn parse_log_file_reverse(path: String) -> LogFileData {
     let left_team = get_team_data(team_0);
     let right_team = get_team_data(team_1);
 
+    // From patch 3.0.6 the log no longer has the "Current Steam name is [...]" line, so take
+    // the name of the player in the match whose relic ID is the local profile ID.
+    if player_name.is_empty() && !player_profile_id.is_empty() {
+        if let Some(player) = left_team
+            .players
+            .iter()
+            .chain(right_team.players.iter())
+            .find(|p| !p.ai && p.relic_id == player_profile_id)
+        {
+            player_name = player.name.clone();
+        }
+    }
+
     info!(
         "Log file parsed: Found {} players. Left team {:?}, right team {:?}.",
         left_team.players.len() + right_team.players.len(),
@@ -457,8 +470,11 @@ fn get_game_player_name(game_param_tail: &str) -> nom::IResult<&str, ()> {
 }
 
 fn get_game_language(game_param_tail: &str) -> nom::IResult<&str, ()> {
-    let (language_tail, _) =
-        nom::bytes::complete::tag("[Company of Heroes 3] set to language [")(game_param_tail)?;
+    // Before patch 3.0.6 the line had a "[Company of Heroes 3] " prefix, from 3.0.6 it doesn't.
+    let tail = game_param_tail
+        .strip_prefix("[Company of Heroes 3] ")
+        .unwrap_or(game_param_tail);
+    let (language_tail, _) = nom::bytes::complete::tag("set to language [")(tail)?;
     let (_, language) = nom::bytes::complete::take_until1("]")(language_tail)?;
     Ok((language, ()))
 }
