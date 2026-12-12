@@ -91,13 +91,10 @@ export const useFullGameData = () => {
         name: player.name,
         position: player.position,
         color: left ? PLAYER_COLOR_OBJECT.left[index] : PLAYER_COLOR_OBJECT.right[index],
-        // Match on the relic ID when the log has the profile ID, since two players can share a
-        // name. Older logs without a profile ID fall back to the Steam name.
         self:
           !player.ai &&
-          (rawGameData.player_profile_id
-            ? player.relic_id === rawGameData.player_profile_id
-            : player.name === rawGameData.player_name),
+          !!rawGameData.player_profile_id &&
+          player.relic_id === rawGameData.player_profile_id,
       }));
 
       mergedResponses.forEach((response) => {

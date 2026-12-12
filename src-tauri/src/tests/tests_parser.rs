@@ -157,7 +157,7 @@ fn test_determine_game_type_custom_mixed_teams() {
 /// Enhanced comprehensive test for parsing warnings-1.log
 /// This test verifies:
 /// - Basic game metadata (state, type, duration, map, win condition, timestamp)
-/// - Player information (name, steam ID, profile ID, language)
+/// - Player information (steam ID, profile ID)
 /// - Team composition and sides (Axis vs Allies)
 /// - Individual player data (AI status, factions, relic IDs, positions)
 /// - Faction distribution validation
@@ -176,10 +176,12 @@ fn test_parse_log_file_reverse_file_1() {
     assert_eq!(result.timestamp, "12:26:42.682");
 
     // Player information
-    assert_eq!(result.player_name, "Wolfsindis");
+    // No profile ID in this log, so the local player can't be found by relic ID
+    assert_eq!(result.player_name, "");
     assert_eq!(result.player_steam_id, "76561198023526153");
     assert_eq!(result.player_profile_id, "");
-    assert_eq!(result.language_code, "en");
+    // This log predates patch 3.0.6, so it has no language line the parser reads.
+    assert_eq!(result.language_code, "");
 
     // Team composition. Wolfsindis is on log team index 0, which the game shows on the
     // left, so the left team is the Axis one here.
@@ -299,7 +301,6 @@ fn test_parse_log_file_reverse_file_1() {
 /// Enhanced comprehensive test for parsing warnings-2.log
 /// This test verifies:
 /// - 1v1 match parsing (Classic game type)
-/// - French language detection
 /// - Basic game metadata validation
 /// - Player data for both human players
 /// - Team composition (Axis vs Allies)
@@ -317,10 +318,12 @@ fn test_parse_log_file_reverse_file_2() {
     assert_eq!(result.timestamp, "20:10:32.152");
 
     // Player information
-    assert_eq!(result.player_name, "UMirinBrah?");
+    // No profile ID in this log, so the local player can't be found by relic ID
+    assert_eq!(result.player_name, "");
     assert_eq!(result.player_steam_id, "76561198005864560");
     assert_eq!(result.player_profile_id, "");
-    assert_eq!(result.language_code, "fr");
+    // This log predates patch 3.0.6, so it has no language line the parser reads.
+    assert_eq!(result.language_code, "");
 
     // Team composition (1v1 match). Imperial Dane is on log team index 0, which the game
     // shows on the left.
@@ -378,7 +381,6 @@ fn test_parse_log_file_reverse_file_2() {
 /// This test verifies:
 /// - AI vs Human match parsing (AI game type)
 /// - Custom win condition (ccm_annihilation)
-/// - French language detection
 /// - AI player detection and validation
 /// - Human vs AI team composition
 /// - Zero duration handling (incomplete game)
@@ -395,10 +397,12 @@ fn test_parse_log_file_reverse_file_3() {
     assert_eq!(result.timestamp, "19:41:10.348");
 
     // Player information
-    assert_eq!(result.player_name, "UMirinBrah?");
+    // No profile ID in this log, so the local player can't be found by relic ID
+    assert_eq!(result.player_name, "");
     assert_eq!(result.player_steam_id, "76561198005864560");
     assert_eq!(result.player_profile_id, "");
-    assert_eq!(result.language_code, "fr");
+    // This log predates patch 3.0.6, so it has no language line the parser reads.
+    assert_eq!(result.language_code, "");
 
     // Team composition (Human vs AI). The human is on log team index 0, which the game
     // shows on the left; the AI is on index 1 and so lands on the right.
@@ -443,7 +447,6 @@ fn test_parse_log_file_reverse_file_3() {
 /// This test verifies:
 /// - 4v4 match parsing with all faction types
 /// - Classic game type validation
-/// - English language detection
 /// - All human players (no AI)
 /// - Faction diversity within teams
 /// - Specific player data validation
@@ -461,10 +464,12 @@ fn test_team_composition() {
     assert_eq!(result.timestamp, "12:04:08.599");
 
     // Player information
-    assert_eq!(result.player_name, "pagep");
+    // No profile ID in this log, so the local player can't be found by relic ID
+    assert_eq!(result.player_name, "");
     assert_eq!(result.player_steam_id, "76561198034318060");
     assert_eq!(result.player_profile_id, "");
-    assert_eq!(result.language_code, "en");
+    // This log predates patch 3.0.6, so it has no language line the parser reads.
+    assert_eq!(result.language_code, "");
 
     // Team composition (4v4 match). pagep is on log team index 1, which the game shows on
     // the right, so the right team is the Axis one here.
@@ -571,7 +576,6 @@ fn test_team_composition() {
 /// - Campaign/custom scenario parsing
 /// - Mixed team composition (human + AI on same team)
 /// - Custom game type validation
-/// - Korean language detection
 /// - AI and human player differentiation
 /// - Campaign faction handling
 /// - Profile ID extraction
@@ -592,7 +596,8 @@ fn test_team_composition_mixed_team() {
     assert_eq!(result.player_name, "Baskervilles Blackdog");
     assert_eq!(result.player_steam_id, "76561198122738366");
     assert_eq!(result.player_profile_id, "399635");
-    assert_eq!(result.language_code, "ko");
+    // This log predates patch 3.0.6, so it has no language line the parser reads.
+    assert_eq!(result.language_code, "");
 
     // Team composition (Mixed teams with AI and humans)
     assert_eq!(result.left.side, TeamSide::Mixed);
@@ -954,10 +959,8 @@ fn test_determine_game_type_custom_same_side() {
 
 /// Test for parsing warnings-patch3-0-6.log, a log from game version 3.0.6.53199.
 /// The log holds a finished 3v3 on Gothic Line, with the game still open in the menu.
-/// Patch 3.0.6 changed the log:
-/// - the language line lost its "[Company of Heroes 3] " prefix
-/// - the "Current Steam name is [...]" line is gone, so the player name comes from the
-///   match player whose relic ID is the local profile ID
+/// The log has no line with the local player's name, so the player name comes from the
+/// match player whose relic ID is the local profile ID.
 #[test]
 fn test_parse_log_file_patch_3_0_6() {
     let result = parse_log_file_reverse("./test_assets/warnings-patch3-0-6.log".to_string());

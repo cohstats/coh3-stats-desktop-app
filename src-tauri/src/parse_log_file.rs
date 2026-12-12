@@ -77,7 +77,6 @@ pub fn parse_log_file_reverse(path: String) -> LogFileData {
     // left/right happens once, at the end of this function.
     let mut team_0: Vec<PlayerData> = Vec::new();
     let mut team_1: Vec<PlayerData> = Vec::new();
-    let mut player_name = "".to_string();
     let mut player_steam_id = "".to_string();
     let mut player_profile_id = "".to_string();
     let mut language_code = "".to_string();
@@ -279,11 +278,6 @@ pub fn parse_log_file_reverse(path: String) -> LogFileData {
                             }
                         }
 
-                        // Is the line that logs the playing players name
-                    } else if let Ok((steam_name, _)) = get_game_player_name(tail) {
-                        player_name = steam_name.to_string();
-                        break;
-
                         // Is the line that logs the games language
                     } else if let Ok((game_language, _)) = get_game_language(tail) {
                         language_code = game_language.to_string();
@@ -312,18 +306,15 @@ pub fn parse_log_file_reverse(path: String) -> LogFileData {
     let left_team = get_team_data(team_0);
     let right_team = get_team_data(team_1);
 
-    // From patch 3.0.6 the log no longer has the "Current Steam name is [...]" line, so take
-    // the name of the player in the match whose relic ID is the local profile ID.
-    if player_name.is_empty() && !player_profile_id.is_empty() {
-        if let Some(player) = left_team
-            .players
-            .iter()
-            .chain(right_team.players.iter())
-            .find(|p| !p.ai && p.relic_id == player_profile_id)
-        {
-            player_name = player.name.clone();
-        }
-    }
+    // The log has no line with the local player's name, so take the name of the player in
+    // the match whose relic ID is the local profile ID.
+    let player_name = left_team
+        .players
+        .iter()
+        .chain(right_team.players.iter())
+        .find(|p| !p.ai && !player_profile_id.is_empty() && p.relic_id == player_profile_id)
+        .map(|p| p.name.clone())
+        .unwrap_or_default();
 
     info!(
         "Log file parsed: Found {} players. Left team {:?}, right team {:?}.",
@@ -462,19 +453,8 @@ fn get_game_sub_param(game_param_tail: &str) -> nom::IResult<&str, &str> {
     Ok((tail, sub_param))
 }
 
-fn get_game_player_name(game_param_tail: &str) -> nom::IResult<&str, ()> {
-    let (name_tail, _) = nom::bytes::complete::tag("Current Steam name is [")(game_param_tail)?;
-    let (name, _) = get_till_last_tag(name_tail, "]")?;
-    //let (_, name) = nom::bytes::complete::take_until1("]")(name_tail)?;
-    Ok((name, ()))
-}
-
 fn get_game_language(game_param_tail: &str) -> nom::IResult<&str, ()> {
-    // Before patch 3.0.6 the line had a "[Company of Heroes 3] " prefix, from 3.0.6 it doesn't.
-    let tail = game_param_tail
-        .strip_prefix("[Company of Heroes 3] ")
-        .unwrap_or(game_param_tail);
-    let (language_tail, _) = nom::bytes::complete::tag("set to language [")(tail)?;
+    let (language_tail, _) = nom::bytes::complete::tag("set to language [")(game_param_tail)?;
     let (_, language) = nom::bytes::complete::take_until1("]")(language_tail)?;
     Ok((language, ()))
 }
@@ -512,15 +492,6 @@ fn get_last_separated_by_space(line: &str) -> nom::IResult<&str, &str> {
         return Ok((tail, &line[0..(line.len() - tail.len() - 1)]));
     }
     Ok((tail, front))
-}
-
-fn get_till_last_tag<'a>(line: &'a str, tag: &'a str) -> nom::IResult<&'a str, &'a str> {
-    let (tail, front) = nom::bytes::complete::take_until(tag)(line)?;
-    let (tail, _) = nom::bytes::complete::tag(tag)(tail)?;
-    if let Ok((front, tail)) = get_till_last_tag(tail, tag) {
-        return Ok((front, tail));
-    }
-    Ok((front, tail))
 }
 
 fn get_without_leading_space(line: &str) -> nom::IResult<&str, ()> {
