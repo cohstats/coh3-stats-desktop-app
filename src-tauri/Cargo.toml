@@ -49,7 +49,7 @@ tauri-plugin-shell = "=2.6.0"
 # This is COH3 replay parser
 vault = "=11.0.1"
 # monitoring by sentry
-sentry = "=0.49.0"
+sentry = "=0.49.6"
 # For the OBS interface we need to expose webserver
 tiny_http = "=0.12.0"
 
