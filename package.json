@@ -82,7 +82,7 @@
     "dotenv-cli": "11.1.0",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "postcss-preset-mantine": "1.18.0",
     "postcss-simple-vars": "7.0.1",
     "prettier": "3.10.1",
