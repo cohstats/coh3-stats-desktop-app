@@ -40,7 +40,7 @@
     "@mantine/core": "9.8.3",
     "@mantine/hooks": "9.8.3",
     "@mantine/notifications": "9.8.3",
-    "@sentry/react": "11.21.0",
+    "@sentry/react": "11.29.0",
     "@tabler/icons-react": "3.54.0",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-cli": "2.5.0",
