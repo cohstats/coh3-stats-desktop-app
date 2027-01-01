@@ -8,3 +8,5 @@
 *.ico binary
 *.webp binary
 *.exe binary
+*.wav binary
+*.icns binary
